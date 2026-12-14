@@ -139,13 +139,13 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://kolstock.vercel.app/stock/ai-stocks</loc>
+    <loc>https://kolstock.vercel.app/stock/nvda</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://kolstock.vercel.app/stock/us-stocks</loc>
+    <loc>https://kolstock.vercel.app/stock/topic-20cf0763</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
@@ -175,37 +175,127 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://kolstock.vercel.app/stock/2468-f76c8147</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://kolstock.vercel.app/stock/3231</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://kolstock.vercel.app/stock/3443-8760a541</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://kolstock.vercel.app/stock/3661</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://kolstock.vercel.app/stock/txf</loc>
+    <loc>https://kolstock.vercel.app/stock/3661-869030df</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://kolstock.vercel.app/stock/0056</loc>
+    <loc>https://kolstock.vercel.app/stock/500-120b1021</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://kolstock.vercel.app/stock/nvda</loc>
+    <loc>https://kolstock.vercel.app/stock/topic-5447c050</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://kolstock.vercel.app/stock/topic-6763738e</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://kolstock.vercel.app/stock/topic-84c2ec0e</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://kolstock.vercel.app/stock/topic-f3399c49</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://kolstock.vercel.app/stock/us-stocks</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://kolstock.vercel.app/stock/006208</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://kolstock.vercel.app/stock/00918</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://kolstock.vercel.app/stock/1303</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://kolstock.vercel.app/stock/2303</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://kolstock.vercel.app/stock/2327</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://kolstock.vercel.app/stock/4174</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://kolstock.vercel.app/stock/7765</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://kolstock.vercel.app/stock/apple</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://kolstock.vercel.app/stock/tlt</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://kolstock.vercel.app/stock/topic-0012ff4f</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://kolstock.vercel.app/stock/topic-055e5fcc</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>

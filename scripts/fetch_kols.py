@@ -189,43 +189,68 @@ def fetch_latest_video(channel_info: dict) -> dict | None:
     }
 
 
+def _zh_track_priority(track) -> tuple[int, int, str]:
+    """排序所有中文（zh*）字幕軌：手動字幕優先於自動生成，繁體中文優先於簡體中文。"""
+    code = str(getattr(track, "language_code", "")).lower()
+    is_generated = 1 if getattr(track, "is_generated", False) else 0
+    pref_order = ["zh-tw", "zh-hant", "zh-hk", "zh-hans", "zh-cn", "zh"]
+    lang_rank = len(pref_order)
+    for idx, prefix in enumerate(pref_order):
+        if code == prefix or code.startswith(prefix):
+            lang_rank = idx
+            break
+    return (is_generated, lang_rank, code)
+
+
 def fetch_chinese_transcript(video_id: str) -> tuple[str | None, str | None]:
     """
-    抓取指定影片的繁體中文 / 中文字幕。
+    第一層（最省額度）：不寫死單一語系，列出影片所有可用字幕軌（含手動與自動生成），
+    只要語系代碼開頭為 zh 即抓取，並在終端機印出語系代碼與是否為自動字幕。
     同時相容 youtube-transcript-api v1.x 與 0.6.x。
-    回傳 (字幕文字或 None, 失敗原因類別名稱或 None)。
     """
     try:
-        # youtube-transcript-api >= 1.0 寫法
-        if hasattr(YouTubeTranscriptApi, "fetch"):
-            ytt_api = YouTubeTranscriptApi()
-            try:
-                fetched = ytt_api.fetch(video_id, languages=TRANSCRIPT_LANG_PRIORITY)
-                text = " ".join(snippet.text.strip() for snippet in fetched if snippet.text.strip())
-                return (text[:MAX_TRANSCRIPT_CHARS], None) if text else (None, "EmptyTranscript")
-            except Exception as primary_exc:
-                # 嘗試列出所有可用字幕並尋找中文字幕
-                try:
-                    transcript_list = ytt_api.list(video_id)
-                    for transcript in transcript_list:
-                        if transcript.language_code.lower().startswith("zh"):
-                            fetched = transcript.fetch()
-                            text = " ".join(s.text.strip() for s in fetched if s.text.strip())
-                            return (text[:MAX_TRANSCRIPT_CHARS], None) if text else (None, "EmptyTranscript")
-                    return None, "NoChineseTranscript"
-                except Exception as list_exc:
-                    err_name = list_exc.__class__.__name__ or primary_exc.__class__.__name__
-                    print(f"  [防呆] 影片 {video_id} 無法取得中文字幕（{err_name}）")
-                    return None, err_name
+        if hasattr(YouTubeTranscriptApi, "list"):
+            transcript_list = YouTubeTranscriptApi().list(video_id)
+        else:
+            transcript_list = YouTubeTranscriptApi.list_transcripts(video_id)
 
-        # youtube-transcript-api 0.6.x 寫法
-        segments = YouTubeTranscriptApi.get_transcript(video_id, languages=TRANSCRIPT_LANG_PRIORITY)
-        text = " ".join(seg.get("text", "").strip() for seg in segments if seg.get("text", "").strip())
-        return (text[:MAX_TRANSCRIPT_CHARS], None) if text else (None, "EmptyTranscript")
+        all_tracks = list(transcript_list)
+        zh_tracks = [
+            t for t in all_tracks if str(getattr(t, "language_code", "")).lower().startswith("zh")
+        ]
+        if not zh_tracks:
+            avail = [str(getattr(t, "language_code", "")) for t in all_tracks]
+            reason = f"NoChineseTranscript (可用語系: {avail or '無'})"
+            print(f"  [第一層字幕失敗] 影片 {video_id} 找不到 zh 開頭字幕軌（{reason}）")
+            return None, reason
+
+        zh_tracks.sort(key=_zh_track_priority)
+        chosen = zh_tracks[0]
+        lang_code = str(getattr(chosen, "language_code", "zh"))
+        is_generated = bool(getattr(chosen, "is_generated", False))
+        track_type = "自動生成字幕" if is_generated else "手動字幕"
+
+        fetched = chosen.fetch()
+        parts: list[str] = []
+        for seg in fetched:
+            txt = seg.get("text", "") if isinstance(seg, dict) else getattr(seg, "text", "")
+            if txt and txt.strip():
+                parts.append(txt.strip())
+
+        full_text = " ".join(parts)[:MAX_TRANSCRIPT_CHARS]
+        if not full_text:
+            reason = f"EmptyTranscript (語系={lang_code}, {track_type})"
+            print(f"  [第一層字幕失敗] 影片 {video_id} 字幕內容為空（{reason}）")
+            return None, reason
+
+        print(
+            f"  [第一層字幕成功] 語系代碼={lang_code}｜是否自動字幕={'是（自動生成）' if is_generated else '否（手動字幕）'}｜共 {len(full_text)} 字"
+        )
+        return full_text, None
     except Exception as exc:
-        err_name = exc.__class__.__name__
-        print(f"  [防呆] 影片 {video_id} 無法取得中文字幕（{err_name}）")
-        return None, err_name
+        reason = f"{exc.__class__.__name__}: {exc}"
+        print(f"  [第一層字幕失敗] 影片 {video_id} 無法取得中文字幕（{exc.__class__.__name__}）")
+        return None, reason
 
 
 def load_existing_kols(path: Path) -> tuple[dict[str, dict], dict[str, dict]]:
@@ -646,46 +671,20 @@ def find_existing_record(
     return None
 
 
-def analyze_with_gemini(
+def _call_gemini_structured(
     client: genai.Client,
     model: str,
-    channel_info: dict,
-    video_info: dict,
-    transcript: str | None,
+    contents,
+    label: str,
+    max_retries: int = 3,
 ) -> KolAnalysisSchema:
-    """呼叫 Gemini Flash 並透過 Pydantic Schema 強制輸出指定 JSON 結構。"""
-    desc_block = f"【影片資訊欄說明】\n{video_info['description']}\n\n" if video_info.get("description") else ""
-    source_block = (
-        f"{desc_block}【影片逐字稿字幕】\n{transcript}"
-        if transcript
-        else f"{desc_block}【影片逐字稿字幕】\n（此影片尚未提供字幕，請依據影片標題、資訊欄說明與該財經創作者常見分析脈絡，審慎給出觀點摘要與立場評估）"
-    )
-
-    prompt = f"""你是台灣股市專業財經編輯，請閱讀以下台灣財經 YouTube 網紅最新影片資訊，整理成結構化的多空對決分析資料。
-
-【網紅名稱】{channel_info["name"]}
-【頻道名稱】{channel_info["channel"]}
-【分析流派】{channel_info.get("category") or channel_info.get("styleTag", "台股財經")}
-【影片標題】{video_info["title"]}
-
-{source_block}
-
-請嚴格遵守以下規則：
-1. 一律使用繁體中文（台灣股市慣用語，如：權值股、外資、投信、均線、台積電）。
-2. sentiment 只能是 "bull"（看多）、"bear"（看空）或 "neutral"（中立觀望）。注意辨識台灣財經影片常見的「標題黨／反問句」，若僅有標題且語意曖昧不足以判定方向，請審慎歸類為 "neutral"。
-3. score 為 0~100 整數，代表該網紅在這支影片中立場的堅定程度。
-4. key_quote 提煉出一句最有張力與辨識度的核心金句。
-5. summary 必須恰好為 3 點陣列，具體摘要影片提到的產業、籌碼、總經或操作重點。
-6. tags 列出 1~4 個最相關的股票代號與名稱或指數標籤（例如 "2330 台積電"、"0050 元大台灣50"、"加權指數"）。
-"""
-
-    max_retries = 3
+    """共用 Gemini 結構化輸出呼叫器（含自動重試機制）。"""
     last_exc: Exception | None = None
     for attempt in range(1, max_retries + 1):
         try:
             response = client.models.generate_content(
                 model=model,
-                contents=prompt,
+                contents=contents,
                 config=types.GenerateContentConfig(
                     response_mime_type="application/json",
                     response_schema=KolAnalysisSchema,
@@ -699,14 +698,77 @@ def analyze_with_gemini(
             last_exc = exc
             if attempt < max_retries:
                 wait_sec = 2 * attempt
-                print(f"  [重試 {attempt}/{max_retries - 1}] Gemini 呼叫異常（{exc.__class__.__name__}），{wait_sec} 秒後重試...")
+                print(f"  [{label}重試 {attempt}/{max_retries - 1}] Gemini 呼叫異常（{exc.__class__.__name__}），{wait_sec} 秒後重試...")
                 time.sleep(wait_sec)
             else:
                 raise last_exc
     raise RuntimeError("Gemini 分析未回傳結果")
 
 
+def analyze_with_gemini(
+    client: genai.Client,
+    model: str,
+    channel_info: dict,
+    video_info: dict,
+    transcript: str,
+) -> KolAnalysisSchema:
+    """第一層分析：依據已抓取的中文字幕逐字稿，呼叫 Gemini Flash 輸出結構化 JSON。"""
+    desc_block = f"【影片資訊欄說明】\n{video_info['description']}\n\n" if video_info.get("description") else ""
+    prompt = f"""你是台灣股市專業財經編輯，請閱讀以下台灣財經 YouTube 網紅最新影片字幕逐字稿，整理成結構化的多空對決分析資料。
+
+【網紅名稱】{channel_info["name"]}
+【頻道名稱】{channel_info["channel"]}
+【分析流派】{channel_info.get("category") or channel_info.get("styleTag", "台股財經")}
+【影片標題】{video_info["title"]}
+
+{desc_block}【影片逐字稿字幕】
+{transcript}
+
+請嚴格遵守以下規則：
+1. 一律使用繁體中文（台灣股市慣用語，如：權值股、外資、投信、均線、台積電）。
+2. sentiment 只能是 "bull"（看多）、"bear"（看空）或 "neutral"（中立觀望）。請以講者在逐字稿中的實際操作建議與論點為準，切勿被聳動的「標題黨／反問句」誤導。
+3. score 為 0~100 整數，代表該網紅在這支影片中立場的堅定程度。
+4. key_quote 提煉出一句最有張力與辨識度的核心金句。
+5. summary 必須恰好為 3 點陣列，具體摘要影片提到的產業、籌碼、總經或操作重點。
+6. tags 列出 1~4 個最相關的股票代號與名稱或指數標籤（例如 "2330 台積電"、"0050 元大台灣50"、"加權指數"）。
+"""
+    return _call_gemini_structured(client, model, prompt, label="第一層文字")
+
+
+def analyze_youtube_video_with_gemini(
+    client: genai.Client,
+    model: str,
+    channel_info: dict,
+    video_info: dict,
+) -> KolAnalysisSchema:
+    """第二層終極備案：直接透過 types.Part.from_uri 將公開 YouTube 網址傳給 Gemini Flash 聽語音分析。"""
+    youtube_url = video_info["link"]
+    desc_block = f"【影片資訊欄說明】\n{video_info['description']}\n\n" if video_info.get("description") else ""
+    prompt = f"""你是台灣股市專業財經編輯，請直接聆聽／觀看這支台灣財經 YouTube 網紅最新影片的語音與畫面內容，整理成結構化的多空對決分析資料。
+
+【網紅名稱】{channel_info["name"]}
+【頻道名稱】{channel_info["channel"]}
+【分析流派】{channel_info.get("category") or channel_info.get("styleTag", "台股財經")}
+【影片標題】{video_info["title"]}
+
+{desc_block}請嚴格遵守以下規則：
+1. 一律使用繁體中文（台灣股市慣用語，如：權值股、外資、投信、均線、台積電）。
+2. sentiment 只能是 "bull"（看多）、"bear"（看空）或 "neutral"（中立觀望）。請以講者在影片語音中的實際立場與操作建議為準，切勿被標題黨反問句誤導。
+3. score 為 0~100 整數，代表該網紅在這支影片中立場的堅定程度。
+4. key_quote 提煉出一句講者在影片中最具代表性的核心金句。
+5. summary 必須恰好為 3 點陣列，具體摘要影片提到的產業、籌碼、總經或操作重點。
+6. tags 列出 1~4 個影片重點提及的股票代號與名稱或指數標籤（例如 "2330 台積電"、"0050 元大台灣50"、"加權指數"）。
+"""
+    video_part = types.Part.from_uri(file_uri=youtube_url, mime_type="video/mp4")
+    # 限制只處理前 10 分鐘（600s）並降低抽幀率至 0.2 fps，專注聽語音且避免超長直播逾時
+    video_part.video_metadata = types.VideoMetadata(end_offset="600s", fps=0.2)
+    return _call_gemini_structured(client, model, [video_part, prompt], label="第二層影片直傳", max_retries=2)
+
+
 def main() -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(line_buffering=True)
+
     parser = argparse.ArgumentParser(description="台股 KOL 多空大亂鬥資料抓取腳本")
     parser.add_argument(
         "--sync-taiex-only",
@@ -755,7 +817,7 @@ def main() -> int:
         )
         return 1
 
-    client = genai.Client(api_key=api_key)
+    client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=75000))
 
     if args.report_only:
         if not OUTPUT_PATH.exists():
@@ -847,36 +909,39 @@ def main() -> int:
                 )
                 continue
 
-            transcript, transcript_err = fetch_chinese_transcript(video["video_id"])
+            # 第一層：列出所有可用字幕軌，優先抓 zh 開頭字幕（最省額度）
+            transcript, tier1_err = fetch_chinese_transcript(video["video_id"])
 
-            # 智慧雙軌防呆：
-            # 1) 已有舊資料，且屬於「直播剛結束(<3小時)」或「暫時性 IP 限流(IpBlocked)」→ 保留舊資料
-            # 2) 頻道明確關閉字幕(TranscriptsDisabled) 或「首次收錄尚無舊資料」→ 降級改以標題+資訊欄說明分析
-            if not transcript:
-                just_published = days_since is not None and days_since < (3.0 / 24.0)
-                should_preserve = existing is not None and (
-                    transcript_err == "IpBlocked" or (just_published and transcript_err != "TranscriptsDisabled")
-                )
-                if should_preserve:
-                    preserved_record = {
-                        **existing,
-                        "id": ch.get("id") or existing.get("id") or f"kol-{idx:02d}",
-                        "category": category,
-                        "styleTag": category,
-                        "valid_days": valid_days,
-                    }
-                    results.append(preserved_record)
-                    preserved_count += 1
-                    print(
-                        f"  [保留舊資料] 原因={transcript_err}，沿用 {name} 上次在 kols.json 的舊資料"
-                        f"（原影片：{existing.get('videoTitle', '無標題')}）\n"
-                    )
-                    continue
-                print(f"  [智慧降級] 原因={transcript_err or '無字幕'}，改以「影片標題＋資訊欄說明」進行 Gemini 分析")
+            if transcript:
+                analysis = analyze_with_gemini(client, DEFAULT_MODEL, ch, video, transcript)
             else:
-                print(f"  成功取得字幕（共 {len(transcript)} 字）")
-
-            analysis = analyze_with_gemini(client, DEFAULT_MODEL, ch, video, transcript)
+                # 第二層：無字幕或抓字幕失敗，直接將公開 YouTube 網址透過 types.Part.from_uri 傳給 Gemini Flash 聽語音分析
+                print(f"  [第二層備案啟動] 直接將 YouTube 網址傳給 Gemini Flash 聽語音分析：{video['link']}")
+                try:
+                    analysis = analyze_youtube_video_with_gemini(client, DEFAULT_MODEL, ch, video)
+                except Exception as tier2_exc:
+                    # 第三層：兩層皆失敗，印出詳細錯誤並保留舊資料，絕不中斷腳本
+                    print(
+                        f"  [第三層防呆觸發] 雙層分析皆失敗（{name}）\n"
+                        f"    - 第一層字幕錯誤：{tier1_err}\n"
+                        f"    - 第二層影片直傳錯誤：{tier2_exc.__class__.__name__}: {tier2_exc}"
+                    )
+                    if existing:
+                        preserved_record = {
+                            **existing,
+                            "id": ch.get("id") or existing.get("id") or f"kol-{idx:02d}",
+                            "category": category,
+                            "styleTag": category,
+                            "valid_days": valid_days,
+                        }
+                        results.append(preserved_record)
+                        preserved_count += 1
+                        print(f"  [保留舊資料] 已安全保留 {name} 在 kols.json 的原本舊資料\n")
+                    else:
+                        skipped_count += 1
+                        print(f"  [略過] {name} 尚無舊資料可保留，繼續處理下一位\n")
+                    time.sleep(1.0)
+                    continue
             record = {
                 "id": ch.get("id") or f"kol-{idx:02d}",
                 "name": name,

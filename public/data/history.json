@@ -263,10 +263,10 @@
   {
     "date": "2026-12-14",
     "bullCount": 4,
-    "bearCount": 3,
-    "neutralCount": 8,
-    "bullPct": 57,
-    "bearPct": 43,
+    "bearCount": 4,
+    "neutralCount": 7,
+    "bullPct": 50,
+    "bearPct": 50,
     "taiex": 37028.17
   }
 ]
