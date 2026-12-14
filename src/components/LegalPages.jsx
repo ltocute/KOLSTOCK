@@ -309,7 +309,7 @@ export default function LegalPages({ page, onNavigate, onBack }) {
                         value={formState.name}
                         onChange={(e) => setFormState((s) => ({ ...s, name: e.target.value }))}
                         placeholder="您的稱呼或頻道名稱"
-                        className="w-full rounded-lg border border-slate-700/80 bg-[#0D121F] px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
+                        className="min-h-[44px] w-full rounded-lg border border-slate-700/80 bg-[#0D121F] px-3 py-2 text-base text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none sm:min-h-0 sm:text-sm"
                       />
                     </div>
                     <div>
@@ -320,7 +320,7 @@ export default function LegalPages({ page, onNavigate, onBack }) {
                         value={formState.email}
                         onChange={(e) => setFormState((s) => ({ ...s, email: e.target.value }))}
                         placeholder="name@example.com"
-                        className="w-full rounded-lg border border-slate-700/80 bg-[#0D121F] px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
+                        className="min-h-[44px] w-full rounded-lg border border-slate-700/80 bg-[#0D121F] px-3 py-2 text-base text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none sm:min-h-0 sm:text-sm"
                       />
                     </div>
                   </div>
@@ -330,7 +330,7 @@ export default function LegalPages({ page, onNavigate, onBack }) {
                     <select
                       value={formState.topic}
                       onChange={(e) => setFormState((s) => ({ ...s, topic: e.target.value }))}
-                      className="w-full rounded-lg border border-slate-700/80 bg-[#0D121F] px-3 py-2 text-sm text-white focus:border-cyan-400 focus:outline-none"
+                      className="min-h-[44px] w-full rounded-lg border border-slate-700/80 bg-[#0D121F] px-3 py-2 text-base text-white focus:border-cyan-400 focus:outline-none sm:min-h-0 sm:text-sm"
                     >
                       <option value="建議新增頻道">建議新增財經 YouTube 頻道</option>
                       <option value="錯誤或摘要回報">數據誤差／AI 摘要錯誤回報</option>
@@ -347,13 +347,13 @@ export default function LegalPages({ page, onNavigate, onBack }) {
                       value={formState.message}
                       onChange={(e) => setFormState((s) => ({ ...s, message: e.target.value }))}
                       placeholder="請輸入頻道網址、問題描述或合作想法..."
-                      className="w-full rounded-lg border border-slate-700/80 bg-[#0D121F] px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
+                      className="w-full rounded-lg border border-slate-700/80 bg-[#0D121F] px-3 py-2 text-base text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none sm:text-sm"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-cyan-500 to-sky-500 px-4 py-2.5 text-xs font-black text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:brightness-110"
+                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-cyan-500 to-sky-500 px-4 py-2.5 text-xs font-black text-slate-950 shadow-lg shadow-cyan-500/20 transition-transform active:scale-95 hover:brightness-110"
                   >
                     <Send className="h-3.5 w-3.5" />
                     送出聯絡訊息

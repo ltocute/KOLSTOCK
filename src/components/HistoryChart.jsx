@@ -125,7 +125,7 @@ export default function HistoryChart({ history, onOpenMethodology }) {
             <h2 className="text-base font-black tracking-tight text-white sm:text-lg">
               近 {recent.length} 日網紅多空情緒 vs 加權指數走勢圖
             </h2>
-            <span className="font-esports rounded-full border border-sky-400/35 bg-sky-500/10 px-2.5 py-0.5 text-[11px] font-bold tracking-wider text-sky-300">
+            <span className="font-esports rounded-full border border-sky-400/35 bg-sky-500/10 px-2.5 py-0.5 text-xs font-bold tracking-wider text-sky-300">
               ORIGINAL INDEX
             </span>
           </div>
@@ -152,14 +152,14 @@ export default function HistoryChart({ history, onOpenMethodology }) {
               e.stopPropagation();
               onOpenMethodology();
             }}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-950 px-2.5 py-1.5 text-xs font-semibold text-slate-300 transition hover:border-slate-700 hover:text-white"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-950 px-3 py-1.5 text-xs font-semibold text-slate-300 transition-transform active:scale-95 hover:border-slate-700 hover:text-white sm:min-h-0 sm:px-2.5"
           >
-            <BookOpen className="h-3.5 w-3.5 text-cyan-400" />
+            <BookOpen className="h-3.5 w-3.5 shrink-0 text-cyan-400" />
             反指標方法論
           </button>
-          <span className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-1.5 text-xs font-bold text-slate-200">
+          <span className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-1.5 text-xs font-bold text-slate-200 transition-transform active:scale-95 sm:min-h-0">
             {expanded ? '收合走勢圖' : '展開走勢圖'}
-            <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${expanded ? 'rotate-180' : ''}`} />
+            <ChevronDown className={`h-4 w-4 shrink-0 transition-transform duration-300 ${expanded ? 'rotate-180' : ''}`} />
           </span>
         </div>
       </div>
@@ -189,7 +189,7 @@ export default function HistoryChart({ history, onOpenMethodology }) {
           </span>
         </div>
 
-        <span className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${activeZone.badgeClass}`}>
+        <span className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-bold ${activeZone.badgeClass}`}>
           {(activePoint.bullPct >= 75 || activePoint.bullPct <= 25) && <AlertTriangle className="h-3 w-3" />}
           {activeZone.label}
         </span>
@@ -256,7 +256,7 @@ export default function HistoryChart({ history, onOpenMethodology }) {
                   x={padLeft - 10}
                   y={y + 4}
                   textAnchor="end"
-                  className="font-mono-num fill-slate-400 text-[11px]"
+                  className="font-mono-num fill-slate-400 text-xs"
                 >
                   {tick}%
                 </text>
@@ -265,7 +265,7 @@ export default function HistoryChart({ history, onOpenMethodology }) {
                   x={padLeft + plotW + 10}
                   y={y + 4}
                   textAnchor="start"
-                  className="font-mono-num fill-sky-400/80 text-[11px]"
+                  className="font-mono-num fill-sky-400/80 text-xs"
                 >
                   {taiexTicks[idx].toLocaleString()}
                 </text>
@@ -274,10 +274,10 @@ export default function HistoryChart({ history, onOpenMethodology }) {
           })}
 
           {/* Extreme Zone Inline Labels */}
-          <text x={padLeft + 8} y={getBullY(75) - 6} className="fill-[#FF5C7C]/80 text-[10px] font-bold">
+          <text x={padLeft + 8} y={getBullY(75) - 6} className="fill-[#FF5C7C]/80 text-xs font-bold">
             ▲ 75% 極端看多警戒線（過熱反指標）
           </text>
-          <text x={padLeft + 8} y={getBullY(25) + 14} className="fill-[#00E676]/80 text-[10px] font-bold">
+          <text x={padLeft + 8} y={getBullY(25) + 14} className="fill-[#00E676]/80 text-xs font-bold">
             ▼ 25% 極端看空警戒線（恐慌反指標）
           </text>
 
@@ -338,7 +338,7 @@ export default function HistoryChart({ history, onOpenMethodology }) {
                 x={getX(i)}
                 y={height - 12}
                 textAnchor="middle"
-                className="font-mono-num fill-slate-500 text-[11px]"
+                className="font-mono-num fill-slate-500 text-xs"
               >
                 {d.date.slice(5)}
               </text>
@@ -365,7 +365,7 @@ export default function HistoryChart({ history, onOpenMethodology }) {
       </div>
 
       {/* Legend Footer */}
-      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/70 pt-3 text-[11px] text-slate-400">
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/70 pt-3 text-xs text-slate-400">
         <div className="flex flex-wrap items-center gap-4">
           <span className="inline-flex items-center gap-1.5">
             <span className="h-0.5 w-4 bg-[#FF2E5B]" />

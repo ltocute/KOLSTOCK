@@ -102,7 +102,7 @@ export default function KolCard({ kol, isExpanded, onToggle, selectedTicker, onS
             onToggle();
           }
         }}
-        className="cursor-pointer p-4 transition-colors hover:bg-white/[0.02] focus:outline-none sm:p-5"
+        className="cursor-pointer p-4 transition-transform active:scale-[0.98] hover:bg-white/[0.02] focus:outline-none sm:p-5 sm:active:scale-100"
       >
         {/* Top Row: Avatar, Name, Stance Badge */}
         <div className="flex items-start justify-between gap-3">
@@ -121,11 +121,11 @@ export default function KolCard({ kol, isExpanded, onToggle, selectedTicker, onS
                 >
                   {kol.name}
                 </Link>
-                <span className="rounded border border-slate-800 bg-slate-950 px-1.5 py-0.5 text-[10px] font-medium text-slate-400">
+                <span className="rounded border border-slate-800 bg-slate-950 px-1.5 py-0.5 text-xs font-medium text-slate-400">
                   {kol.styleTag}
                 </span>
                 {kol.isStale && (
-                  <span className="rounded border border-amber-400/40 bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">
+                  <span className="rounded border border-amber-400/40 bg-amber-500/15 px-1.5 py-0.5 text-xs font-bold text-amber-300">
                     逾 {kol.validDays || 3} 天未發片・自動觀望
                   </span>
                 )}
@@ -151,7 +151,7 @@ export default function KolCard({ kol, isExpanded, onToggle, selectedTicker, onS
 
         {/* Confidence Energy Meter */}
         <div className="mt-3.5 flex items-center gap-2.5">
-          <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-semibold text-slate-400">
+          <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-slate-400">
             <Flame className={`h-3.5 w-3.5 ${theme.accentText}`} />
             情緒分數
           </span>
@@ -173,7 +173,7 @@ export default function KolCard({ kol, isExpanded, onToggle, selectedTicker, onS
 
         {/* Bottom Preview Row: Tickers + Expand Prompt */}
         <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/80 pt-3">
-          <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
             {kol.tickers.map((ticker) => {
               const isSelected = selectedTicker === ticker;
               return (
@@ -184,13 +184,13 @@ export default function KolCard({ kol, isExpanded, onToggle, selectedTicker, onS
                     e.stopPropagation();
                     onSelectTicker(isSelected ? '' : ticker);
                   }}
-                  className={`inline-flex max-w-full items-center gap-1 break-words rounded-md border px-2 py-0.5 text-[11px] font-semibold transition ${
+                  className={`inline-flex min-h-[44px] max-w-full items-center gap-1 break-words rounded-md border px-2.5 py-1 text-xs font-semibold transition-transform active:scale-95 sm:min-h-0 sm:px-2 sm:py-0.5 ${
                     isSelected
                       ? 'border-cyan-400 bg-cyan-500/20 text-cyan-200'
                       : 'border-slate-700/80 bg-[#090D16] text-slate-300 hover:border-slate-500 hover:text-white'
                   }`}
                 >
-                  <Tag className="h-2.5 w-2.5 shrink-0 opacity-70" />
+                  <Tag className="h-3 w-3 shrink-0 opacity-70" />
                   <span className="truncate">{ticker}</span>
                 </button>
               );
@@ -212,11 +212,11 @@ export default function KolCard({ kol, isExpanded, onToggle, selectedTicker, onS
         <div className="border-t border-slate-800 bg-slate-950/80 px-4 pb-5 pt-4 sm:px-5">
           {/* AI Summary Header */}
           <div className="mb-3 flex items-center justify-between">
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-0.5 text-[11px] font-bold text-cyan-300">
-              <Sparkles className="h-3 w-3" />
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-0.5 text-xs font-bold text-cyan-300">
+              <Sparkles className="h-3 w-3 shrink-0" />
               AI 影片重點摘要
             </div>
-            <span className="font-esports text-[11px] font-semibold tracking-wider text-slate-500">
+            <span className="font-esports text-xs font-semibold tracking-wider text-slate-500">
               {theme.enLabel} REPORT
             </span>
           </div>
@@ -234,7 +234,7 @@ export default function KolCard({ kol, isExpanded, onToggle, selectedTicker, onS
               {kol.points.map((point, index) => (
                 <li key={index} className="flex min-w-0 items-start gap-2.5 text-sm leading-relaxed text-slate-200">
                   <span
-                    className={`font-mono-num tabular-nums mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-[11px] font-extrabold ${theme.pointDot}`}
+                    className={`font-mono-num tabular-nums mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-xs font-extrabold ${theme.pointDot}`}
                   >
                     {index + 1}
                   </span>
@@ -250,7 +250,7 @@ export default function KolCard({ kol, isExpanded, onToggle, selectedTicker, onS
               <Link
                 to={`/kol/${kol.id}`}
                 onClick={(e) => e.stopPropagation()}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-bold text-cyan-300 transition hover:border-cyan-400/60 hover:text-white"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-bold text-cyan-300 transition-transform active:scale-95 hover:border-cyan-400/60 hover:text-white sm:min-h-0"
               >
                 專屬分析頁
                 <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
@@ -261,7 +261,7 @@ export default function KolCard({ kol, isExpanded, onToggle, selectedTicker, onS
                   e.stopPropagation();
                   setShareOpen(true);
                 }}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-bold text-slate-200 transition hover:border-slate-500 hover:text-white"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-bold text-slate-200 transition-transform active:scale-95 hover:border-slate-500 hover:text-white sm:min-h-0"
               >
                 <Share2 className="h-3.5 w-3.5 shrink-0 text-amber-300" />
                 金句分享卡
@@ -272,7 +272,7 @@ export default function KolCard({ kol, isExpanded, onToggle, selectedTicker, onS
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-red-500/40 bg-red-600/20 px-3 py-2 text-xs font-bold text-red-200 transition hover:border-red-400 hover:bg-red-600/35 hover:text-white"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-red-500/40 bg-red-600/20 px-3 py-2 text-xs font-bold text-red-200 transition-transform active:scale-95 hover:border-red-400 hover:bg-red-600/35 hover:text-white sm:min-h-0"
             >
               <Youtube className="h-4 w-4 shrink-0 text-red-400" />
               觀看原影片
@@ -282,34 +282,39 @@ export default function KolCard({ kol, isExpanded, onToggle, selectedTicker, onS
         </div>
       )}
 
-      {/* Quote Share Card Modal — Strictly w-[92vw] max-w-md for 375px mobile safety */}
+      {/* Quote Share Card Modal — Mobile Bottom Sheet, Desktop Centered Dialog */}
       {shareOpen && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={`${kol.name} 金句分享卡`}
           onClick={() => setShareOpen(false)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex min-h-dvh items-end justify-center bg-black/75 p-0 backdrop-blur-sm sm:items-center sm:p-4"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-[92vw] max-w-md overflow-hidden rounded-2xl border border-slate-700 bg-slate-900 shadow-2xl"
+            className="relative w-full overflow-hidden rounded-t-2xl border border-slate-700 bg-slate-900 shadow-2xl sm:w-[92vw] sm:max-w-md sm:rounded-2xl"
           >
             <div className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#FF2E5B] via-amber-400 to-[#00E676]" />
 
-            <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3">
+            {/* Mobile Bottom Sheet Drag Handle */}
+            <div className="flex justify-center pt-2.5 sm:hidden">
+              <div className="h-1 w-10 rounded-full bg-slate-700" />
+            </div>
+
+            <div className="flex items-center justify-between border-b border-slate-800 px-4 py-2.5 sm:py-3">
               <span className="text-xs font-bold text-slate-300">金句分享卡（可截圖或複製分享）</span>
               <button
                 type="button"
                 onClick={() => setShareOpen(false)}
                 aria-label="關閉視窗"
-                className="rounded-lg p-1 text-slate-400 transition hover:bg-slate-800 hover:text-white"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-400 transition-transform active:scale-95 hover:bg-slate-800 hover:text-white sm:h-8 sm:w-8"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="p-5">
+            <div className="p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:pb-5">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex min-w-0 items-center gap-3">
                   <div
@@ -329,28 +334,28 @@ export default function KolCard({ kol, isExpanded, onToggle, selectedTicker, onS
 
               <div className={`mt-4 rounded-xl border p-4 ${theme.quoteBg}`}>
                 <Quote className={`mb-1.5 h-5 w-5 ${theme.quoteIcon}`} />
-                <p className="break-words text-base font-black leading-relaxed text-white">「{kol.quote}」</p>
+                <p className="break-words text-sm font-black leading-relaxed text-white sm:text-base">「{kol.quote}」</p>
               </div>
 
-              <div className="mt-3 flex flex-wrap gap-1.5">
+              <div className="mt-3 flex flex-wrap gap-2">
                 {kol.tickers.map((t) => (
                   <span
                     key={t}
-                    className="rounded-md border border-slate-800 bg-slate-950 px-2 py-0.5 text-[11px] font-semibold text-slate-300"
+                    className="rounded-md border border-slate-800 bg-slate-950 px-2 py-0.5 text-xs font-semibold text-slate-300"
                   >
                     #{t}
                   </span>
                 ))}
               </div>
 
-              <div className="mt-4 flex items-center justify-between border-t border-slate-800 pt-3.5">
-                <span className="text-[11px] font-bold text-slate-500">台股 KOL 多空大亂鬥</span>
+              <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-800 pt-3.5">
+                <span className="text-xs font-bold text-slate-500">台股 KOL 多空大亂鬥</span>
                 <button
                   type="button"
                   onClick={handleCopyQuote}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-cyan-500 px-3.5 py-2 text-xs font-black text-slate-950 transition hover:brightness-110"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-cyan-500 px-4 py-2 text-xs font-black text-slate-950 transition-transform active:scale-95 hover:brightness-110 sm:min-h-0 sm:px-3.5"
                 >
-                  {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                  {copied ? <Check className="h-3.5 w-3.5 shrink-0" /> : <Copy className="h-3.5 w-3.5 shrink-0" />}
                   {copied ? '已複製金句！' : '複製金句與連結'}
                 </button>
               </div>

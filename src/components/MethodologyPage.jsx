@@ -229,10 +229,10 @@ export default function MethodologyPage({ onBack }) {
                     {zone.range}
                   </td>
                   <td className="whitespace-nowrap px-4 py-3.5">
-                    <span className={`inline-block rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${zone.badgeClass}`}>
+                    <span className={`inline-block rounded-full border px-2.5 py-0.5 text-xs font-bold ${zone.badgeClass}`}>
                       {zone.name}
                     </span>
-                    <div className="mt-1 text-[11px] text-slate-500">{zone.signal}</div>
+                    <div className="mt-1 text-xs text-slate-500">{zone.signal}</div>
                   </td>
                   <td className="px-4 py-3.5 leading-relaxed text-slate-300">{zone.meaning}</td>
                   <td className="px-4 py-3.5 leading-relaxed text-slate-200">{zone.action}</td>

@@ -484,7 +484,7 @@ export default function App({ initialData }) {
   );
 
   return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-slate-950 text-slate-100">
+    <div className="min-h-dvh w-full overflow-x-hidden bg-slate-950 text-slate-100">
       <Header
         activePage={activePage}
         onNavigate={handleNavigate}
@@ -570,7 +570,7 @@ export default function App({ initialData }) {
         </Routes>
       </main>
 
-      <footer className="mt-14 border-t border-slate-800 bg-slate-950 py-8 text-xs text-slate-400">
+      <footer className="mt-14 border-t border-slate-800 bg-slate-950 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-8 text-xs text-slate-400">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
             <div className="text-center sm:text-left">
@@ -580,7 +580,7 @@ export default function App({ initialData }) {
               </p>
             </div>
 
-            <nav aria-label="頁尾導覽連結" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            <nav aria-label="頁尾導覽連結" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 sm:gap-x-5">
               {[
                 { id: 'methodology', label: '指標計算方法論' },
                 { id: 'about', label: '關於我們' },
@@ -592,7 +592,7 @@ export default function App({ initialData }) {
                   key={link.id}
                   type="button"
                   onClick={() => handleNavigate(link.id)}
-                  className={`font-semibold transition ${
+                  className={`inline-flex min-h-[44px] items-center px-1 font-semibold transition-transform active:scale-95 sm:min-h-0 sm:px-0 ${
                     activePage === link.id
                       ? 'text-cyan-300 underline underline-offset-4'
                       : 'text-slate-400 hover:text-white'
@@ -604,7 +604,7 @@ export default function App({ initialData }) {
             </nav>
           </div>
 
-          <div className="mt-5 border-t border-slate-800/70 pt-4 text-center text-[11px] leading-relaxed text-slate-500 sm:text-left">
+          <div className="mt-5 border-t border-slate-800/70 pt-4 text-center text-xs leading-relaxed text-slate-500 sm:text-left">
             免責警語：本站 AI 摘要、多空血條與歷史走勢圖僅供資訊整理與研究參考，不構成任何投資建議或買賣邀約。投資一定有風險，請審慎評估並自負盈虧。
           </div>
         </div>

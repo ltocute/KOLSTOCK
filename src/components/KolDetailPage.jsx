@@ -239,16 +239,16 @@ export default function KolDetailPage({ kols, latestDate, onSelectTicker, onSele
           {/* Stance & Score Highlight Box */}
           <div className="flex items-center gap-4 rounded-xl border border-slate-800 bg-slate-950 px-5 py-3.5">
             <div>
-              <div className="text-[11px] font-medium text-slate-400">最新多空立場</div>
+              <div className="text-xs font-medium text-slate-400">最新多空立場</div>
               <div className={`mt-1 inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-sm font-black ${theme.badge}`}>
-                <StanceIcon className="h-4 w-4" />
+                <StanceIcon className="h-4 w-4 shrink-0" />
                 {displayLabel}
               </div>
             </div>
             <div className="h-10 w-px bg-slate-800" />
             <div className="text-right">
-              <div className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-400">
-                <Flame className={`h-3.5 w-3.5 ${theme.accentText}`} />
+              <div className="inline-flex items-center gap-1 text-xs font-medium text-slate-400">
+                <Flame className={`h-3.5 w-3.5 shrink-0 ${theme.accentText}`} />
                 情緒分數
               </div>
               <div className={`font-mono-num tabular-nums text-2xl font-black ${theme.accentText}`}>
@@ -364,7 +364,7 @@ export default function KolDetailPage({ kols, latestDate, onSelectTicker, onSele
                 <Link
                   key={peer.id}
                   to={`/kol/${peer.id}`}
-                  className="group flex flex-col justify-between rounded-xl border border-slate-800 bg-slate-950 p-4 transition hover:border-slate-600"
+                  className="group flex flex-col justify-between rounded-xl border border-slate-800 bg-slate-950 p-4 transition-transform active:scale-95 hover:border-slate-600"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
@@ -378,10 +378,10 @@ export default function KolDetailPage({ kols, latestDate, onSelectTicker, onSele
                           <div className="truncate text-sm font-bold text-white group-hover:text-cyan-300">
                             {peer.name}
                           </div>
-                          <div className="truncate text-[11px] text-slate-400">{peer.publishedAt}</div>
+                          <div className="truncate text-xs text-slate-400">{peer.publishedAt}</div>
                         </div>
                       </div>
-                      <span className={`font-mono-num tabular-nums shrink-0 rounded-md border px-2 py-0.5 text-[11px] font-bold ${pTheme.badge}`}>
+                      <span className={`font-mono-num tabular-nums shrink-0 rounded-md border px-2 py-0.5 text-xs font-bold ${pTheme.badge}`}>
                         {peer.stanceLabel || pTheme.label} {peer.signedScore > 0 ? `+${peer.signedScore}` : peer.signedScore}
                       </span>
                     </div>
@@ -389,7 +389,7 @@ export default function KolDetailPage({ kols, latestDate, onSelectTicker, onSele
                       {peer.videoTitle}
                     </p>
                   </div>
-                  <div className="mt-3 flex items-center justify-end text-[11px] font-semibold text-cyan-400">
+                  <div className="mt-3 flex items-center justify-end text-xs font-semibold text-cyan-400">
                     查看專屬分析頁
                     <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                   </div>

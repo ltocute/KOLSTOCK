@@ -201,20 +201,20 @@ export default function StockDetailPage({ hotStocks, latestDate }) {
 
           {/* 3-Box Counters */}
           <div className="grid grid-cols-3 gap-2.5">
-            <div className="rounded-xl border border-slate-800 bg-slate-950 px-4 py-3 text-center">
-              <div className="text-[11px] font-medium text-slate-400">紅牛看多</div>
+            <div className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-3 text-center sm:px-4">
+              <div className="text-xs font-medium text-slate-400">紅牛看多</div>
               <div className="font-mono-num tabular-nums mt-1 text-2xl font-black text-[#FF5C7C]">
                 {stock.bullish_count}
               </div>
             </div>
-            <div className="rounded-xl border border-slate-800 bg-slate-950 px-4 py-3 text-center">
-              <div className="text-[11px] font-medium text-slate-400">中立觀望</div>
+            <div className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-3 text-center sm:px-4">
+              <div className="text-xs font-medium text-slate-400">中立觀望</div>
               <div className="font-mono-num tabular-nums mt-1 text-2xl font-black text-amber-300">
                 {stock.neutral_count}
               </div>
             </div>
-            <div className="rounded-xl border border-slate-800 bg-slate-950 px-4 py-3 text-center">
-              <div className="text-[11px] font-medium text-slate-400">綠熊看空</div>
+            <div className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-3 text-center sm:px-4">
+              <div className="text-xs font-medium text-slate-400">綠熊看空</div>
               <div className="font-mono-num tabular-nums mt-1 text-2xl font-black text-[#00E676]">
                 {stock.bearish_count}
               </div>
@@ -277,7 +277,7 @@ export default function StockDetailPage({ hotStocks, latestDate }) {
                           >
                             {kol.name}
                           </Link>
-                          <span className="rounded border border-slate-800 bg-slate-950 px-1.5 py-0.5 text-[10px] font-medium text-slate-400">
+                          <span className="rounded border border-slate-800 bg-slate-950 px-1.5 py-0.5 text-xs font-medium text-slate-400">
                             {kol.styleTag}
                           </span>
                         </div>
@@ -305,7 +305,7 @@ export default function StockDetailPage({ hotStocks, latestDate }) {
                   {kol.key_quote && (
                     <div className={`mt-3 rounded-xl border p-3 ${theme.quoteBg}`}>
                       <Quote className={`mb-1 h-3.5 w-3.5 shrink-0 ${theme.quoteIcon}`} />
-                      <p className="break-words text-xs font-bold leading-relaxed text-white sm:text-sm">「{kol.key_quote}」</p>
+                      <p className="break-words text-sm font-bold leading-relaxed text-white">「{kol.key_quote}」</p>
                     </div>
                   )}
 
@@ -313,9 +313,9 @@ export default function StockDetailPage({ hotStocks, latestDate }) {
                   {Array.isArray(kol.summary) && kol.summary.length > 0 && (
                     <ul className="mt-3.5 space-y-2">
                       {kol.summary.map((point, i) => (
-                        <li key={i} className="flex min-w-0 items-start gap-2.5 text-xs leading-relaxed text-slate-300 sm:text-sm">
+                        <li key={i} className="flex min-w-0 items-start gap-2.5 text-sm leading-relaxed text-slate-300">
                           <span
-                            className={`font-mono-num tabular-nums mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded text-[11px] font-extrabold ${theme.pointDot}`}
+                            className={`font-mono-num tabular-nums mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded text-xs font-extrabold ${theme.pointDot}`}
                           >
                             {i + 1}
                           </span>
@@ -330,20 +330,20 @@ export default function StockDetailPage({ hotStocks, latestDate }) {
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 pt-3.5">
                   <Link
                     to={`/kol/${kol.id}`}
-                    className="inline-flex items-center gap-1 rounded-lg border border-slate-800 bg-slate-950 px-3 py-1.5 text-xs font-bold text-cyan-300 transition hover:border-slate-600 hover:text-white"
+                    className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-slate-800 bg-slate-950 px-3 py-1.5 text-xs font-bold text-cyan-300 transition-transform active:scale-95 hover:border-slate-600 hover:text-white sm:min-h-0"
                   >
                     網紅專屬頁
-                    <ArrowUpRight className="h-3.5 w-3.5" />
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
                   </Link>
                   <a
                     href={kol.youtubeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-red-500/40 bg-red-600/20 px-3 py-1.5 text-xs font-bold text-red-200 transition hover:border-red-400 hover:bg-red-600/35 hover:text-white"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-red-500/40 bg-red-600/20 px-3 py-1.5 text-xs font-bold text-red-200 transition-transform active:scale-95 hover:border-red-400 hover:bg-red-600/35 hover:text-white sm:min-h-0"
                   >
-                    <Youtube className="h-4 w-4 text-red-400" />
+                    <Youtube className="h-4 w-4 shrink-0 text-red-400" />
                     觀看 YouTube 原影片
-                    <ExternalLink className="h-3 w-3 opacity-80" />
+                    <ExternalLink className="h-3 w-3 shrink-0 opacity-80" />
                   </a>
                 </div>
               </div>
@@ -361,10 +361,10 @@ export default function StockDetailPage({ hotStocks, latestDate }) {
               <Link
                 key={item.slug}
                 to={`/stock/${item.slug}`}
-                className="inline-flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-950 px-3 py-1.5 text-xs font-semibold text-slate-300 transition hover:border-slate-600 hover:text-white"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-800 bg-slate-950 px-3 py-1.5 text-xs font-semibold text-slate-300 transition-transform active:scale-95 hover:border-slate-600 hover:text-white sm:min-h-0"
               >
                 <span>{item.stock_name}</span>
-                <span className="font-mono-num tabular-nums text-[11px] text-slate-400">
+                <span className="font-mono-num tabular-nums text-xs text-slate-400">
                   {item.mention_count}位 ({item.bullish_count}多/{item.bearish_count}空)
                 </span>
               </Link>

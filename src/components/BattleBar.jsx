@@ -68,11 +68,11 @@ export default function BattleBar({ bullList, bearList, neutralCount }) {
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
               <span className="truncate text-sm font-black tracking-wide text-[#FF4D73] sm:text-2xl">紅牛看多</span>
-              <span className="font-esports hidden rounded bg-[#FF2E5B]/20 px-2 py-0.5 text-[11px] font-bold tracking-wider text-[#FF6B8A] sm:inline-block">
+              <span className="font-esports hidden rounded bg-[#FF2E5B]/20 px-2 py-0.5 text-xs font-bold tracking-wider text-[#FF6B8A] sm:inline-block">
                 BULL
               </span>
             </div>
-            <div className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11px] text-slate-400 sm:mt-1.5 sm:text-xs">
+            <div className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs text-slate-400 sm:mt-1.5">
               <span className="inline-flex items-center gap-1 font-semibold text-slate-300">
                 <TrendingUp className="h-3 w-3 shrink-0 text-[#FF2E5B] sm:h-3.5 sm:w-3.5" />
                 <span className="font-mono-num tabular-nums text-sm font-black text-white sm:text-lg">{bullCount}</span> 位
@@ -102,12 +102,12 @@ export default function BattleBar({ bullList, bearList, neutralCount }) {
         <div className="flex min-w-0 items-center justify-end gap-2.5 text-right sm:gap-4">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2">
-              <span className="font-esports hidden rounded bg-[#00E676]/15 px-2 py-0.5 text-[11px] font-bold tracking-wider text-[#4DFF9B] sm:inline-block">
+              <span className="font-esports hidden rounded bg-[#00E676]/15 px-2 py-0.5 text-xs font-bold tracking-wider text-[#4DFF9B] sm:inline-block">
                 BEAR
               </span>
               <span className="truncate text-sm font-black tracking-wide text-[#00E676] sm:text-2xl">綠熊看空</span>
             </div>
-            <div className="mt-0.5 flex flex-wrap items-center justify-end gap-x-2.5 gap-y-0.5 text-[11px] text-slate-400 sm:mt-1.5 sm:text-xs">
+            <div className="mt-0.5 flex flex-wrap items-center justify-end gap-x-2.5 gap-y-0.5 text-xs text-slate-400 sm:mt-1.5">
               <span className="hidden sm:inline">
                 平均戰力 <span className="font-mono-num tabular-nums font-bold text-[#4DFF9B]">{bearAvgConfidence}</span>
               </span>
@@ -139,7 +139,7 @@ export default function BattleBar({ bullList, bearList, neutralCount }) {
 
           {/* Center Clash Divider */}
           <div className="relative z-20 -mx-1.5 flex items-center justify-center sm:-mx-2">
-            <div className="font-esports flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-amber-300/90 bg-slate-950 text-[11px] font-black tracking-tighter text-amber-300 shadow-[0_0_16px_rgba(251,191,36,0.65)] sm:h-10 sm:w-10 sm:text-xs">
+            <div className="font-esports flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-amber-300/90 bg-slate-950 text-xs font-black tracking-tighter text-amber-300 shadow-[0_0_16px_rgba(251,191,36,0.65)] sm:h-10 sm:w-10">
               VS
             </div>
           </div>
@@ -157,7 +157,7 @@ export default function BattleBar({ bullList, bearList, neutralCount }) {
         </div>
 
         {/* Scale ticks */}
-        <div className="mt-2 flex items-center justify-between text-[11px] font-medium text-slate-400 sm:mt-2.5 sm:text-xs">
+        <div className="mt-2 flex items-center justify-between text-xs font-medium text-slate-400 sm:mt-2.5">
           <span className="text-[#FF5C7C]/85">▲ 紅牛優勢區</span>
           <span className="font-mono-num tabular-nums text-slate-400">50% 分水嶺</span>
           <span className="text-[#00E676]/85">綠熊優勢區 ▼</span>

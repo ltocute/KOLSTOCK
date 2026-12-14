@@ -48,7 +48,7 @@ export default function DailyReportCard({ report, selectedTicker, onSelectTicker
             <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-amber-400/40 bg-amber-500/15 text-amber-300">
               <Newspaper className="h-4 w-4" />
             </span>
-            <span className="font-esports rounded-full border border-amber-400/35 bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-bold tracking-widest text-amber-300">
+            <span className="font-esports rounded-full border border-amber-400/35 bg-amber-500/10 px-2.5 py-0.5 text-xs font-bold tracking-widest text-amber-300">
               DAILY AI BRIEFING
             </span>
             <h2 className="break-words text-sm font-black leading-snug tracking-tight text-white sm:truncate sm:text-lg">
@@ -87,9 +87,9 @@ export default function DailyReportCard({ report, selectedTicker, onSelectTicker
             </div>
           )}
 
-          <span className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-1.5 text-xs font-bold text-slate-200">
+          <span className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-1.5 text-xs font-bold text-slate-200 transition-transform active:scale-95 sm:min-h-0">
             {expanded ? '收合日報' : '展開總結日報'}
-            <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${expanded ? 'rotate-180' : ''}`} />
+            <ChevronDown className={`h-4 w-4 shrink-0 transition-transform duration-300 ${expanded ? 'rotate-180' : ''}`} />
           </span>
         </div>
       </div>
@@ -109,7 +109,7 @@ export default function DailyReportCard({ report, selectedTicker, onSelectTicker
                   className="rounded-xl border border-slate-800 bg-slate-950/70 p-4 transition hover:border-slate-700"
                 >
                   <h3 className="flex items-center gap-2 text-sm font-bold text-slate-100">
-                    <span className="font-mono-num tabular-nums flex h-5 w-5 shrink-0 items-center justify-center rounded bg-slate-800 text-[11px] font-extrabold text-cyan-300">
+                    <span className="font-mono-num tabular-nums flex h-5 w-5 shrink-0 items-center justify-center rounded bg-slate-800 text-xs font-extrabold text-cyan-300">
                       {idx + 1}
                     </span>
                     {sec.heading}
@@ -134,7 +134,7 @@ export default function DailyReportCard({ report, selectedTicker, onSelectTicker
                     key={ticker}
                     type="button"
                     onClick={() => onSelectTicker(active ? '' : ticker)}
-                    className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-semibold transition ${
+                    className={`inline-flex min-h-[44px] items-center gap-1 rounded-md border px-2.5 py-1 text-xs font-semibold transition-transform active:scale-95 sm:min-h-0 sm:px-2 sm:py-0.5 ${
                       active
                         ? 'border-cyan-400 bg-cyan-500/20 text-cyan-200'
                         : 'border-slate-700/80 bg-[#080B13] text-slate-300 hover:border-slate-500 hover:text-white'
