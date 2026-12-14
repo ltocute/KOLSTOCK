@@ -124,7 +124,7 @@ export default function KolCard({ kol, isExpanded, onToggle, selectedTicker, onS
             className={`inline-flex shrink-0 items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-bold ${theme.badge}`}
           >
             <StanceIcon className="h-3.5 w-3.5" />
-            <span>{theme.label}</span>
+            <span>{kol.stanceLabel || theme.label}</span>
           </div>
         </div>
 
@@ -132,7 +132,7 @@ export default function KolCard({ kol, isExpanded, onToggle, selectedTicker, onS
         <div className="mt-3.5 flex items-center gap-2.5">
           <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-semibold text-slate-400">
             <Flame className={`h-3.5 w-3.5 ${theme.accentText}`} />
-            戰力指數
+            情緒分數
           </span>
           <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-950">
             <div
@@ -140,7 +140,9 @@ export default function KolCard({ kol, isExpanded, onToggle, selectedTicker, onS
               className={`h-full rounded-full bg-gradient-to-r ${theme.barFill} transition-all duration-500`}
             />
           </div>
-          <span className={`font-mono-num tabular-nums text-xs font-extrabold ${theme.accentText}`}>{kol.confidence}%</span>
+          <span className={`font-mono-num tabular-nums text-xs font-extrabold ${theme.accentText}`}>
+            {kol.signedScore > 0 ? `+${kol.signedScore}` : kol.signedScore}
+          </span>
         </div>
 
         {/* Video Title */}

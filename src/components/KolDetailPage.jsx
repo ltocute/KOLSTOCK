@@ -109,11 +109,13 @@ export default function KolDetailPage({ kols, latestDate, onSelectTicker, onSele
 
   const theme = STANCE_THEME[kol.stance] || STANCE_THEME.neutral;
   const StanceIcon = theme.Icon;
+  const displayLabel = kol.stanceLabel || theme.label;
+  const signedDisplay = kol.signedScore > 0 ? `+${kol.signedScore}` : `${kol.signedScore ?? kol.confidence}`;
   const displayDate = latestDate || new Date().toISOString().slice(0, 10);
   const isoDateModified = `${displayDate}T19:00:00+08:00`;
   const siteOrigin = typeof window !== 'undefined' ? window.location.origin : 'https://kolstock.vercel.app';
   const pageUrl = `${siteOrigin}/kol/${kol.id}`;
-  const seoTitle = `${kol.name}最新看法：${theme.label}｜${displayDate} 台股大盤摘要 - 台股KOL多空大亂鬥`;
+  const seoTitle = `${kol.name}最新看法：${displayLabel}｜${displayDate} 台股大盤摘要 - 台股KOL多空大亂鬥`;
   const seoDescription = buildShortDescription(kol);
 
   const articleSchema = {
@@ -240,17 +242,17 @@ export default function KolDetailPage({ kols, latestDate, onSelectTicker, onSele
               <div className="text-[11px] font-medium text-slate-400">最新多空立場</div>
               <div className={`mt-1 inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-sm font-black ${theme.badge}`}>
                 <StanceIcon className="h-4 w-4" />
-                {theme.label}派
+                {displayLabel}
               </div>
             </div>
             <div className="h-10 w-px bg-slate-800" />
             <div className="text-right">
               <div className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-400">
                 <Flame className={`h-3.5 w-3.5 ${theme.accentText}`} />
-                戰力分數
+                情緒分數
               </div>
               <div className={`font-mono-num tabular-nums text-2xl font-black ${theme.accentText}`}>
-                {kol.confidence}%
+                {signedDisplay}
               </div>
             </div>
           </div>
@@ -380,7 +382,7 @@ export default function KolDetailPage({ kols, latestDate, onSelectTicker, onSele
                         </div>
                       </div>
                       <span className={`font-mono-num tabular-nums shrink-0 rounded-md border px-2 py-0.5 text-[11px] font-bold ${pTheme.badge}`}>
-                        {pTheme.label} {peer.confidence}%
+                        {peer.stanceLabel || pTheme.label} {peer.signedScore > 0 ? `+${peer.signedScore}` : peer.signedScore}
                       </span>
                     </div>
                     <p className="mt-2.5 line-clamp-2 text-xs leading-relaxed text-slate-400 group-hover:text-slate-300">

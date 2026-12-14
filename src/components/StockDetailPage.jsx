@@ -294,7 +294,7 @@ export default function StockDetailPage({ hotStocks, latestDate }) {
 
                     <div className={`font-mono-num tabular-nums inline-flex shrink-0 items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-extrabold ${theme.badge}`}>
                       <StanceIcon className="h-3.5 w-3.5" />
-                      {theme.label} {kol.score}%
+                      {kol.stance_label || theme.label} {kol.score > 0 ? `+${kol.score}` : kol.score}
                     </div>
                   </div>
 

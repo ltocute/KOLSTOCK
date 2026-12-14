@@ -68,15 +68,15 @@ MAX_TRANSCRIPT_CHARS = 15000
 
 
 class KolAnalysisSchema(BaseModel):
-    """Gemini 強制輸出的結構化分析格式。"""
+    """Gemini 強制輸出的結構化分析格式（-100 ~ +100 有號多空分數 + 迫選機制）。"""
 
     sentiment: Literal["bull", "bear", "neutral"] = Field(
-        description="整體台股/大盤多空立場：看多填 bull、看空填 bear、中立或觀望填 neutral"
+        description="整體台股/大盤多空立場：只要有偏多操作傾向填 bull、只要有偏空或保守防禦傾向填 bear；僅純教學/純新聞完全無方向時才填 neutral"
     )
     score: int = Field(
-        ge=0,
+        ge=-100,
         le=100,
-        description="立場強度 / 信心戰力指數（0 到 100 的整數，越堅定越高）",
+        description="有號多空情緒分數（-100 到 +100）：強烈看多 +50~+100、謹慎偏多 +15~+45、純觀望 -10~+10、謹慎偏空 -15~-45、強烈看空 -50~-100",
     )
     key_quote: str = Field(
         description="一句最具代表性、吸睛且符合該網紅語氣的繁體中文核心金句（20~45字，不含引號）"
@@ -91,6 +91,19 @@ class KolAnalysisSchema(BaseModel):
         max_length=4,
         description="影片中重點提及的台股/美股標的或指數標籤，格式如 '2330 台積電'、'0050 元大台灣50'、'加權指數'、'NVDA'",
     )
+
+
+def derive_sentiment_and_label(score: int) -> tuple[Literal["bull", "bear", "neutral"], str]:
+    """依 -100 ~ +100 分數門檻強制對齊多空陣營與 5 級細分立場標籤（stance_label）。"""
+    if score >= 60:
+        return "bull", "強力看多"
+    if score >= 11:
+        return "bull", "謹慎偏多"
+    if score <= -60:
+        return "bear", "強力看空"
+    if score <= -11:
+        return "bear", "謹慎偏空"
+    return "neutral", "純觀望"
 
 
 class DailyReportSection(BaseModel):
@@ -454,6 +467,13 @@ def generate_hot_stocks(results: list[dict]) -> list[dict]:
         if stance not in ("bull", "bear", "neutral"):
             stance = "neutral"
 
+        raw_score = int(r.get("score") if r.get("score") is not None else r.get("confidence", 0))
+        stance_label = r.get("stance_label")
+        if not stance_label:
+            _, stance_label = derive_sentiment_and_label(
+                raw_score if stance != "bear" or raw_score <= 0 else -abs(raw_score)
+            )
+
         kol_entry = {
             "id": r.get("id", ""),
             "name": r.get("name", ""),
@@ -461,7 +481,8 @@ def generate_hot_stocks(results: list[dict]) -> list[dict]:
             "avatarInitials": r.get("avatarInitials") or (r.get("name") or "K")[0],
             "styleTag": r.get("category") or r.get("styleTag") or "台股財經",
             "sentiment": stance,
-            "score": int(r.get("score") or r.get("confidence") or 50),
+            "stance_label": stance_label,
+            "score": raw_score,
             "key_quote": r.get("key_quote") or r.get("quote") or "",
             "summary": r.get("summary") or r.get("points") or [],
             "videoTitle": r.get("videoTitle") or "",
@@ -705,6 +726,20 @@ def _call_gemini_structured(
     raise RuntimeError("Gemini 分析未回傳結果")
 
 
+STANCE_SCORING_RULES = """請嚴格遵守以下評分與迫選規則：
+1. 一律使用繁體中文（台灣股市慣用語，如：權值股、外資、投信、均線、台積電）。
+2. 【嚴格限縮中立（迫選機制）】只有在影片屬於「純財經教學、純新聞播報、完全沒有對大盤或操作給出任何方向」時，才允許給 neutral（score 介於 -10 到 +10）。
+3. 只要網紅在語意或操作建議中帶有隱含傾向，必須強制歸類為偏多或偏空：
+   - 歸類為 bull（score 給予 +15 ~ +45，對應「謹慎偏多」）：例如提到「拉回找買點」、「選股不選市」、「逢低佈局」、「長線看好」、「分批承接」、「跌深可撿便宜」等。
+   - 歸類為 bear（score 給予 -15 ~ -45，對應「謹慎偏空」）：例如提到「居高思危」、「多留現金」、「減碼觀望」、「反彈找賣點」、「防範回檔」、「先別急著追價」等。
+   - 強烈看多（score 給予 +50 ~ +100，+60 以上為「強力看多」）：明確喊買、看主升段、強調強烈反彈或底部翻多轉折。
+   - 強烈看空（score 給予 -50 ~ -100，-60 以下為「強力看空」）：明確喊空、看破底、警告逃命波或全面避險。
+4. 請以講者在影片內容中的實際操作建議與論點為準，切勿被聳動的「標題黨／反問句」誤導。
+5. key_quote 提煉出一句最有張力與辨識度的核心金句。
+6. summary 必須恰好為 3 點陣列，具體摘要影片提到的產業、籌碼、總經或操作重點。
+7. tags 列出 1~4 個最相關的股票代號與名稱或指數標籤（例如 "2330 台積電"、"0050 元大台灣50"、"加權指數"）。"""
+
+
 def analyze_with_gemini(
     client: genai.Client,
     model: str,
@@ -724,13 +759,7 @@ def analyze_with_gemini(
 {desc_block}【影片逐字稿字幕】
 {transcript}
 
-請嚴格遵守以下規則：
-1. 一律使用繁體中文（台灣股市慣用語，如：權值股、外資、投信、均線、台積電）。
-2. sentiment 只能是 "bull"（看多）、"bear"（看空）或 "neutral"（中立觀望）。請以講者在逐字稿中的實際操作建議與論點為準，切勿被聳動的「標題黨／反問句」誤導。
-3. score 為 0~100 整數，代表該網紅在這支影片中立場的堅定程度。
-4. key_quote 提煉出一句最有張力與辨識度的核心金句。
-5. summary 必須恰好為 3 點陣列，具體摘要影片提到的產業、籌碼、總經或操作重點。
-6. tags 列出 1~4 個最相關的股票代號與名稱或指數標籤（例如 "2330 台積電"、"0050 元大台灣50"、"加權指數"）。
+{STANCE_SCORING_RULES}
 """
     return _call_gemini_structured(client, model, prompt, label="第一層文字")
 
@@ -751,13 +780,7 @@ def analyze_youtube_video_with_gemini(
 【分析流派】{channel_info.get("category") or channel_info.get("styleTag", "台股財經")}
 【影片標題】{video_info["title"]}
 
-{desc_block}請嚴格遵守以下規則：
-1. 一律使用繁體中文（台灣股市慣用語，如：權值股、外資、投信、均線、台積電）。
-2. sentiment 只能是 "bull"（看多）、"bear"（看空）或 "neutral"（中立觀望）。請以講者在影片語音中的實際立場與操作建議為準，切勿被標題黨反問句誤導。
-3. score 為 0~100 整數，代表該網紅在這支影片中立場的堅定程度。
-4. key_quote 提煉出一句講者在影片中最具代表性的核心金句。
-5. summary 必須恰好為 3 點陣列，具體摘要影片提到的產業、籌碼、總經或操作重點。
-6. tags 列出 1~4 個影片重點提及的股票代號與名稱或指數標籤（例如 "2330 台積電"、"0050 元大台灣50"、"加權指數"）。
+{desc_block}{STANCE_SCORING_RULES}
 """
     video_part = types.Part.from_uri(file_uri=youtube_url, mime_type="video/mp4")
     # 限制只處理前 10 分鐘（600s）並降低抽幀率至 0.2 fps，專注聽語音且避免超長直播逾時
@@ -891,7 +914,8 @@ def main() -> int:
                     "publishedAt": format_relative_time(video["published"]),
                     "youtubeUrl": video["link"],
                     "sentiment": "neutral",
-                    "score": 50,
+                    "stance_label": "純觀望",
+                    "score": 0,
                     "key_quote": base.get("key_quote")
                     or f"已超過 {valid_days} 天未發布新影片，系統自動移至觀望區等待最新觀點。",
                     "summary": base.get("summary")
@@ -942,6 +966,7 @@ def main() -> int:
                         print(f"  [略過] {name} 尚無舊資料可保留，繼續處理下一位\n")
                     time.sleep(1.0)
                     continue
+            derived_sentiment, stance_label = derive_sentiment_and_label(analysis.score)
             record = {
                 "id": ch.get("id") or f"kol-{idx:02d}",
                 "name": name,
@@ -957,8 +982,9 @@ def main() -> int:
                 "videoTitle": video["title"],
                 "publishedAt": format_relative_time(video["published"]),
                 "youtubeUrl": video["link"],
-                # Gemini 結構化輸出標準欄位
-                "sentiment": analysis.sentiment,
+                # Gemini 結構化輸出標準欄位（依 -100 ~ +100 分數強制對齊 stance_label）
+                "sentiment": derived_sentiment,
+                "stance_label": stance_label,
                 "score": analysis.score,
                 "key_quote": analysis.key_quote,
                 "summary": analysis.summary,
@@ -966,7 +992,10 @@ def main() -> int:
             }
             results.append(record)
             updated_count += 1
-            print(f"  分析完成：立場={analysis.sentiment} | 戰力={analysis.score}% | 標籤={analysis.tags}\n")
+            score_display = f"+{analysis.score}" if analysis.score > 0 else str(analysis.score)
+            print(
+                f"  分析完成：立場={derived_sentiment}（{stance_label}）| 分數={score_display} | 標籤={analysis.tags}\n"
+            )
         except Exception as exc:
             if existing:
                 results.append(existing)

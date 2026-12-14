@@ -41,13 +41,26 @@ const LEGAL_META = {
   },
 };
 
+function deriveStanceLabel(signedScore, stance) {
+  if (signedScore >= 60) return '強力看多';
+  if (signedScore >= 11) return '謹慎偏多';
+  if (signedScore <= -60) return '強力看空';
+  if (signedScore <= -11) return '謹慎偏空';
+  if (stance === 'bull') return '謹慎偏多';
+  if (stance === 'bear') return '謹慎偏空';
+  return '純觀望';
+}
+
 function normalizeKol(raw, index) {
   const stanceRaw = (raw.sentiment ?? raw.stance ?? 'neutral').toLowerCase();
   const stance = stanceRaw === 'bull' || stanceRaw === 'bear' ? stanceRaw : 'neutral';
-  const confidenceValue = Number(raw.score ?? raw.confidence ?? 50);
-  const confidence = Number.isFinite(confidenceValue)
-    ? Math.max(0, Math.min(100, Math.round(confidenceValue)))
-    : 50;
+  const rawNum = Number(raw.score ?? raw.confidence ?? 0);
+  const clamped = Number.isFinite(rawNum) ? Math.max(-100, Math.min(100, Math.round(rawNum))) : 0;
+  // 相容舊資料（舊版 bear 為正數 0~100，新版為有號 -100~+100）
+  const signedScore =
+    stance === 'bear' && clamped > 0 ? -clamped : stance === 'neutral' && clamped === 50 && !raw.stance_label ? 0 : clamped;
+  const confidence = Math.abs(signedScore);
+  const stanceLabel = raw.stance_label || deriveStanceLabel(signedScore, stance);
   const points = Array.isArray(raw.summary)
     ? raw.summary
     : Array.isArray(raw.points)
@@ -69,6 +82,8 @@ function normalizeKol(raw, index) {
     validDays: raw.valid_days ?? null,
     isStale: Boolean(raw.isStale),
     stance,
+    stanceLabel,
+    signedScore,
     confidence,
     quote: raw.key_quote ?? raw.quote ?? '',
     points,
