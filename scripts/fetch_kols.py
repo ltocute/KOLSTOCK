@@ -189,10 +189,11 @@ def fetch_latest_video(channel_info: dict) -> dict | None:
     }
 
 
-def fetch_chinese_transcript(video_id: str) -> str | None:
+def fetch_chinese_transcript(video_id: str) -> tuple[str | None, str | None]:
     """
     抓取指定影片的繁體中文 / 中文字幕。
     同時相容 youtube-transcript-api v1.x 與 0.6.x。
+    回傳 (字幕文字或 None, 失敗原因類別名稱或 None)。
     """
     try:
         # youtube-transcript-api >= 1.0 寫法
@@ -201,24 +202,30 @@ def fetch_chinese_transcript(video_id: str) -> str | None:
             try:
                 fetched = ytt_api.fetch(video_id, languages=TRANSCRIPT_LANG_PRIORITY)
                 text = " ".join(snippet.text.strip() for snippet in fetched if snippet.text.strip())
-                return text[:MAX_TRANSCRIPT_CHARS] if text else None
-            except Exception:
-                # 嘗試列出所有可用字幕並尋找中文字幕或可翻譯字幕
-                transcript_list = ytt_api.list(video_id)
-                for transcript in transcript_list:
-                    if transcript.language_code.lower().startswith("zh"):
-                        fetched = transcript.fetch()
-                        text = " ".join(s.text.strip() for s in fetched if s.text.strip())
-                        return text[:MAX_TRANSCRIPT_CHARS] if text else None
-                return None
+                return (text[:MAX_TRANSCRIPT_CHARS], None) if text else (None, "EmptyTranscript")
+            except Exception as primary_exc:
+                # 嘗試列出所有可用字幕並尋找中文字幕
+                try:
+                    transcript_list = ytt_api.list(video_id)
+                    for transcript in transcript_list:
+                        if transcript.language_code.lower().startswith("zh"):
+                            fetched = transcript.fetch()
+                            text = " ".join(s.text.strip() for s in fetched if s.text.strip())
+                            return (text[:MAX_TRANSCRIPT_CHARS], None) if text else (None, "EmptyTranscript")
+                    return None, "NoChineseTranscript"
+                except Exception as list_exc:
+                    err_name = list_exc.__class__.__name__ or primary_exc.__class__.__name__
+                    print(f"  [防呆] 影片 {video_id} 無法取得中文字幕（{err_name}）")
+                    return None, err_name
 
         # youtube-transcript-api 0.6.x 寫法
         segments = YouTubeTranscriptApi.get_transcript(video_id, languages=TRANSCRIPT_LANG_PRIORITY)
         text = " ".join(seg.get("text", "").strip() for seg in segments if seg.get("text", "").strip())
-        return text[:MAX_TRANSCRIPT_CHARS] if text else None
+        return (text[:MAX_TRANSCRIPT_CHARS], None) if text else (None, "EmptyTranscript")
     except Exception as exc:
-        print(f"  [防呆] 影片 {video_id} 無法取得中文字幕（{exc.__class__.__name__}）")
-        return None
+        err_name = exc.__class__.__name__
+        print(f"  [防呆] 影片 {video_id} 無法取得中文字幕（{err_name}）")
+        return None, err_name
 
 
 def load_existing_kols(path: Path) -> tuple[dict[str, dict], dict[str, dict]]:
@@ -665,7 +672,7 @@ def analyze_with_gemini(
 
 請嚴格遵守以下規則：
 1. 一律使用繁體中文（台灣股市慣用語，如：權值股、外資、投信、均線、台積電）。
-2. sentiment 只能是 "bull"（看多）、"bear"（看空）或 "neutral"（中立觀望）。
+2. sentiment 只能是 "bull"（看多）、"bear"（看空）或 "neutral"（中立觀望）。注意辨識台灣財經影片常見的「標題黨／反問句」，若僅有標題且語意曖昧不足以判定方向，請審慎歸類為 "neutral"。
 3. score 為 0~100 整數，代表該網紅在這支影片中立場的堅定程度。
 4. key_quote 提煉出一句最有張力與辨識度的核心金句。
 5. summary 必須恰好為 3 點陣列，具體摘要影片提到的產業、籌碼、總經或操作重點。
@@ -840,23 +847,35 @@ def main() -> int:
                 )
                 continue
 
-            transcript = fetch_chinese_transcript(video["video_id"])
+            transcript, transcript_err = fetch_chinese_transcript(video["video_id"])
 
-            # 字幕抓取防呆：直播剛結束尚未生成字幕或抓取失敗時，保留上次舊資料不報錯中斷
+            # 智慧雙軌防呆：
+            # 1) 已有舊資料，且屬於「直播剛結束(<3小時)」或「暫時性 IP 限流(IpBlocked)」→ 保留舊資料
+            # 2) 頻道明確關閉字幕(TranscriptsDisabled) 或「首次收錄尚無舊資料」→ 降級改以標題+資訊欄說明分析
             if not transcript:
-                if existing:
-                    results.append(existing)
+                just_published = days_since is not None and days_since < (3.0 / 24.0)
+                should_preserve = existing is not None and (
+                    transcript_err == "IpBlocked" or (just_published and transcript_err != "TranscriptsDisabled")
+                )
+                if should_preserve:
+                    preserved_record = {
+                        **existing,
+                        "id": ch.get("id") or existing.get("id") or f"kol-{idx:02d}",
+                        "category": category,
+                        "styleTag": category,
+                        "valid_days": valid_days,
+                    }
+                    results.append(preserved_record)
                     preserved_count += 1
                     print(
-                        f"  [保留舊資料] 本次抓不到中文字幕，已沿用 {name} 上次在 kols.json 的舊資料"
+                        f"  [保留舊資料] 原因={transcript_err}，沿用 {name} 上次在 kols.json 的舊資料"
                         f"（原影片：{existing.get('videoTitle', '無標題')}）\n"
                     )
-                else:
-                    skipped_count += 1
-                    print(f"  [略過] {name} 本次抓不到中文字幕，且 kols.json 尚無舊資料可保留\n")
-                continue
+                    continue
+                print(f"  [智慧降級] 原因={transcript_err or '無字幕'}，改以「影片標題＋資訊欄說明」進行 Gemini 分析")
+            else:
+                print(f"  成功取得字幕（共 {len(transcript)} 字）")
 
-            print(f"  成功取得字幕（共 {len(transcript)} 字）")
             analysis = analyze_with_gemini(client, DEFAULT_MODEL, ch, video, transcript)
             record = {
                 "id": ch.get("id") or f"kol-{idx:02d}",

@@ -262,11 +262,11 @@
   },
   {
     "date": "2026-12-14",
-    "bullCount": 5,
+    "bullCount": 4,
     "bearCount": 3,
-    "neutralCount": 4,
-    "bullPct": 62,
-    "bearPct": 38,
+    "neutralCount": 8,
+    "bullPct": 57,
+    "bearPct": 43,
     "taiex": 37028.17
   }
 ]

@@ -1,6 +1,6 @@
 [
   {
-    "id": "kol-guo-zherong",
+    "id": "guo_zherong",
     "name": "郭哲榮分析師",
     "channel": "郭哲榮分析師",
     "channel_id": "UChfl3auNxAxOR3wy8a8ysQQ",
@@ -24,10 +24,12 @@
       "2330 台積電",
       "2317 鴻海",
       "2382 廣達"
-    ]
+    ],
+    "category": "盤後解盤派",
+    "valid_days": 3
   },
   {
-    "id": "kol-jiang-guozhong",
+    "id": "jiang_guozhong",
     "name": "江國中分析師",
     "channel": "江國中分析師",
     "channel_id": "UCxhmFqqd28z04vjagnMpJpg",
@@ -50,10 +52,12 @@
       "加權指數",
       "2330 台積電",
       "AI概念股"
-    ]
+    ],
+    "category": "盤後解盤派",
+    "valid_days": 3
   },
   {
-    "id": "kol-zhong-kunzhen",
+    "id": "zhong_kunzhen",
     "name": "鐘崑禎分析師",
     "channel": "鐘崑禎分析師",
     "channel_id": "UCZn9BeImRq3SDLC8WVrVmUw",
@@ -76,10 +80,12 @@
       "加權指數",
       "2330 台積電",
       "0050 元大台灣50"
-    ]
+    ],
+    "category": "盤後解盤派",
+    "valid_days": 3
   },
   {
-    "id": "kol-he-jiding",
+    "id": "he_jiding",
     "name": "何基鼎分析師",
     "channel": "何基鼎分析師",
     "channel_id": "UCWHR2sdmPvJSJ6TYhX2r8YQ",
@@ -102,10 +108,12 @@
       "加權指數",
       "台指期",
       "2330 台積電"
-    ]
+    ],
+    "category": "盤後解盤派",
+    "valid_days": 3
   },
   {
-    "id": "kol-chen-kunren",
+    "id": "chen_kunren",
     "name": "陳昆仁分析師",
     "channel": "陳昆仁分析師",
     "channel_id": "UCiBLyIFu3KjG2opa7uQHZbQ",
@@ -129,10 +137,12 @@
       "2454 聯發科",
       "3661 世芯-KY",
       "加權指數"
-    ]
+    ],
+    "category": "盤後解盤派",
+    "valid_days": 3
   },
   {
-    "id": "kol-you-tinghao",
+    "id": "you_tinghao",
     "name": "游庭皓",
     "channel": "游庭皓的財經皓角",
     "channel_id": "UC0lbAQVpenvfA2QqzsRtL_g",
@@ -155,79 +165,115 @@
       "加權指數",
       "美股",
       "AI概念股"
-    ]
+    ],
+    "category": "總經美股派",
+    "valid_days": 3
   },
   {
-    "id": "kol-ruan-muhua",
+    "id": "ruan_muhua",
     "name": "阮慕驊",
     "channel": "阮慕驊",
     "channel_id": "UCZBRm-laN9nRac_Jlh1iLiw",
     "handle": "@ruanmuhhwa",
     "avatarInitials": "阮",
+    "category": "總經美股派",
     "styleTag": "總經美股派",
-    "videoId": "x2p-ULHe89I",
-    "videoTitle": "輝達延遲 10-Q 與內控重大缺失，股價現況與未來走勢！【阮慕驊】選股一路發 / 美股晚點名聊天室",
-    "publishedAt": "6 天前",
-    "youtubeUrl": "https://www.youtube.com/watch?v=x2p-ULHe89I",
+    "valid_days": 3,
+    "isStale": false,
+    "videoId": "9FPJ5AGxR88",
+    "videoTitle": "六週三次大挫，反彈為何總撐不住？【阮慕驊】選股一路發 / 美股晚點名聊天室",
+    "publishedAt": "7 分鐘前",
+    "youtubeUrl": "https://www.youtube.com/watch?v=9FPJ5AGxR88",
     "sentiment": "neutral",
     "score": 50,
-    "key_quote": "輝達面臨延遲財報與內控缺失考驗，短線股價走勢震盪，投資人需密切關注總經局勢與後續基本面變化。",
+    "key_quote": "六週內出現三次大挫，市場反彈為何總撐不住？我們必須從總經與美股走勢來找答案。",
     "summary": [
-      "深入探討人工智慧領頭羊輝達近期延遲提交10-Q報告及內控重大缺失的實際影響與市場反應。",
-      "從宏觀總經角度出發，解析美股科技巨頭的最新動態以及對整體台美股市連動的關鍵影響。",
-      "提醒投資人面對近期盤勢波動，應理性評估個股基本面，並透過專業工具掌握選股方向。"
+      "探討近期股市短期內頻繁遭遇賣壓襲擊，導致行情反彈力道不足的根本原因。",
+      "結合美股晚點名與總經宏觀角度，分析當前盤勢的震盪結構與投資人心理。",
+      "提醒投資人在多空交替之際，應審慎評估持股風險，並透過專業工具精準選股。"
     ],
     "tags": [
-      "NVDA",
       "加權指數",
       "美股"
     ]
   },
   {
-    "id": "kol-gooaye",
+    "id": "jenny",
+    "name": "財女珍妮",
+    "channel": "財女珍妮",
+    "channel_id": "UCdwPn2TO60Ec8QDIFRx50lQ",
+    "handle": "",
+    "avatarInitials": "珍",
+    "category": "總經美股派",
+    "styleTag": "總經美股派",
+    "valid_days": 7,
+    "isStale": false,
+    "videoId": "8ZPiI8n1YU4",
+    "videoTitle": "2026/12/14(一) 年底還有反彈嗎？",
+    "publishedAt": "12 小時前",
+    "youtubeUrl": "https://www.youtube.com/watch?v=8ZPiI8n1YU4",
+    "sentiment": "neutral",
+    "score": 50,
+    "key_quote": "年底行情究竟還有沒有機會迎來反彈，面對AI股大跌投資人該如何調整持股並審慎評估風險。",
+    "summary": [
+      "影片標題探討年底市場是否還有反彈機會，針對近期AI股大跌與美股震盪提出操作與持股調整的疑問。",
+      "聚焦於手上有輝達或AI相關概念股的投資人，究竟該選擇續抱還是先行獲利了結或停損。",
+      "提醒投資人面對大跌行情切勿過度恐慌盲目買在半山腰，應審慎評估產業基本面與自身部位配置。"
+    ],
+    "tags": [
+      "NVDA",
+      "美股"
+    ]
+  },
+  {
+    "id": "gooaye",
     "name": "股癌 Gooaye",
     "channel": "股癌 Gooaye",
     "channel_id": "UC23rnlQU_qE3cec9x709peA",
     "handle": "@Gooaye",
     "avatarInitials": "癌",
+    "category": "實戰社群派",
     "styleTag": "實戰社群派",
+    "valid_days": 7,
+    "isStale": false,
     "videoId": "n0L3iqDL2jg",
     "videoTitle": "EP722 | 🦦",
-    "publishedAt": "1 天前",
+    "publishedAt": "2 天前",
     "youtubeUrl": "https://www.youtube.com/watch?v=n0L3iqDL2jg",
     "sentiment": "neutral",
     "score": 50,
-    "key_quote": "輸到怕了這四個字道盡近期市場震盪，風險控管永遠是投資的第一要務。",
+    "key_quote": "輸到怕了這四個字道盡近期市場投資人的無奈與觀望，面對波動加劇的盤勢，做好風險控管永遠是首要任務。",
     "summary": [
-      "近期盤勢震盪劇烈讓市場投資人信心受創，操作上更需要嚴格做好風險控管。",
-      "面對不確定的行情變化，保持資金流動性與健全的心理建設是當務之急。",
-      "透過業配工具強調網路安全與投資防護的相似性，提醒聽眾隨時注意潛在風險。"
+      "近期盤勢震盪劇烈且市場氣氛轉趨保守，投資人普遍感受到操作難度提升並出現輸到怕的無奈心態。",
+      "強調在面對詭譎多變的行情時，做好資產配置與風險控管絕對是保護自身資金不被侵蝕的關鍵。",
+      "提醒投資朋友應保持理性看待市場波動，不隨情緒起舞，等待更明確的趨勢訊號再行動作。"
     ],
     "tags": [
-      "加權指數",
-      "2330 台積電",
-      "0050 元大台灣50"
+      "加權指數"
     ]
   },
   {
-    "id": "kol-zhaohua",
+    "id": "zhaohua",
     "name": "兆華與股惑仔",
     "channel": "兆華艾綸說",
     "channel_id": "UCFeC_WM6JkH9AlpkEBAmEXg",
     "handle": "",
     "avatarInitials": "兆",
+    "category": "實戰社群派",
     "styleTag": "實戰社群派",
+    "valid_days": 7,
+    "isStale": false,
     "videoId": "pJxY_MtvqpU",
     "videoTitle": "【兆華艾綸說】 0050變形+資安ETF，配好放心睡！零股好用，我們花3萬選這9檔｜李兆華、艾綸 2026.12.10 #0050 #0056 #主動式ETF #創意 #聯茂 #台積電",
-    "publishedAt": "3 天前",
+    "publishedAt": "4 天前",
     "youtubeUrl": "https://www.youtube.com/watch?v=pJxY_MtvqpU",
-    "sentiment": "bull",
-    "score": 75,
-    "key_quote": "零股新制登場讓三萬元也能當高價股股東，搭配變形版主動式ETF與資安概念股，配置好讓投資人安心睡好覺。",
+    "sentiment": "neutral",
+    "score": 60,
+    "key_quote": "零股新制登場讓小資族也能輕鬆參與高價股，搭配ETF變形與資安布局，資產配置要懂靈活應變。",
     "summary": [
-      "探討台股底部打底與零股交易新制帶來的資金效應，讓小資族也能輕鬆參與高價千金股的投資機會。",
-      "深入解析0050變形版與主動式ETF的期貨避險機制，並比較高股息與市值型ETF的存股策略優劣。",
-      "關注比特幣潛在的量子危機，全面盤點台美兩地資安ETF與相關AI供應鏈的最新投資契機。"
+      "探討台股剛回血又遇卡關的盤勢狀況，分析底部是否已經打好，提醒投資人留意零股新制與美股23小時交易的市場影響。",
+      "深入比較0050各種變形版本與0056換股玄機，解析主動式ETF結合期貨避險與高股息轉向AI股的投資新趨勢。",
+      "面對市值型信仰動搖與比特幣量子危機，全面審視領股息與追求資本利得的平衡，並點名台美資安ETF的佈局機會。"
     ],
     "tags": [
       "2330 台積電",
@@ -237,33 +283,35 @@
     ]
   },
   {
-    "id": "kol-touziyin",
+    "id": "touziyin",
     "name": "投資癮",
     "channel": "投資癮",
     "channel_id": "UCXX2RwmitelOddK5aBy_c7g",
     "handle": "",
     "avatarInitials": "癮",
+    "category": "實戰社群派",
     "styleTag": "實戰社群派",
-    "videoId": "ZibsowazYGQ",
-    "videoTitle": "EP359 越摩也越紅",
-    "publishedAt": "3 天前",
-    "youtubeUrl": "https://www.youtube.com/watch?v=ZibsowazYGQ",
+    "valid_days": 7,
+    "isStale": false,
+    "videoId": "kXsmC8FBQZ0",
+    "videoTitle": "EP360 漲跌判斷的兩大差異",
+    "publishedAt": "3 小時前",
+    "youtubeUrl": "https://www.youtube.com/watch?v=kXsmC8FBQZ0",
     "sentiment": "neutral",
     "score": 50,
-    "key_quote": "報告交完後的市場變化與台美股高度連動，探討市場紅利與記憶紅利的實戰應對策略。",
+    "key_quote": "漲跌判斷存有兩大關鍵差異，過於主動操作未必是好事，面對市場變化應當保持理性觀望。",
     "summary": [
-      "分析財報與報告交完之後的市場實際變化，觀察台美股市之間的連動程度與外溢效應。",
-      "深入討論當前盤勢的市場紅利與記憶紅利，評估資金輪動與族群續航力的表現。",
-      "針對投資人的疑問進行QA解答，釐清盤勢震盪中的操作盲點與實戰應對心態。"
+      "深入探討市場漲跌判斷時常被忽略的兩大核心差異，提醒投資人釐清邏輯。",
+      "針對當前盤勢的AI相關題材與各類指標進行綜合評估，審視族群強弱。",
+      "強調在投資操作中不宜過度主動頻繁換股，以免打亂既有的交易節奏。"
     ],
     "tags": [
       "加權指數",
-      "美股",
-      "台股"
+      "AI概念股"
     ]
   },
   {
-    "id": "kol-madchu",
+    "id": "madchu",
     "name": "玩股網楚狂人",
     "channel": "玩股網楚狂人",
     "channel_id": "UCvWgTHmCsP2NP9brYfTMypw",
@@ -285,32 +333,93 @@
     "tags": [
       "加權指數",
       "2330 台積電"
-    ]
+    ],
+    "category": "實戰社群派",
+    "valid_days": 3
   },
   {
-    "id": "kol-li-yongnian",
+    "id": "li_yongnian",
     "name": "李永年分析師",
     "channel": "李永年分析師",
     "channel_id": "UCya5E2GyEep6HuEsmLUcyWA",
     "handle": "@leon888",
     "avatarInitials": "李",
+    "category": "實戰社群派",
     "styleTag": "實戰社群派",
-    "videoId": "hw6ylQgXByo",
-    "videoTitle": "AI技術再進化！能否成為行情反轉契機？｜ Mr.永年 李 / Mr.葉子暘 / 股市葉夜秀",
-    "publishedAt": "1 天前",
-    "youtubeUrl": "https://www.youtube.com/watch?v=hw6ylQgXByo",
+    "valid_days": 3,
+    "isStale": false,
+    "videoId": "Dk3QFg-_OkU",
+    "videoTitle": "【要打架了...】刺激的要來了 ! 別急著下注，以免被波金融大老波及到...｜19:30直播解盤 Mr.永年 李 2026/12/14",
+    "publishedAt": "10 分鐘前",
+    "youtubeUrl": "https://www.youtube.com/watch?v=Dk3QFg-_OkU",
     "sentiment": "neutral",
     "score": 50,
-    "key_quote": "AI技術再度迎來進化革新，這波強勢浪潮究竟能不能成為大盤行情反轉的重要契機？",
+    "key_quote": "刺激的要來了別急著下注，以免被金融大老波及到，先觀望再尋找最佳出手時機。",
     "summary": [
-      "聚焦最新AI技術的持續進化與發展，探討其對整體科技類股及台股大盤後續走勢的實質影響。",
-      "從產業基本面與市場資金動能切入，審慎評估目前盤勢是否具備止跌回穩並展開反轉的契機。",
-      "提醒投資人在行情混沌不明之際應保持耐心，並透過專業社群工具掌握盤中即時變化的應對策略。"
+      "大盤面臨變數與多空交織的關鍵時刻，市場氣氛詭譎，操作上建議先保持觀望。",
+      "提醒投資人切勿急躁盲目下注，以免遭到金融大老或突發消息波及而受傷。",
+      "盤勢震盪之際應靜待局勢明朗，並透過官方社群與APP持續追蹤最新個股解析。"
+    ],
+    "tags": [
+      "加權指數"
+    ]
+  },
+  {
+    "id": "laowang",
+    "name": "老王愛說笑",
+    "channel": "老王愛說笑",
+    "channel_id": "UCvnLmiWt_zIVIh0zUm_j4Hw",
+    "handle": "",
+    "avatarInitials": "王",
+    "category": "盤後解盤派",
+    "styleTag": "盤後解盤派",
+    "valid_days": 3,
+    "isStale": false,
+    "videoId": "6lfEoc8iggE",
+    "videoTitle": "台積電跟博通｜【浦男搜股】EP.441",
+    "publishedAt": "6 小時前",
+    "youtubeUrl": "https://www.youtube.com/watch?v=6lfEoc8iggE",
+    "sentiment": "neutral",
+    "score": 50,
+    "key_quote": "台積電與博通近期動態備受市場關注，台股盤勢震盪整理，投資人需密切觀察主流類股與法人籌碼變化。",
+    "summary": [
+      "深入解析台積電與博通的最新產業動態，評估其對半導體供應鏈及相關概念股的實質影響與後續發展。",
+      "全面掃描加權指數與櫃買指數的技術面與籌碼面變化，協助投資人釐清當前盤勢的多空交戰關鍵。",
+      "盤點近期熱門族群如載板、ABF、伺服器及AI相關供應鏈，提供投資人在盤整格局中的觀察方向。"
+    ],
+    "tags": [
+      "2330 台積電",
+      "加權指數",
+      "櫃買指數"
+    ]
+  },
+  {
+    "id": "jiawei",
+    "name": "嘎尾老蘇（股市總司令）",
+    "channel": "嘎尾老蘇（股市總司令）",
+    "channel_id": "UCG0kTuoU2icMFlFjb4_IYVg",
+    "handle": "",
+    "avatarInitials": "蘇",
+    "category": "盤後解盤派",
+    "styleTag": "盤後解盤派",
+    "valid_days": 3,
+    "isStale": false,
+    "videoId": "EKeCzmZUhqA",
+    "videoTitle": "20261214 陳嘉偉 股市總司令",
+    "publishedAt": "5 小時前",
+    "youtubeUrl": "https://www.youtube.com/watch?v=EKeCzmZUhqA",
+    "sentiment": "neutral",
+    "score": 50,
+    "key_quote": "目前盤勢陷入震盪整理期，投資人面對短線波動務必保持冷靜，獨立判斷並審慎評估風險。",
+    "summary": [
+      "台股近期面臨多空交錯的盤整格局，市場觀望氣氛濃厚，成交量能與方向需持續追蹤。",
+      "權值股與主流類股表現分化，資金在不同產業間快速輪動，短線操作難度相對較高。",
+      "面對詭譎多變的總經與籌碼變化，投資人應嚴控資金水位，切勿盲目追價並做好風險管理。"
     ],
     "tags": [
       "加權指數",
       "2330 台積電",
-      "ASIC"
+      "台股分析"
     ]
   }
 ]
