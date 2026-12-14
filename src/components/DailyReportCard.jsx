@@ -51,11 +51,11 @@ export default function DailyReportCard({ report, selectedTicker, onSelectTicker
             <span className="font-esports rounded-full border border-amber-400/35 bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-bold tracking-widest text-amber-300">
               DAILY AI BRIEFING
             </span>
-            <h2 className="truncate text-base font-black tracking-tight text-white sm:text-lg">
+            <h2 className="break-words text-sm font-black leading-snug tracking-tight text-white sm:truncate sm:text-lg">
               {report.title}
             </h2>
           </div>
-          <div className="mt-1.5 flex flex-wrap items-center gap-2.5 pl-10 text-xs text-slate-400">
+          <div className="mt-1.5 flex flex-wrap items-center gap-2.5 text-xs text-slate-400 sm:pl-10">
             <span className="inline-flex items-center gap-1 tabular-nums">
               <Clock className="h-3.5 w-3.5 text-slate-400" />
               {report.updatedAt || report.date} 更新

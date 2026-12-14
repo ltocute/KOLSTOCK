@@ -281,17 +281,17 @@ export default function KolDetailPage({ kols, latestDate, onSelectTicker, onSele
           </span>
         </div>
 
-        <h2 className="mt-3 text-lg font-black leading-snug text-white sm:text-xl">
+        <h2 className="mt-3 break-words text-lg font-black leading-snug text-white sm:text-xl">
           「{kol.videoTitle}」
         </h2>
 
         {/* Golden Quote */}
         <div className={`mt-4 rounded-xl border p-4 ${theme.quoteBg}`}>
           <div className="flex items-center gap-1.5 text-xs font-bold text-slate-400">
-            <Quote className={`h-4 w-4 ${theme.quoteIcon}`} />
+            <Quote className={`h-4 w-4 shrink-0 ${theme.quoteIcon}`} />
             核心代表金句
           </div>
-          <p className="mt-1.5 text-base font-bold leading-relaxed text-white">「{kol.quote}」</p>
+          <p className="mt-1.5 break-words text-base font-bold leading-relaxed text-white">「{kol.quote}」</p>
         </div>
 
         {/* 3 Key Points */}
@@ -299,13 +299,13 @@ export default function KolDetailPage({ kols, latestDate, onSelectTicker, onSele
           <h3 className="mb-3 text-xs font-bold tracking-wider text-slate-400">AI 精煉 3 點核心觀點</h3>
           <ul className="space-y-3">
             {(kol.points || []).map((point, index) => (
-              <li key={index} className="flex items-start gap-3 rounded-xl border border-slate-800/80 bg-slate-950/60 p-3.5 text-sm leading-relaxed text-slate-200">
+              <li key={index} className="flex min-w-0 items-start gap-3 rounded-xl border border-slate-800/80 bg-slate-950/60 p-3.5 text-sm leading-relaxed text-slate-200">
                 <span
                   className={`font-mono-num tabular-nums mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-xs font-extrabold ${theme.pointDot}`}
                 >
                   {index + 1}
                 </span>
-                <span>{point}</span>
+                <span className="min-w-0 break-words">{point}</span>
               </li>
             ))}
           </ul>

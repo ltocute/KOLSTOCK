@@ -404,7 +404,7 @@ export default function App({ initialData }) {
           <section aria-label="看多派與看空派雙欄對決區" className="relative mt-6">
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
               {/* Left Column: Red Bull (看多) */}
-              <div>
+              <div className="min-w-0">
                 <div className="mb-4 flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900 px-4 py-3 transition-colors hover:border-slate-700">
                   <div className="flex min-w-0 items-center gap-2.5">
                     <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FF2E5B]/15 text-[#FF4D73]">
@@ -441,7 +441,7 @@ export default function App({ initialData }) {
               </div>
 
               {/* Right Column: Green Bear (看空) */}
-              <div>
+              <div className="min-w-0">
                 <div className="mb-4 flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900 px-4 py-3 transition-colors hover:border-slate-700">
                   <div className="flex min-w-0 items-center gap-2.5">
                     <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#00E676]/15 text-[#00E676]">
@@ -484,7 +484,7 @@ export default function App({ initialData }) {
   );
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
+    <div className="min-h-screen w-full overflow-x-hidden bg-slate-950 text-slate-100">
       <Header
         activePage={activePage}
         onNavigate={handleNavigate}
@@ -498,7 +498,7 @@ export default function App({ initialData }) {
         onToggleExpandAll={handleToggleExpandAll}
       />
 
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <main className="mx-auto w-full max-w-7xl px-4 py-5 sm:px-6 sm:py-8 lg:px-8">
         <Routes>
           <Route path="/" element={arenaContent} />
           <Route

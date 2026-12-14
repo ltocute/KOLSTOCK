@@ -299,13 +299,13 @@ export default function StockDetailPage({ hotStocks, latestDate }) {
                   </div>
 
                   {/* Video Title */}
-                  <p className="mt-3 text-sm font-semibold text-slate-100">「{kol.videoTitle}」</p>
+                  <p className="mt-3 break-words text-sm font-semibold text-slate-100">「{kol.videoTitle}」</p>
 
                   {/* Golden Quote */}
                   {kol.key_quote && (
                     <div className={`mt-3 rounded-xl border p-3 ${theme.quoteBg}`}>
-                      <Quote className={`mb-1 h-3.5 w-3.5 ${theme.quoteIcon}`} />
-                      <p className="text-xs font-bold leading-relaxed text-white sm:text-sm">「{kol.key_quote}」</p>
+                      <Quote className={`mb-1 h-3.5 w-3.5 shrink-0 ${theme.quoteIcon}`} />
+                      <p className="break-words text-xs font-bold leading-relaxed text-white sm:text-sm">「{kol.key_quote}」</p>
                     </div>
                   )}
 
@@ -313,13 +313,13 @@ export default function StockDetailPage({ hotStocks, latestDate }) {
                   {Array.isArray(kol.summary) && kol.summary.length > 0 && (
                     <ul className="mt-3.5 space-y-2">
                       {kol.summary.map((point, i) => (
-                        <li key={i} className="flex items-start gap-2.5 text-xs leading-relaxed text-slate-300 sm:text-sm">
+                        <li key={i} className="flex min-w-0 items-start gap-2.5 text-xs leading-relaxed text-slate-300 sm:text-sm">
                           <span
                             className={`font-mono-num tabular-nums mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded text-[11px] font-extrabold ${theme.pointDot}`}
                           >
                             {i + 1}
                           </span>
-                          <span>{point}</span>
+                          <span className="min-w-0 break-words">{point}</span>
                         </li>
                       ))}
                     </ul>

@@ -1,16 +1,21 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowUpRight,
+  Check,
   ChevronDown,
   Clock,
+  Copy,
   ExternalLink,
   Flame,
   PauseCircle,
   Quote,
+  Share2,
   Sparkles,
   Tag,
   TrendingDown,
   TrendingUp,
+  X,
   Youtube,
 } from 'lucide-react';
 
@@ -60,12 +65,28 @@ const STANCE_CONFIG = {
 };
 
 export default function KolCard({ kol, isExpanded, onToggle, selectedTicker, onSelectTicker }) {
+  const [shareOpen, setShareOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
   const theme = STANCE_CONFIG[kol.stance] || STANCE_CONFIG.neutral;
   const StanceIcon = theme.Icon;
+  const signedScoreText = kol.signedScore > 0 ? `+${kol.signedScore}` : `${kol.signedScore}`;
+
+  const handleCopyQuote = async () => {
+    const shareUrl =
+      typeof window !== 'undefined' ? `${window.location.origin}/kol/${kol.id}` : `https://kolstock.vercel.app/kol/${kol.id}`;
+    const text = `【${kol.name}｜${kol.stanceLabel || theme.label} ${signedScoreText}】\n「${kol.quote}」\n\n看完整 AI 摘要與台股多空對決：${shareUrl}`;
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
 
   return (
     <article
-      className={`group relative overflow-hidden rounded-xl border bg-slate-900 transition-all duration-200 ${
+      className={`group relative w-full min-w-0 overflow-hidden rounded-xl border bg-slate-900 transition-all duration-200 ${
         isExpanded ? theme.expandedBorder : theme.border
       }`}
     >
@@ -146,13 +167,13 @@ export default function KolCard({ kol, isExpanded, onToggle, selectedTicker, onS
         </div>
 
         {/* Video Title */}
-        <p className="mt-3 line-clamp-2 text-sm font-semibold leading-snug text-slate-100 group-hover:text-white">
+        <p className="mt-3 line-clamp-2 break-words text-sm font-semibold leading-snug text-slate-100 group-hover:text-white">
           「{kol.videoTitle}」
         </p>
 
         {/* Bottom Preview Row: Tickers + Expand Prompt */}
         <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/80 pt-3">
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex min-w-0 flex-wrap items-center gap-1.5">
             {kol.tickers.map((ticker) => {
               const isSelected = selectedTicker === ticker;
               return (
@@ -163,14 +184,14 @@ export default function KolCard({ kol, isExpanded, onToggle, selectedTicker, onS
                     e.stopPropagation();
                     onSelectTicker(isSelected ? '' : ticker);
                   }}
-                  className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-semibold transition ${
+                  className={`inline-flex max-w-full items-center gap-1 break-words rounded-md border px-2 py-0.5 text-[11px] font-semibold transition ${
                     isSelected
                       ? 'border-cyan-400 bg-cyan-500/20 text-cyan-200'
                       : 'border-slate-700/80 bg-[#090D16] text-slate-300 hover:border-slate-500 hover:text-white'
                   }`}
                 >
-                  <Tag className="h-2.5 w-2.5 opacity-70" />
-                  {ticker}
+                  <Tag className="h-2.5 w-2.5 shrink-0 opacity-70" />
+                  <span className="truncate">{ticker}</span>
                 </button>
               );
             })}
@@ -202,8 +223,8 @@ export default function KolCard({ kol, isExpanded, onToggle, selectedTicker, onS
 
           {/* Golden Quote */}
           <div className={`relative rounded-xl border p-3.5 ${theme.quoteBg}`}>
-            <Quote className={`mb-1 h-4 w-4 ${theme.quoteIcon}`} />
-            <p className="text-sm font-bold leading-relaxed text-white">「{kol.quote}」</p>
+            <Quote className={`mb-1 h-4 w-4 shrink-0 ${theme.quoteIcon}`} />
+            <p className="break-words text-sm font-bold leading-relaxed text-white">「{kol.quote}」</p>
           </div>
 
           {/* 3 Key Points */}
@@ -211,39 +232,129 @@ export default function KolCard({ kol, isExpanded, onToggle, selectedTicker, onS
             <h4 className="mb-2.5 text-xs font-bold tracking-wider text-slate-400">核心 3 點觀點</h4>
             <ul className="space-y-2.5">
               {kol.points.map((point, index) => (
-                <li key={index} className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-200">
+                <li key={index} className="flex min-w-0 items-start gap-2.5 text-sm leading-relaxed text-slate-200">
                   <span
                     className={`font-mono-num tabular-nums mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-[11px] font-extrabold ${theme.pointDot}`}
                   >
                     {index + 1}
                   </span>
-                  <span>{point}</span>
+                  <span className="min-w-0 break-words">{point}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Action Footer: Detail Page Link + YouTube Link */}
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 border-t border-slate-800/80 pt-3.5">
-            <Link
-              to={`/kol/${kol.id}`}
-              onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-bold text-cyan-300 transition hover:border-cyan-400/60 hover:text-white"
-            >
-              網紅專屬分析頁
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </Link>
+          {/* Action Footer: Detail Page + Share Quote Card + YouTube Link */}
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/80 pt-3.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <Link
+                to={`/kol/${kol.id}`}
+                onClick={(e) => e.stopPropagation()}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-bold text-cyan-300 transition hover:border-cyan-400/60 hover:text-white"
+              >
+                專屬分析頁
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+              </Link>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setShareOpen(true);
+                }}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-bold text-slate-200 transition hover:border-slate-500 hover:text-white"
+              >
+                <Share2 className="h-3.5 w-3.5 shrink-0 text-amber-300" />
+                金句分享卡
+              </button>
+            </div>
             <a
               href={kol.youtubeUrl}
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-2 rounded-lg border border-red-500/40 bg-red-600/20 px-3.5 py-2 text-xs font-bold text-red-200 transition hover:border-red-400 hover:bg-red-600/35 hover:text-white"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-red-500/40 bg-red-600/20 px-3 py-2 text-xs font-bold text-red-200 transition hover:border-red-400 hover:bg-red-600/35 hover:text-white"
             >
-              <Youtube className="h-4 w-4 text-red-400" />
-              觀看 YouTube 原影片
-              <ExternalLink className="h-3.5 w-3.5 opacity-80" />
+              <Youtube className="h-4 w-4 shrink-0 text-red-400" />
+              觀看原影片
+              <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-80" />
             </a>
+          </div>
+        </div>
+      )}
+
+      {/* Quote Share Card Modal — Strictly w-[92vw] max-w-md for 375px mobile safety */}
+      {shareOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${kol.name} 金句分享卡`}
+          onClick={() => setShareOpen(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-[92vw] max-w-md overflow-hidden rounded-2xl border border-slate-700 bg-slate-900 shadow-2xl"
+          >
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#FF2E5B] via-amber-400 to-[#00E676]" />
+
+            <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3">
+              <span className="text-xs font-bold text-slate-300">金句分享卡（可截圖或複製分享）</span>
+              <button
+                type="button"
+                onClick={() => setShareOpen(false)}
+                aria-label="關閉視窗"
+                className="rounded-lg p-1 text-slate-400 transition hover:bg-slate-800 hover:text-white"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="p-5">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex min-w-0 items-center gap-3">
+                  <div
+                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${theme.avatarBg} text-base font-black text-white`}
+                  >
+                    {kol.avatarInitials}
+                  </div>
+                  <div className="min-w-0">
+                    <div className="truncate text-base font-black text-white">{kol.name}</div>
+                    <div className="truncate text-xs text-slate-400">{kol.styleTag}</div>
+                  </div>
+                </div>
+                <span className={`font-mono-num tabular-nums shrink-0 rounded-lg border px-2.5 py-1 text-xs font-extrabold ${theme.badge}`}>
+                  {kol.stanceLabel || theme.label} {signedScoreText}
+                </span>
+              </div>
+
+              <div className={`mt-4 rounded-xl border p-4 ${theme.quoteBg}`}>
+                <Quote className={`mb-1.5 h-5 w-5 ${theme.quoteIcon}`} />
+                <p className="break-words text-base font-black leading-relaxed text-white">「{kol.quote}」</p>
+              </div>
+
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {kol.tickers.map((t) => (
+                  <span
+                    key={t}
+                    className="rounded-md border border-slate-800 bg-slate-950 px-2 py-0.5 text-[11px] font-semibold text-slate-300"
+                  >
+                    #{t}
+                  </span>
+                ))}
+              </div>
+
+              <div className="mt-4 flex items-center justify-between border-t border-slate-800 pt-3.5">
+                <span className="text-[11px] font-bold text-slate-500">台股 KOL 多空大亂鬥</span>
+                <button
+                  type="button"
+                  onClick={handleCopyQuote}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-cyan-500 px-3.5 py-2 text-xs font-black text-slate-950 transition hover:brightness-110"
+                >
+                  {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                  {copied ? '已複製金句！' : '複製金句與連結'}
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       )}

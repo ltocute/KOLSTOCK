@@ -40,42 +40,45 @@ export default function HotStocksBanner({ hotStocks }) {
           </span>
         </div>
 
-        {/* Preview Pills + Expand Toggle */}
-        <div className="flex flex-wrap items-center gap-2">
-          {!expanded &&
-            top5.slice(0, 3).map((stock, idx) => (
-              <Link
-                key={stock.slug}
-                to={`/stock/${stock.slug}`}
-                onClick={(e) => e.stopPropagation()}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-950 px-2.5 py-1.5 text-xs font-semibold text-slate-300 transition hover:border-slate-600 hover:text-white"
-              >
-                <span className="font-mono-num tabular-nums text-[10px] font-extrabold text-amber-300">
-                  #{idx + 1}
-                </span>
-                <span>{stock.stock_name}</span>
-                <span className="font-mono-num tabular-nums text-[11px] text-slate-400">
-                  {stock.mention_count}位
-                </span>
-              </Link>
-            ))}
+        {/* Preview Pills (Horizontal scroll on mobile) + Expand Toggle */}
+        <div className="flex w-full min-w-0 items-center justify-between gap-2 lg:w-auto lg:justify-end">
+          {!expanded && (
+            <div className="no-scrollbar flex min-w-0 flex-1 flex-nowrap items-center gap-2 overflow-x-auto whitespace-nowrap lg:flex-initial">
+              {top5.slice(0, 3).map((stock, idx) => (
+                <Link
+                  key={stock.slug}
+                  to={`/stock/${stock.slug}`}
+                  onClick={(e) => e.stopPropagation()}
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-950 px-2.5 py-1.5 text-xs font-semibold text-slate-300 transition hover:border-slate-600 hover:text-white"
+                >
+                  <span className="font-mono-num tabular-nums text-[10px] font-extrabold text-amber-300">
+                    #{idx + 1}
+                  </span>
+                  <span>{stock.stock_name}</span>
+                  <span className="font-mono-num tabular-nums text-[11px] text-slate-400">
+                    {stock.mention_count}位
+                  </span>
+                </Link>
+              ))}
+            </div>
+          )}
 
-          <span className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-1.5 text-xs font-bold text-slate-200">
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-1.5 text-xs font-bold text-slate-200">
             {expanded ? '收合聲量榜' : '展開聲量榜'}
-            <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${expanded ? 'rotate-180' : ''}`} />
+            <ChevronDown className={`h-4 w-4 shrink-0 transition-transform duration-300 ${expanded ? 'rotate-180' : ''}`} />
           </span>
         </div>
       </div>
 
-      {/* Expandable TOP 5 Cards Grid */}
+      {/* Expandable TOP 5 Cards — Horizontal swipe on mobile, 5-col grid on desktop */}
       {expanded && (
         <div className="border-t border-slate-800 px-4 pb-5 pt-4 sm:px-6 sm:pb-6">
-          <div className="mb-3 flex items-center justify-between text-xs text-slate-400">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-1 text-xs text-slate-400">
             <span>依今日全部財經網紅提及次數排序</span>
-            <span>點擊卡片進入個股多空專屬分析頁</span>
+            <span>左滑或點擊進入個股分析頁</span>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="no-scrollbar flex flex-nowrap gap-3 overflow-x-auto pb-1 snap-x snap-mandatory lg:grid lg:grid-cols-5 lg:overflow-visible">
             {top5.map((stock, index) => {
               const total = stock.mention_count || 1;
               const bullW = Math.round((stock.bullish_count / total) * 100);
@@ -86,7 +89,7 @@ export default function HotStocksBanner({ hotStocks }) {
                 <Link
                   key={stock.slug}
                   to={`/stock/${stock.slug}`}
-                  className="group flex flex-col justify-between rounded-xl border border-slate-800 bg-slate-950 p-4 transition-all duration-200 hover:border-slate-600"
+                  className="group flex min-w-[196px] shrink-0 snap-start flex-col justify-between rounded-xl border border-slate-800 bg-slate-950 p-4 transition-all duration-200 hover:border-slate-600 lg:min-w-0"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">

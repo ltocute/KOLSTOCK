@@ -196,7 +196,7 @@ export default function HistoryChart({ history, onOpenMethodology }) {
       </div>
 
       {/* Dual-Axis SVG Chart */}
-      <div className="mt-3 w-full overflow-x-auto">
+      <div className="no-scrollbar mt-3 w-full max-w-full overflow-x-auto">
         <svg
           viewBox={`0 0 ${width} ${height}`}
           className="h-auto min-w-[640px] w-full select-none"
