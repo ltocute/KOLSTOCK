@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { AlertTriangle, RefreshCw, TrendingDown, TrendingUp } from 'lucide-react';
+import { AlertTriangle, ChevronDown, Eye, RefreshCw, TrendingDown, TrendingUp } from 'lucide-react';
 import Header from './components/Header.jsx';
 import BattleBar from './components/BattleBar.jsx';
 import HotStocksBanner from './components/HotStocksBanner.jsx';
@@ -111,6 +111,7 @@ export default function App({ initialData }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedTicker, setSelectedTicker] = useState('');
   const [expandedIds, setExpandedIds] = useState(() => new Set());
+  const [neutralExpanded, setNeutralExpanded] = useState(false);
 
   const activePage = useMemo(() => {
     const p = location.pathname;
@@ -400,69 +401,32 @@ export default function App({ initialData }) {
             </div>
           )}
 
-          {/* Main Dual-Column Arena: Left Bull vs Right Bear */}
-          <section aria-label="看多派與看空派雙欄對決區" className="relative mt-6">
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-              {/* Left Column: Red Bull (看多) */}
+          {/* Main Dual-Column Arena — Always 2-col (Left Bear Green | Right Bull Red) even on 375px mobile */}
+          <section aria-label="左空軍右多軍雙欄對決區" className="relative mt-6">
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-6">
+              {/* Left Column: Green Bear (空軍陣營) */}
               <div className="min-w-0">
-                <div className="mb-4 flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900 px-4 py-3 transition-colors hover:border-slate-700">
-                  <div className="flex min-w-0 items-center gap-2.5">
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FF2E5B]/15 text-[#FF4D73]">
-                      <TrendingUp className="h-4 w-4" />
-                    </div>
-                    <div className="min-w-0">
-                      <h2 className="truncate text-sm font-black text-[#FF5C7C] sm:text-base">看多派 ・ 紅牛</h2>
-                      <p className="truncate text-xs text-slate-400">點選卡片展開 AI 摘要</p>
-                    </div>
-                  </div>
-                  <span className="font-mono-num tabular-nums shrink-0 rounded-lg border border-[#FF2E5B]/35 bg-[#FF2E5B]/12 px-2.5 py-1 text-xs font-extrabold text-[#FF6B8A]">
-                    {bullList.length} 位
-                  </span>
-                </div>
-
-                {bullList.length === 0 ? (
-                  <div className="rounded-xl border border-dashed border-slate-800 bg-slate-900/50 p-8 text-center text-sm text-slate-400">
-                    目前篩選條件下沒有看多陣營的網紅
-                  </div>
-                ) : (
-                  <div className="space-y-4">
-                    {bullList.map((kol) => (
-                      <KolCard
-                        key={kol.id}
-                        kol={kol}
-                        isExpanded={expandedIds.has(kol.id)}
-                        onToggle={() => handleToggleCard(kol.id)}
-                        selectedTicker={selectedTicker}
-                        onSelectTicker={setSelectedTicker}
-                      />
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              {/* Right Column: Green Bear (看空) */}
-              <div className="min-w-0">
-                <div className="mb-4 flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900 px-4 py-3 transition-colors hover:border-slate-700">
-                  <div className="flex min-w-0 items-center gap-2.5">
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#00E676]/15 text-[#00E676]">
+                <div className="mb-3 flex items-center justify-between gap-1.5 rounded-xl border border-slate-800 bg-slate-900 px-2.5 py-2 transition-colors hover:border-slate-700 sm:mb-4 sm:px-4 sm:py-3">
+                  <div className="flex min-w-0 items-center gap-1.5 sm:gap-2.5">
+                    <div className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#00E676]/15 text-[#00E676] sm:flex">
                       <TrendingDown className="h-4 w-4" />
                     </div>
                     <div className="min-w-0">
-                      <h2 className="truncate text-sm font-black text-[#00E676] sm:text-base">看空派 ・ 綠熊</h2>
-                      <p className="truncate text-xs text-slate-400">點選卡片展開 AI 摘要</p>
+                      <h2 className="truncate text-xs font-black text-[#00E676] sm:text-base">🟢 空軍陣營</h2>
+                      <p className="hidden truncate text-xs text-slate-400 sm:block">點選卡片展開 AI 摘要</p>
                     </div>
                   </div>
-                  <span className="font-mono-num tabular-nums shrink-0 rounded-lg border border-[#00E676]/35 bg-[#00E676]/12 px-2.5 py-1 text-xs font-extrabold text-[#4DFF9B]">
-                    {bearList.length} 位
+                  <span className="font-mono-num tabular-nums shrink-0 rounded-lg border border-[#00E676]/35 bg-[#00E676]/12 px-2 py-0.5 text-xs font-extrabold text-[#4DFF9B] sm:px-2.5 sm:py-1">
+                    {bearList.length}位
                   </span>
                 </div>
 
                 {bearList.length === 0 ? (
-                  <div className="rounded-xl border border-dashed border-slate-800 bg-slate-900/50 p-8 text-center text-sm text-slate-400">
-                    目前篩選條件下沒有看空陣營的網紅
+                  <div className="rounded-xl border border-dashed border-slate-800 bg-slate-900/50 p-4 text-center text-xs text-slate-400 sm:p-8 sm:text-sm">
+                    無空軍陣營網紅
                   </div>
                 ) : (
-                  <div className="space-y-4">
+                  <div className="space-y-2.5 sm:space-y-4">
                     {bearList.map((kol) => (
                       <KolCard
                         key={kol.id}
@@ -476,7 +440,106 @@ export default function App({ initialData }) {
                   </div>
                 )}
               </div>
+
+              {/* Right Column: Red Bull (多軍陣營) */}
+              <div className="min-w-0">
+                <div className="mb-3 flex items-center justify-between gap-1.5 rounded-xl border border-slate-800 bg-slate-900 px-2.5 py-2 transition-colors hover:border-slate-700 sm:mb-4 sm:px-4 sm:py-3">
+                  <div className="flex min-w-0 items-center gap-1.5 sm:gap-2.5">
+                    <div className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FF2E5B]/15 text-[#FF4D73] sm:flex">
+                      <TrendingUp className="h-4 w-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <h2 className="truncate text-xs font-black text-[#FF5C7C] sm:text-base">🔴 多軍陣營</h2>
+                      <p className="hidden truncate text-xs text-slate-400 sm:block">點選卡片展開 AI 摘要</p>
+                    </div>
+                  </div>
+                  <span className="font-mono-num tabular-nums shrink-0 rounded-lg border border-[#FF2E5B]/35 bg-[#FF2E5B]/12 px-2 py-0.5 text-xs font-extrabold text-[#FF6B8A] sm:px-2.5 sm:py-1">
+                    {bullList.length}位
+                  </span>
+                </div>
+
+                {bullList.length === 0 ? (
+                  <div className="rounded-xl border border-dashed border-slate-800 bg-slate-900/50 p-4 text-center text-xs text-slate-400 sm:p-8 sm:text-sm">
+                    無多軍陣營網紅
+                  </div>
+                ) : (
+                  <div className="space-y-2.5 sm:space-y-4">
+                    {bullList.map((kol) => (
+                      <KolCard
+                        key={kol.id}
+                        kol={kol}
+                        isExpanded={expandedIds.has(kol.id)}
+                        onToggle={() => handleToggleCard(kol.id)}
+                        selectedTicker={selectedTicker}
+                        onSelectTicker={setSelectedTicker}
+                      />
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
+          </section>
+
+          {/* Bottom Collapsible Neutral / Watch Zone */}
+          <section
+            aria-label="中立觀望派折疊專區"
+            className="mt-6 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 shadow-lg transition-colors hover:border-slate-700"
+          >
+            <button
+              type="button"
+              aria-expanded={neutralExpanded}
+              onClick={() => setNeutralExpanded((prev) => !prev)}
+              className="flex min-h-[44px] w-full items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors hover:bg-white/[0.02] sm:px-6"
+            >
+              <div className="flex min-w-0 items-center gap-2.5">
+                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-amber-400/35 bg-amber-400/15 text-amber-300">
+                  <Eye className="h-4 w-4 shrink-0" />
+                </span>
+                <div className="min-w-0">
+                  <h2 className="truncate text-sm font-black text-amber-300 sm:text-base">
+                    中立 / 觀望派專區
+                  </h2>
+                  <p className="truncate text-xs text-slate-400">
+                    純教學、純新聞或逾時未發片網紅（不影響上方多空對決）
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex shrink-0 items-center gap-2">
+                <span className="font-mono-num tabular-nums rounded-lg border border-amber-400/35 bg-amber-400/12 px-2.5 py-1 text-xs font-extrabold text-amber-200">
+                  {neutralList.length} 位
+                </span>
+                <span className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1 text-xs font-bold text-slate-200">
+                  {neutralExpanded ? '收合' : '展開'}
+                  <ChevronDown
+                    className={`h-4 w-4 shrink-0 transition-transform duration-300 ${neutralExpanded ? 'rotate-180' : ''}`}
+                  />
+                </span>
+              </div>
+            </button>
+
+            {neutralExpanded && (
+              <div className="border-t border-slate-800 p-4 sm:p-6">
+                {neutralList.length === 0 ? (
+                  <p className="py-4 text-center text-sm text-slate-400">
+                    今日所有網紅皆已明確表態偏多或偏空，目前無純觀望網紅。
+                  </p>
+                ) : (
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    {neutralList.map((kol) => (
+                      <KolCard
+                        key={kol.id}
+                        kol={kol}
+                        isExpanded={expandedIds.has(kol.id)}
+                        onToggle={() => handleToggleCard(kol.id)}
+                        selectedTicker={selectedTicker}
+                        onSelectTicker={setSelectedTicker}
+                      />
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
           </section>
         </>
       )}
