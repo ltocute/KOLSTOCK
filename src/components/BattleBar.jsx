@@ -91,9 +91,11 @@ export default function BattleBar({ bullList, bearList, neutralCount }) {
             多空陣營對決血條
             <Zap className="h-3.5 w-3.5 text-[#00E676]" />
           </div>
-          <span className="mt-1.5 text-xs text-slate-400">
-            另有 <span className="font-mono-num tabular-nums font-bold text-amber-400">{neutralCount}</span> 位網紅觀望中
-          </span>
+          {neutralCount > 0 && (
+            <span className="mt-1.5 text-xs text-slate-400">
+              另有 <span className="font-mono-num tabular-nums font-bold text-amber-400">{neutralCount}</span> 位網紅純觀望
+            </span>
+          )}
         </div>
 
         {/* Green Bear Side */}

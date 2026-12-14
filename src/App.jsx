@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { AlertTriangle, Eye, RefreshCw, TrendingDown, TrendingUp } from 'lucide-react';
+import { AlertTriangle, RefreshCw, TrendingDown, TrendingUp } from 'lucide-react';
 import Header from './components/Header.jsx';
 import BattleBar from './components/BattleBar.jsx';
 import HotStocksBanner from './components/HotStocksBanner.jsx';
@@ -400,9 +400,9 @@ export default function App({ initialData }) {
             </div>
           )}
 
-          {/* Main Three-Column Arena: Left Bull | Center Neutral | Right Bear */}
-          <section aria-label="看多、觀望、看空三欄對決區" className="relative mt-6">
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          {/* Main Dual-Column Arena: Left Bull vs Right Bear */}
+          <section aria-label="看多派與看空派雙欄對決區" className="relative mt-6">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
               {/* Left Column: Red Bull (看多) */}
               <div>
                 <div className="mb-4 flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900 px-4 py-3 transition-colors hover:border-slate-700">
@@ -427,43 +427,6 @@ export default function App({ initialData }) {
                 ) : (
                   <div className="space-y-4">
                     {bullList.map((kol) => (
-                      <KolCard
-                        key={kol.id}
-                        kol={kol}
-                        isExpanded={expandedIds.has(kol.id)}
-                        onToggle={() => handleToggleCard(kol.id)}
-                        selectedTicker={selectedTicker}
-                        onSelectTicker={setSelectedTicker}
-                      />
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              {/* Center Column: Neutral (中立觀望) */}
-              <div>
-                <div className="mb-4 flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900 px-4 py-3 transition-colors hover:border-slate-700">
-                  <div className="flex min-w-0 items-center gap-2.5">
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-400/15 text-amber-300">
-                      <Eye className="h-4 w-4" />
-                    </div>
-                    <div className="min-w-0">
-                      <h2 className="truncate text-sm font-black text-amber-300 sm:text-base">中立派 ・ 觀望區</h2>
-                      <p className="truncate text-xs text-slate-400">多空分歧或逾時自動觀望</p>
-                    </div>
-                  </div>
-                  <span className="font-mono-num tabular-nums shrink-0 rounded-lg border border-amber-400/35 bg-amber-400/12 px-2.5 py-1 text-xs font-extrabold text-amber-200">
-                    {neutralList.length} 位
-                  </span>
-                </div>
-
-                {neutralList.length === 0 ? (
-                  <div className="rounded-xl border border-dashed border-slate-800 bg-slate-900/50 p-8 text-center text-sm text-slate-400">
-                    目前篩選條件下沒有中立觀望的網紅
-                  </div>
-                ) : (
-                  <div className="space-y-4">
-                    {neutralList.map((kol) => (
                       <KolCard
                         key={kol.id}
                         kol={kol}
