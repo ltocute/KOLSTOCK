@@ -16,11 +16,13 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import sys
 import time
-from datetime import datetime, timezone
+import urllib.request
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Literal
 
@@ -36,6 +38,9 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = SCRIPT_DIR.parent
 CHANNELS_PATH = SCRIPT_DIR / "channels.json"
 OUTPUT_PATH = PROJECT_ROOT / "public" / "data" / "kols.json"
+HISTORY_PATH = PROJECT_ROOT / "public" / "data" / "history.json"
+DAILY_REPORT_PATH = PROJECT_ROOT / "public" / "data" / "daily_report.json"
+TAIPEI_TZ = timezone(timedelta(hours=8))
 
 # 可透過環境變數覆寫的模型名稱（預設使用 Gemini 3.5 Flash-Lite）
 DEFAULT_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
@@ -70,6 +75,25 @@ class KolAnalysisSchema(BaseModel):
     )
 
 
+class DailyReportSection(BaseModel):
+    """每日總結日報單一段落結構。"""
+
+    heading: str = Field(description="段落小標題（10~20字，繁體中文）")
+    content: str = Field(description="段落內文（約 180~230 字，繁體中文專業財經評論語氣）")
+
+
+class DailyReportSchema(BaseModel):
+    """Gemini 強制輸出的 800 字今日台股多空風向總結日報結構。"""
+
+    title: str = Field(description="吸引眼球的今日台股多空風向總結日報主標題（20~36字）")
+    lead: str = Field(description="開篇核心導言（65~100字），一句話總結今日大盤漲跌與網紅多空溫差")
+    sections: list[DailyReportSection] = Field(
+        min_length=4,
+        max_length=4,
+        description="恰好 4 個結構化段落（總字數約 800 字）：1.今日大盤表現與網紅情緒溫度 2.紅牛看多陣營核心論點 3.綠熊看空與觀望派風險警示 4.焦點標的交鋒與反指標觀察總結",
+    )
+
+
 def format_relative_time(published_str: str | None) -> str:
     """將 RSS 的 ISO8601 發布時間轉為繁體中文相對時間或日期。"""
     if not published_str:
@@ -92,9 +116,22 @@ def format_relative_time(published_str: str | None) -> str:
         return published_str[:10]
 
 
-def fetch_latest_video(channel_id: str) -> dict | None:
-    """透過 YouTube RSS 抓取該頻道最新一集影片資訊。"""
-    rss_url = YOUTUBE_RSS_TEMPLATE.format(channel_id=channel_id)
+def calc_days_since(published_str: str | None) -> float | None:
+    """計算影片發布時間距離現在已過天數（浮點數），無法解析時回傳 None。"""
+    if not published_str:
+        return None
+    try:
+        dt = datetime.fromisoformat(published_str.replace("Z", "+00:00"))
+        now = datetime.now(timezone.utc)
+        return max(0.0, (now - dt).total_seconds() / 86400.0)
+    except ValueError:
+        return None
+
+
+def fetch_latest_video(channel_info: dict) -> dict | None:
+    """透過預先組好的 rss_url（或 channel_id）抓取該頻道最新一集影片資訊。"""
+    channel_id = channel_info["channel_id"]
+    rss_url = channel_info.get("rss_url") or YOUTUBE_RSS_TEMPLATE.format(channel_id=channel_id)
     feed = feedparser.parse(rss_url)
     if getattr(feed, "bozo", False) and not feed.entries:
         print(f"  [警告] RSS 解析失敗 ({channel_id}): {getattr(feed, 'bozo_exception', 'unknown')}")
@@ -122,11 +159,13 @@ def fetch_latest_video(channel_id: str) -> dict | None:
     if not video_id:
         return None
 
+    published_str = getattr(chosen, "published", "")
     return {
         "video_id": video_id,
         "title": getattr(chosen, "title", "").strip(),
         "description": getattr(chosen, "summary", "").strip()[:2000],
-        "published": getattr(chosen, "published", ""),
+        "published": published_str,
+        "days_since": calc_days_since(published_str),
         "link": f"https://www.youtube.com/watch?v={video_id}",
         "channel_title": getattr(feed.feed, "title", "").strip(),
     }
@@ -190,6 +229,289 @@ def load_existing_kols(path: Path) -> tuple[dict[str, dict], dict[str, dict]]:
     return by_channel_id, by_id
 
 
+def fetch_taiex_history_yahoo(range_str: str = "3mo") -> dict[str, float]:
+    """從 Yahoo Finance 公開 API（^TWII）抓取台灣加權指數真實歷史收盤點數。"""
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/%5ETWII?interval=1d&range={range_str}"
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=12) as resp:
+        payload = json.loads(resp.read().decode("utf-8"))
+    result = payload["chart"]["result"][0]
+    timestamps = result.get("timestamp", [])
+    closes = result["indicators"]["quote"][0].get("close", [])
+    mapping: dict[str, float] = {}
+    for ts, close in zip(timestamps, closes):
+        if close is None:
+            continue
+        date_str = datetime.fromtimestamp(ts, TAIPEI_TZ).strftime("%Y-%m-%d")
+        mapping[date_str] = round(float(close), 2)
+    return mapping
+
+
+def fetch_taiex_history_twse(months: int = 2) -> dict[str, float]:
+    """備援：從台灣證交所（TWSE）公開 API（FMTQIK）抓取大盤發行量加權股價指數。"""
+    mapping: dict[str, float] = {}
+    now = datetime.now(TAIPEI_TZ)
+    for offset in range(months):
+        year = now.year
+        month = now.month - offset
+        while month <= 0:
+            month += 12
+            year -= 1
+        date_param = f"{year:04d}{month:02d}01"
+        url = f"https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date={date_param}&response=json"
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+        for row in payload.get("data", []):
+            # row[0] 格式為民國年 "115/12/14"，row[4] 為發行量加權股價指數
+            try:
+                parts = row[0].strip().split("/")
+                ad_year = int(parts[0]) + 1911
+                date_str = f"{ad_year:04d}-{int(parts[1]):02d}-{int(parts[2]):02d}"
+                taiex_val = round(float(str(row[4]).replace(",", "")), 2)
+                mapping[date_str] = taiex_val
+            except Exception:
+                continue
+    return mapping
+
+
+def fetch_taiex_history() -> dict[str, float]:
+    """優先使用 Yahoo Finance (^TWII) 公開 API，失敗時自動切換 TWSE 公開 API。"""
+    try:
+        data = fetch_taiex_history_yahoo("3mo")
+        if data:
+            print(f"已從 Yahoo Finance (^TWII) 公開 API 取得 {len(data)} 個交易日真實加權指數")
+            return data
+    except Exception as exc:
+        print(f"[提示] Yahoo Finance 公開 API 暫時無法連線（{exc.__class__.__name__}），改用 TWSE 公開 API...")
+
+    try:
+        data = fetch_taiex_history_twse(months=3)
+        if data:
+            print(f"已從台灣證交所（TWSE）公開 API 取得 {len(data)} 個交易日真實加權指數")
+            return data
+    except Exception as exc:
+        print(f"[警告] TWSE 公開 API 亦無法連線（{exc.__class__.__name__}），將沿用既有加權指數")
+
+    return {}
+
+
+def resolve_taiex_for_date(date_str: str, taiex_map: dict[str, float], fallback: float) -> float:
+    """回傳指定日期的真實收盤點數；若為休市日則自動對齊最近前一個交易日。"""
+    if not taiex_map:
+        return fallback
+    if date_str in taiex_map:
+        return taiex_map[date_str]
+    earlier_dates = [d for d in taiex_map.keys() if d <= date_str]
+    if earlier_dates:
+        return taiex_map[max(earlier_dates)]
+    return fallback
+
+
+def update_daily_history(results: list[dict] | None = None, sync_only: bool = False) -> list[dict]:
+    """將今日多空百分比與真實公開 API 加權指數同步寫入 public/data/history.json。"""
+    taiex_map = fetch_taiex_history()
+
+    history: list[dict] = []
+    if HISTORY_PATH.exists():
+        try:
+            loaded = json.loads(HISTORY_PATH.read_text(encoding="utf-8"))
+            if isinstance(loaded, list):
+                history = [row for row in loaded if isinstance(row, dict) and row.get("date")]
+        except Exception as exc:
+            print(f"[警告] 讀取 {HISTORY_PATH.name} 失敗（{exc}），將重新建立歷史序列", file=sys.stderr)
+
+    # 先以公開 API 真實數據校正既有歷史紀錄中的加權指數
+    last_known = 37000.0
+    for row in history:
+        resolved = resolve_taiex_for_date(row["date"], taiex_map, float(row.get("taiex", last_known)))
+        row["taiex"] = resolved
+        last_known = resolved
+
+    if not sync_only and results is not None:
+        bull_count = sum(1 for r in results if (r.get("sentiment") or r.get("stance")) == "bull")
+        bear_count = sum(1 for r in results if (r.get("sentiment") or r.get("stance")) == "bear")
+        neutral_count = sum(1 for r in results if (r.get("sentiment") or r.get("stance")) == "neutral")
+        active = bull_count + bear_count
+        bull_pct = round((bull_count / active) * 100) if active > 0 else 50
+        bear_pct = 100 - bull_pct if active > 0 else 50
+
+        today_str = datetime.now(TAIPEI_TZ).strftime("%Y-%m-%d")
+        taiex_today = resolve_taiex_for_date(today_str, taiex_map, last_known)
+
+        today_entry = {
+            "date": today_str,
+            "bullCount": bull_count,
+            "bearCount": bear_count,
+            "neutralCount": neutral_count,
+            "bullPct": bull_pct,
+            "bearPct": bear_pct,
+            "taiex": taiex_today,
+        }
+
+        updated = False
+        for i, row in enumerate(history):
+            if row.get("date") == today_str:
+                history[i] = today_entry
+                updated = True
+                break
+        if not updated:
+            history.append(today_entry)
+
+    history.sort(key=lambda x: x["date"])
+    HISTORY_PATH.parent.mkdir(parents=True, exist_ok=True)
+    HISTORY_PATH.write_text(json.dumps(history, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if history:
+        latest = history[-1]
+        print(
+            f"已更新歷史多空比至 {HISTORY_PATH}（共 {len(history)} 筆｜最新 {latest['date']}："
+            f"看多 {latest['bullPct']}% / 加權 {latest['taiex']:,.2f}）"
+        )
+    return history
+
+
+def generate_daily_report(
+    client: genai.Client,
+    model: str,
+    results: list[dict],
+    history: list[dict],
+) -> None:
+    """綜合全部網紅最新觀點與當日大盤漲跌，透過 Gemini 產出約 800 字今日台股多空風向總結日報。"""
+    if not results:
+        print("[提示] 無網紅資料，略過產出今日總結日報")
+        return
+
+    bulls = [r for r in results if (r.get("sentiment") or r.get("stance")) == "bull"]
+    bears = [r for r in results if (r.get("sentiment") or r.get("stance")) == "bear"]
+    neutrals = [r for r in results if (r.get("sentiment") or r.get("stance")) == "neutral"]
+    active = len(bulls) + len(bears)
+    bull_pct = round((len(bulls) / active) * 100) if active > 0 else 50
+    bear_pct = 100 - bull_pct if active > 0 else 50
+
+    # 計算當日大盤點數與漲跌
+    taiex_close = 0.0
+    taiex_change = 0.0
+    taiex_change_pct = 0.0
+    if history:
+        latest = history[-1]
+        taiex_close = float(latest.get("taiex", 0.0))
+        if len(history) >= 2:
+            prev_close = float(history[-2].get("taiex", taiex_close))
+            taiex_change = round(taiex_close - prev_close, 2)
+            taiex_change_pct = round((taiex_change / prev_close) * 100, 2) if prev_close else 0.0
+
+    # 統計熱門交鋒標的
+    ticker_counts: dict[str, int] = {}
+    for r in results:
+        for tag in r.get("tags") or r.get("tickers") or []:
+            ticker_counts[tag] = ticker_counts.get(tag, 0) + 1
+    hot_tickers = [t for t, _ in sorted(ticker_counts.items(), key=lambda x: -x[1])[:5]]
+
+    # 整理全部網紅觀點摘要作為 prompt 上下文
+    kol_briefs = []
+    for r in results:
+        stance_zh = {"bull": "看多", "bear": "看空", "neutral": "觀望"}.get(
+            r.get("sentiment") or r.get("stance") or "neutral", "觀望"
+        )
+        points = "；".join(r.get("summary") or r.get("points") or [])
+        kol_briefs.append(
+            f"- {r.get('name')}（{r.get('category') or r.get('styleTag', '')}｜{stance_zh} {r.get('score', 50)}%）："
+            f"金句「{r.get('key_quote') or r.get('quote', '')}」；重點：{points}；標的：{', '.join(r.get('tags') or [])}"
+        )
+
+    now_taipei = datetime.now(TAIPEI_TZ)
+    today_str = now_taipei.strftime("%Y-%m-%d")
+    sign = "+" if taiex_change >= 0 else ""
+
+    prompt = f"""你是台灣資深股市主筆與行為金融分析師，請綜合以下今日（{today_str}）台灣加權指數表現與全部 {len(results)} 位財經 KOL 的最新觀點，撰寫一篇約 **800 字** 的原創深度專欄「今日台股多空風向總結日報」。
+
+【今日大盤數據】
+- 台灣加權指數（TAIEX）：{taiex_close:,.2f} 點
+- 單日漲跌：{sign}{taiex_change:,.2f} 點（{sign}{taiex_change_pct:.2f}%）
+
+【今日網紅多空統計】
+- 紅牛看多：{len(bulls)} 位（{bull_pct}%）
+- 綠熊看空：{len(bears)} 位（{bear_pct}%）
+- 中立觀望：{len(neutrals)} 位
+- 焦點標的：{', '.join(hot_tickers)}
+
+【全部網紅最新觀點彙整】
+{chr(10).join(kol_briefs)}
+
+【撰寫要求】
+1. 一律使用繁體中文（台灣股市專業術語，如權值股、外資、投信、籌碼、均線、反指標）。
+2. 全文（導言 + 4 個段落）總字數控制在 **750 ~ 900 字** 之間，內容紮實不空泛。
+3. 4 個段落主題依序為：
+   - 第 1 段：今日大盤漲跌走勢與網紅多空溫度計總覽
+   - 第 2 段：紅牛看多陣營的核心做多邏輯與看好族群
+   - 第 3 段：綠熊看空與觀望陣營的風險示警與分歧焦點
+   - 第 4 段：熱門標的交鋒與市場情緒（反指標）觀察結語
+4. 客觀中立，不可給予個股買賣建議，文末自然融入風險意識提醒。
+"""
+
+    max_retries = 3
+    parsed: DailyReportSchema | None = None
+    for attempt in range(1, max_retries + 1):
+        try:
+            response = client.models.generate_content(
+                model=model,
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    response_mime_type="application/json",
+                    response_schema=DailyReportSchema,
+                    temperature=0.4,
+                ),
+            )
+            parsed = (
+                response.parsed
+                if getattr(response, "parsed", None) is not None
+                else DailyReportSchema.model_validate_json(response.text)
+            )
+            break
+        except Exception as exc:
+            if attempt < max_retries:
+                wait_sec = 2 * attempt
+                print(f"[日報重試 {attempt}/{max_retries - 1}] Gemini 呼叫異常（{exc.__class__.__name__}），{wait_sec} 秒後重試...")
+                time.sleep(wait_sec)
+            else:
+                print(f"[警告] 今日總結日報生成失敗（{exc}），保留原有 daily_report.json", file=sys.stderr)
+                return
+
+    if parsed is None:
+        return
+
+    sections_data = [{"heading": s.heading, "content": s.content} for s in parsed.sections]
+    full_text = parsed.lead + "".join(s["content"] for s in sections_data)
+    word_count = len(full_text.replace(" ", "").replace("\n", ""))
+
+    report_payload = {
+        "date": today_str,
+        "updatedAt": now_taipei.strftime("%Y-%m-%d %H:%M"),
+        "title": parsed.title,
+        "lead": parsed.lead,
+        "wordCount": word_count,
+        "taiex": {
+            "close": taiex_close,
+            "change": taiex_change,
+            "changePct": taiex_change_pct,
+        },
+        "sentimentStats": {
+            "bullCount": len(bulls),
+            "bearCount": len(bears),
+            "neutralCount": len(neutrals),
+            "bullPct": bull_pct,
+            "bearPct": bear_pct,
+            "totalCount": len(results),
+        },
+        "hotTickers": hot_tickers,
+        "sections": sections_data,
+    }
+
+    DAILY_REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    DAILY_REPORT_PATH.write_text(json.dumps(report_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"已產出今日台股多空風向總結日報至 {DAILY_REPORT_PATH}（共約 {word_count} 字）")
+
+
 def find_existing_record(
     channel_info: dict,
     by_channel_id: dict[str, dict],
@@ -224,7 +546,7 @@ def analyze_with_gemini(
 
 【網紅名稱】{channel_info["name"]}
 【頻道名稱】{channel_info["channel"]}
-【分析流派】{channel_info.get("styleTag", "台股財經")}
+【分析流派】{channel_info.get("category") or channel_info.get("styleTag", "台股財經")}
 【影片標題】{video_info["title"]}
 
 {source_block}
@@ -266,6 +588,23 @@ def analyze_with_gemini(
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description="台股 KOL 多空大亂鬥資料抓取腳本")
+    parser.add_argument(
+        "--sync-taiex-only",
+        action="store_true",
+        help="僅從公開 API 同步更新 history.json 中的真實加權指數（不呼叫 Gemini）",
+    )
+    parser.add_argument(
+        "--report-only",
+        action="store_true",
+        help="直接依據現有 kols.json 與 history.json 產出 800 字今日台股多空風向總結日報",
+    )
+    args = parser.parse_args()
+
+    if args.sync_taiex_only:
+        update_daily_history(sync_only=True)
+        return 0
+
     load_dotenv(PROJECT_ROOT / ".env")
 
     api_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
@@ -278,13 +617,25 @@ def main() -> int:
         )
         return 1
 
+    client = genai.Client(api_key=api_key)
+
+    if args.report_only:
+        if not OUTPUT_PATH.exists():
+            print(f"[錯誤] 找不到 {OUTPUT_PATH}，無法產出日報", file=sys.stderr)
+            return 1
+        existing_kols = json.loads(OUTPUT_PATH.read_text(encoding="utf-8"))
+        existing_hist = (
+            json.loads(HISTORY_PATH.read_text(encoding="utf-8")) if HISTORY_PATH.exists() else []
+        )
+        generate_daily_report(client, DEFAULT_MODEL, existing_kols, existing_hist)
+        return 0
+
     if not CHANNELS_PATH.exists():
         print(f"[錯誤] 找不到頻道設定檔：{CHANNELS_PATH}", file=sys.stderr)
         return 1
 
     channels = json.loads(CHANNELS_PATH.read_text(encoding="utf-8"))
     existing_by_cid, existing_by_id = load_existing_kols(OUTPUT_PATH)
-    client = genai.Client(api_key=api_key)
 
     print(
         f"開始抓取 {len(channels)} 位台灣財經 KOL 最新影片（使用模型：{DEFAULT_MODEL}，"
@@ -294,16 +645,19 @@ def main() -> int:
     results: list[dict] = []
     updated_count = 0
     preserved_count = 0
+    stale_neutral_count = 0
     skipped_count = 0
 
     for idx, ch in enumerate(channels, start=1):
         name = ch["name"]
         channel_id = ch["channel_id"]
+        category = ch.get("category") or ch.get("styleTag", "台股財經")
+        valid_days = int(ch.get("valid_days", 3))
         existing = find_existing_record(ch, existing_by_cid, existing_by_id)
-        print(f"[{idx}/{len(channels)}] 處理中：{name} ({channel_id})")
+        print(f"[{idx}/{len(channels)}] 處理中：{name}（{category}｜有效天數 {valid_days} 天）")
 
         try:
-            video = fetch_latest_video(channel_id)
+            video = fetch_latest_video(ch)
             if not video:
                 if existing:
                     results.append(existing)
@@ -315,6 +669,46 @@ def main() -> int:
                 continue
 
             print(f"  最新影片：{video['title']} ({video['video_id']})")
+
+            # 超過 valid_days 未發新片 → 自動歸類到觀望區（neutral）
+            days_since = video.get("days_since")
+            if days_since is not None and days_since > valid_days:
+                base = existing if existing else {}
+                stale_record = {
+                    **base,
+                    "id": ch.get("id") or f"kol-{idx:02d}",
+                    "name": name,
+                    "channel": ch.get("channel") or video.get("channel_title") or name,
+                    "channel_id": channel_id,
+                    "handle": ch.get("handle", ""),
+                    "avatarInitials": ch.get("avatarInitials") or name[0],
+                    "category": category,
+                    "styleTag": category,
+                    "valid_days": valid_days,
+                    "isStale": True,
+                    "videoId": video["video_id"],
+                    "videoTitle": video["title"],
+                    "publishedAt": format_relative_time(video["published"]),
+                    "youtubeUrl": video["link"],
+                    "sentiment": "neutral",
+                    "score": 50,
+                    "key_quote": base.get("key_quote")
+                    or f"已超過 {valid_days} 天未發布新影片，系統自動移至觀望區等待最新觀點。",
+                    "summary": base.get("summary")
+                    or [
+                        f"距離上一支公開長片已超過 {int(days_since)} 天（超過本頻道 {valid_days} 天有效窗口）。",
+                        "為避免過期盤勢看法干擾當日紅牛與綠熊多空血條，系統已自動歸類至觀望陣營。",
+                        "待頻道發布最新一期影片後，將自動重新計算多空立場與 AI 摘要。",
+                    ],
+                    "tags": base.get("tags") or ["加權指數"],
+                }
+                results.append(stale_record)
+                stale_neutral_count += 1
+                print(
+                    f"  [自動觀望] 距上次發片已 {days_since:.1f} 天（超過 valid_days={valid_days} 天），自動歸類至觀望區\n"
+                )
+                continue
+
             transcript = fetch_chinese_transcript(video["video_id"])
 
             # 字幕抓取防呆：直播剛結束尚未生成字幕或抓取失敗時，保留上次舊資料不報錯中斷
@@ -340,7 +734,10 @@ def main() -> int:
                 "channel_id": channel_id,
                 "handle": ch.get("handle", ""),
                 "avatarInitials": ch.get("avatarInitials") or name[0],
-                "styleTag": ch.get("styleTag", "台股財經"),
+                "category": category,
+                "styleTag": category,
+                "valid_days": valid_days,
+                "isStale": False,
                 "videoId": video["video_id"],
                 "videoTitle": video["title"],
                 "publishedAt": format_relative_time(video["published"]),
@@ -373,9 +770,12 @@ def main() -> int:
 
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    history = update_daily_history(results)
+    generate_daily_report(client, DEFAULT_MODEL, results, history)
     print(
         f"完成！共寫入 {len(results)} 筆資料至 {OUTPUT_PATH}\n"
-        f"（本次更新：{updated_count} 位｜保留舊資料：{preserved_count} 位｜無舊資料略過：{skipped_count} 位）"
+        f"（本次更新：{updated_count} 位｜逾時自動觀望：{stale_neutral_count} 位｜"
+        f"保留舊資料：{preserved_count} 位｜無舊資料略過：{skipped_count} 位）"
     )
     return 0
 

@@ -16,12 +16,12 @@ const STANCE_CONFIG = {
   bull: {
     label: '看多',
     enLabel: 'BULLISH',
-    border: 'border-[#FF2E5B]/35 hover:border-[#FF2E5B]/75',
-    expandedBorder: 'border-[#FF2E5B]/85 glow-bull',
+    border: 'border-slate-800 hover:border-slate-600',
+    expandedBorder: 'border-[#FF2E5B]/70 glow-bull',
     avatarBg: 'from-[#FF2E5B] to-[#9E0B2C]',
     badge: 'border-[#FF2E5B]/40 bg-[#FF2E5B]/15 text-[#FF6B8A]',
     barFill: 'from-[#B80D36] to-[#FF2E5B]',
-    quoteBg: 'border-[#FF2E5B]/35 bg-[#FF2E5B]/[0.08]',
+    quoteBg: 'border-[#FF2E5B]/30 bg-[#FF2E5B]/[0.07]',
     quoteIcon: 'text-[#FF4D73]',
     pointDot: 'bg-[#FF2E5B] text-white',
     accentText: 'text-[#FF5C7C]',
@@ -30,26 +30,26 @@ const STANCE_CONFIG = {
   bear: {
     label: '看空',
     enLabel: 'BEARISH',
-    border: 'border-[#00E676]/30 hover:border-[#00E676]/70',
-    expandedBorder: 'border-[#00E676]/80 glow-bear',
+    border: 'border-slate-800 hover:border-slate-600',
+    expandedBorder: 'border-[#00E676]/65 glow-bear',
     avatarBg: 'from-[#00E676] to-[#007A3D]',
     badge: 'border-[#00E676]/40 bg-[#00E676]/12 text-[#4DFF9B]',
     barFill: 'from-[#007A3D] to-[#00E676]',
-    quoteBg: 'border-[#00E676]/30 bg-[#00E676]/[0.07]',
+    quoteBg: 'border-[#00E676]/25 bg-[#00E676]/[0.06]',
     quoteIcon: 'text-[#00E676]',
-    pointDot: 'bg-[#00E676] text-[#04180D]',
+    pointDot: 'bg-[#00E676] text-slate-950',
     accentText: 'text-[#00E676]',
     Icon: TrendingDown,
   },
   neutral: {
     label: '觀望',
     enLabel: 'NEUTRAL',
-    border: 'border-amber-400/25 hover:border-amber-400/60',
-    expandedBorder: 'border-amber-400/75 glow-neutral',
+    border: 'border-slate-800 hover:border-slate-600',
+    expandedBorder: 'border-amber-400/65 glow-neutral',
     avatarBg: 'from-amber-400 to-amber-700',
     badge: 'border-amber-400/35 bg-amber-400/12 text-amber-300',
     barFill: 'from-amber-600 to-amber-400',
-    quoteBg: 'border-amber-400/30 bg-amber-400/[0.07]',
+    quoteBg: 'border-amber-400/25 bg-amber-400/[0.06]',
     quoteIcon: 'text-amber-400',
     pointDot: 'bg-amber-400 text-slate-950',
     accentText: 'text-amber-300',
@@ -63,7 +63,7 @@ export default function KolCard({ kol, isExpanded, onToggle, selectedTicker, onS
 
   return (
     <article
-      className={`group relative overflow-hidden rounded-xl border bg-[#0E1320]/90 backdrop-blur-sm transition-all duration-300 ${
+      className={`group relative overflow-hidden rounded-xl border bg-slate-900 transition-all duration-200 ${
         isExpanded ? theme.expandedBorder : theme.border
       }`}
     >
@@ -91,15 +91,20 @@ export default function KolCard({ kol, isExpanded, onToggle, selectedTicker, onS
             </div>
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h3 className="truncate text-base font-bold text-white sm:text-lg">{kol.name}</h3>
-                <span className="rounded border border-slate-700/80 bg-slate-800/80 px-1.5 py-0.5 text-[10px] font-medium text-slate-300">
+                <h3 className="truncate text-base font-bold text-white">{kol.name}</h3>
+                <span className="rounded border border-slate-800 bg-slate-950 px-1.5 py-0.5 text-[10px] font-medium text-slate-400">
                   {kol.styleTag}
                 </span>
+                {kol.isStale && (
+                  <span className="rounded border border-amber-400/40 bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">
+                    逾 {kol.validDays || 3} 天未發片・自動觀望
+                  </span>
+                )}
               </div>
               <div className="mt-0.5 flex items-center gap-2 text-xs text-slate-400">
                 <span className="truncate">{kol.channel}</span>
                 <span>•</span>
-                <span className="inline-flex shrink-0 items-center gap-1 text-slate-500">
+                <span className="inline-flex shrink-0 items-center gap-1 tabular-nums text-slate-400">
                   <Clock className="h-3 w-3" />
                   {kol.publishedAt}
                 </span>
@@ -121,13 +126,13 @@ export default function KolCard({ kol, isExpanded, onToggle, selectedTicker, onS
             <Flame className={`h-3.5 w-3.5 ${theme.accentText}`} />
             戰力指數
           </span>
-          <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-800/90">
+          <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-950">
             <div
               style={{ width: `${kol.confidence}%` }}
               className={`h-full rounded-full bg-gradient-to-r ${theme.barFill} transition-all duration-500`}
             />
           </div>
-          <span className={`font-mono-num text-xs font-extrabold ${theme.accentText}`}>{kol.confidence}%</span>
+          <span className={`font-mono-num tabular-nums text-xs font-extrabold ${theme.accentText}`}>{kol.confidence}%</span>
         </div>
 
         {/* Video Title */}
@@ -173,7 +178,7 @@ export default function KolCard({ kol, isExpanded, onToggle, selectedTicker, onS
 
       {/* Expandable AI Summary Panel */}
       {isExpanded && (
-        <div className="border-t border-slate-800/90 bg-[#090C15]/95 px-4 pb-5 pt-4 sm:px-5">
+        <div className="border-t border-slate-800 bg-slate-950/80 px-4 pb-5 pt-4 sm:px-5">
           {/* AI Summary Header */}
           <div className="mb-3 flex items-center justify-between">
             <div className="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-0.5 text-[11px] font-bold text-cyan-300">
@@ -198,7 +203,7 @@ export default function KolCard({ kol, isExpanded, onToggle, selectedTicker, onS
               {kol.points.map((point, index) => (
                 <li key={index} className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-200">
                   <span
-                    className={`font-mono-num mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-[11px] font-extrabold ${theme.pointDot}`}
+                    className={`font-mono-num tabular-nums mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-[11px] font-extrabold ${theme.pointDot}`}
                   >
                     {index + 1}
                   </span>

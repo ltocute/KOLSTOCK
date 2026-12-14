@@ -53,32 +53,32 @@ export default function BattleBar({ bullList, bearList, neutralCount }) {
   return (
     <section
       aria-label="紅牛與綠熊多空血條"
-      className="relative overflow-hidden rounded-2xl border border-slate-800/90 bg-gradient-to-b from-[#111625] to-[#0B0E17] p-5 shadow-2xl sm:p-6"
+      className="relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-2xl transition-colors hover:border-slate-700 sm:p-7"
     >
-      {/* Subtle top neon accent line */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#FF2E5B] via-amber-400/70 to-[#00E676]" />
+      {/* Prominent top neon accent line */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#FF2E5B] via-amber-400/80 to-[#00E676]" />
 
       {/* Header stats row */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         {/* Red Bull Side */}
-        <div className="flex items-center gap-3.5">
-          <div className="flex h-13 w-13 shrink-0 items-center justify-center rounded-xl border border-[#FF2E5B]/50 bg-[#FF2E5B]/15 text-[#FF2E5B] shadow-lg shadow-[#FF2E5B]/20">
+        <div className="flex items-center gap-4">
+          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-[#FF2E5B]/50 bg-[#FF2E5B]/15 text-[#FF2E5B] shadow-lg shadow-[#FF2E5B]/20">
             <RedBullIcon className="h-9 w-9" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-lg font-black tracking-wide text-[#FF4D73] sm:text-xl">紅牛看多陣營</span>
-              <span className="font-esports rounded bg-[#FF2E5B]/20 px-1.5 py-0.5 text-[11px] font-bold tracking-wider text-[#FF6B8A]">
+              <span className="text-xl font-black tracking-wide text-[#FF4D73] sm:text-2xl">紅牛看多陣營</span>
+              <span className="font-esports rounded bg-[#FF2E5B]/20 px-2 py-0.5 text-[11px] font-bold tracking-wider text-[#FF6B8A]">
                 BULL
               </span>
             </div>
-            <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400">
-              <span className="inline-flex items-center gap-1 font-semibold text-slate-200">
+            <div className="mt-1.5 flex flex-wrap items-center gap-x-3.5 gap-y-1 text-xs text-slate-400">
+              <span className="inline-flex items-center gap-1 font-semibold text-slate-300">
                 <TrendingUp className="h-3.5 w-3.5 text-[#FF2E5B]" />
-                <span className="font-mono-num text-base font-extrabold text-white">{bullCount}</span> 位網紅
+                <span className="font-mono-num tabular-nums text-lg font-black text-white">{bullCount}</span> 位網紅
               </span>
               <span>
-                平均戰力 <span className="font-mono-num font-bold text-[#FF6B8A]">{bullAvgConfidence}%</span>
+                平均戰力 <span className="font-mono-num tabular-nums font-bold text-[#FF6B8A]">{bullAvgConfidence}%</span>
               </span>
             </div>
           </div>
@@ -86,58 +86,58 @@ export default function BattleBar({ bullList, bearList, neutralCount }) {
 
         {/* Center VS Badge */}
         <div className="hidden flex-col items-center sm:flex">
-          <div className="font-esports inline-flex items-center gap-1 rounded-full border border-slate-700/80 bg-[#090C14] px-3.5 py-1 text-xs font-bold tracking-widest text-amber-300">
+          <div className="font-esports inline-flex items-center gap-1.5 rounded-full border border-slate-800 bg-slate-950 px-4 py-1.5 text-xs font-bold tracking-widest text-amber-300">
             <Flame className="h-3.5 w-3.5 text-[#FF2E5B]" />
             多空陣營對決血條
             <Zap className="h-3.5 w-3.5 text-[#00E676]" />
           </div>
-          <span className="mt-1 text-[11px] text-slate-500">
-            另有 <span className="font-mono-num font-bold text-amber-400">{neutralCount}</span> 位網紅觀望中
+          <span className="mt-1.5 text-xs text-slate-400">
+            另有 <span className="font-mono-num tabular-nums font-bold text-amber-400">{neutralCount}</span> 位網紅觀望中
           </span>
         </div>
 
         {/* Green Bear Side */}
-        <div className="flex flex-row-reverse items-center justify-end gap-3.5 sm:flex-row sm:text-right">
+        <div className="flex flex-row-reverse items-center justify-end gap-4 sm:flex-row sm:text-right">
           <div>
             <div className="flex items-center gap-2 sm:justify-end">
-              <span className="font-esports rounded bg-[#00E676]/15 px-1.5 py-0.5 text-[11px] font-bold tracking-wider text-[#4DFF9B]">
+              <span className="font-esports rounded bg-[#00E676]/15 px-2 py-0.5 text-[11px] font-bold tracking-wider text-[#4DFF9B]">
                 BEAR
               </span>
-              <span className="text-lg font-black tracking-wide text-[#00E676] sm:text-xl">綠熊看空陣營</span>
+              <span className="text-xl font-black tracking-wide text-[#00E676] sm:text-2xl">綠熊看空陣營</span>
             </div>
-            <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400 sm:justify-end">
+            <div className="mt-1.5 flex flex-wrap items-center gap-x-3.5 gap-y-1 text-xs text-slate-400 sm:justify-end">
               <span>
-                平均戰力 <span className="font-mono-num font-bold text-[#4DFF9B]">{bearAvgConfidence}%</span>
+                平均戰力 <span className="font-mono-num tabular-nums font-bold text-[#4DFF9B]">{bearAvgConfidence}%</span>
               </span>
-              <span className="inline-flex items-center gap-1 font-semibold text-slate-200">
-                <span className="font-mono-num text-base font-extrabold text-white">{bearCount}</span> 位網紅
+              <span className="inline-flex items-center gap-1 font-semibold text-slate-300">
+                <span className="font-mono-num tabular-nums text-lg font-black text-white">{bearCount}</span> 位網紅
                 <TrendingDown className="h-3.5 w-3.5 text-[#00E676]" />
               </span>
             </div>
           </div>
-          <div className="flex h-13 w-13 shrink-0 items-center justify-center rounded-xl border border-[#00E676]/50 bg-[#00E676]/15 text-[#00E676] shadow-lg shadow-[#00E676]/20">
+          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-[#00E676]/50 bg-[#00E676]/15 text-[#00E676] shadow-lg shadow-[#00E676]/20">
             <GreenBearIcon className="h-9 w-9" />
           </div>
         </div>
       </div>
 
-      {/* Esports HP Battle Bar */}
-      <div className="relative mt-5">
-        <div className="relative flex h-10 w-full overflow-hidden rounded-xl border border-slate-700/80 bg-[#07090F] p-1 shadow-inner">
+      {/* Primary Hero Esports HP Battle Bar */}
+      <div className="relative mt-6">
+        <div className="relative flex h-12 w-full overflow-hidden rounded-xl border border-slate-800 bg-slate-950 p-1 shadow-inner">
           {/* Bull Bar (Left) */}
           <div
             style={{ width: `${bullPercent}%` }}
-            className="battle-bar-red relative flex h-full items-center justify-start overflow-hidden rounded-l-lg bg-gradient-to-r from-[#B80D36] via-[#FF2E5B] to-[#FF5C7C] px-3 transition-all duration-700 ease-out"
+            className="battle-bar-red relative flex h-full items-center justify-start overflow-hidden rounded-l-lg bg-gradient-to-r from-[#B80D36] via-[#FF2E5B] to-[#FF5C7C] px-4 transition-all duration-700 ease-out"
           >
             <div className="animate-shimmer pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/30 to-transparent" />
-            <span className="font-mono-num relative z-10 text-sm font-extrabold text-white drop-shadow sm:text-base">
+            <span className="font-mono-num tabular-nums relative z-10 text-lg font-black text-white drop-shadow sm:text-xl">
               {bullPercent}%
             </span>
           </div>
 
           {/* Center Clash Divider */}
-          <div className="relative z-20 -mx-1.5 flex items-center justify-center">
-            <div className="font-esports flex h-9 w-9 items-center justify-center rounded-full border-2 border-amber-300/90 bg-[#090C14] text-xs font-black tracking-tighter text-amber-300 shadow-[0_0_16px_rgba(251,191,36,0.65)]">
+          <div className="relative z-20 -mx-2 flex items-center justify-center">
+            <div className="font-esports flex h-10 w-10 items-center justify-center rounded-full border-2 border-amber-300/90 bg-slate-950 text-xs font-black tracking-tighter text-amber-300 shadow-[0_0_18px_rgba(251,191,36,0.65)]">
               VS
             </div>
           </div>
@@ -145,20 +145,20 @@ export default function BattleBar({ bullList, bearList, neutralCount }) {
           {/* Bear Bar (Right) */}
           <div
             style={{ width: `${bearPercent}%` }}
-            className="battle-bar-green relative flex h-full items-center justify-end overflow-hidden rounded-r-lg bg-gradient-to-l from-[#008F4C] via-[#00C867] to-[#00E676] px-3 transition-all duration-700 ease-out"
+            className="battle-bar-green relative flex h-full items-center justify-end overflow-hidden rounded-r-lg bg-gradient-to-l from-[#008F4C] via-[#00C867] to-[#00E676] px-4 transition-all duration-700 ease-out"
           >
             <div className="animate-shimmer pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent" />
-            <span className="font-mono-num relative z-10 text-sm font-extrabold text-[#04180D] drop-shadow-sm sm:text-base">
+            <span className="font-mono-num tabular-nums relative z-10 text-lg font-black text-slate-950 drop-shadow-sm sm:text-xl">
               {bearPercent}%
             </span>
           </div>
         </div>
 
         {/* Scale ticks */}
-        <div className="mt-2 flex items-center justify-between text-[11px] font-medium text-slate-500">
-          <span className="text-[#FF5C7C]/80">▲ 紅牛主攻優勢區</span>
-          <span className="font-mono-num text-slate-500">50% 多空分水嶺</span>
-          <span className="text-[#00E676]/80">綠熊反攻壓制區 ▼</span>
+        <div className="mt-2.5 flex items-center justify-between text-xs font-medium text-slate-400">
+          <span className="text-[#FF5C7C]/85">▲ 紅牛主攻優勢區</span>
+          <span className="font-mono-num tabular-nums text-slate-400">50% 多空分水嶺</span>
+          <span className="text-[#00E676]/85">綠熊反攻壓制區 ▼</span>
         </div>
       </div>
     </section>

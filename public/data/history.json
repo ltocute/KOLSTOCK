@@ -1,0 +1,272 @@
+[
+  {
+    "date": "2026-11-03",
+    "bullCount": 6,
+    "bearCount": 4,
+    "neutralCount": 2,
+    "bullPct": 60,
+    "bearPct": 40,
+    "taiex": 43307.54
+  },
+  {
+    "date": "2026-11-04",
+    "bullCount": 6,
+    "bearCount": 4,
+    "neutralCount": 2,
+    "bullPct": 60,
+    "bearPct": 40,
+    "taiex": 42948.91
+  },
+  {
+    "date": "2026-11-05",
+    "bullCount": 7,
+    "bearCount": 3,
+    "neutralCount": 2,
+    "bullPct": 70,
+    "bearPct": 30,
+    "taiex": 41574.72
+  },
+  {
+    "date": "2026-11-06",
+    "bullCount": 7,
+    "bearCount": 2,
+    "neutralCount": 3,
+    "bullPct": 78,
+    "bearPct": 22,
+    "taiex": 39701.64
+  },
+  {
+    "date": "2026-11-09",
+    "bullCount": 8,
+    "bearCount": 2,
+    "neutralCount": 2,
+    "bullPct": 80,
+    "bearPct": 20,
+    "taiex": 41661.7
+  },
+  {
+    "date": "2026-11-10",
+    "bullCount": 8,
+    "bearCount": 2,
+    "neutralCount": 2,
+    "bullPct": 80,
+    "bearPct": 20,
+    "taiex": 42711.92
+  },
+  {
+    "date": "2026-11-11",
+    "bullCount": 7,
+    "bearCount": 3,
+    "neutralCount": 2,
+    "bullPct": 70,
+    "bearPct": 30,
+    "taiex": 44257.15
+  },
+  {
+    "date": "2026-11-12",
+    "bullCount": 6,
+    "bearCount": 4,
+    "neutralCount": 2,
+    "bullPct": 60,
+    "bearPct": 40,
+    "taiex": 43091.87
+  },
+  {
+    "date": "2026-11-13",
+    "bullCount": 5,
+    "bearCount": 5,
+    "neutralCount": 2,
+    "bullPct": 50,
+    "bearPct": 50,
+    "taiex": 43675.12
+  },
+  {
+    "date": "2026-11-16",
+    "bullCount": 4,
+    "bearCount": 6,
+    "neutralCount": 2,
+    "bullPct": 40,
+    "bearPct": 60,
+    "taiex": 41040.08
+  },
+  {
+    "date": "2026-11-17",
+    "bullCount": 3,
+    "bearCount": 7,
+    "neutralCount": 2,
+    "bullPct": 30,
+    "bearPct": 70,
+    "taiex": 40092.11
+  },
+  {
+    "date": "2026-11-18",
+    "bullCount": 2,
+    "bearCount": 8,
+    "neutralCount": 2,
+    "bullPct": 20,
+    "bearPct": 80,
+    "taiex": 40194.91
+  },
+  {
+    "date": "2026-11-19",
+    "bullCount": 2,
+    "bearCount": 7,
+    "neutralCount": 3,
+    "bullPct": 22,
+    "bearPct": 78,
+    "taiex": 38426.89
+  },
+  {
+    "date": "2026-11-20",
+    "bullCount": 3,
+    "bearCount": 6,
+    "neutralCount": 3,
+    "bullPct": 33,
+    "bearPct": 67,
+    "taiex": 36033.29
+  },
+  {
+    "date": "2026-11-23",
+    "bullCount": 4,
+    "bearCount": 5,
+    "neutralCount": 3,
+    "bullPct": 44,
+    "bearPct": 56,
+    "taiex": 36811.89
+  },
+  {
+    "date": "2026-11-24",
+    "bullCount": 5,
+    "bearCount": 4,
+    "neutralCount": 3,
+    "bullPct": 56,
+    "bearPct": 44,
+    "taiex": 40122.35
+  },
+  {
+    "date": "2026-11-25",
+    "bullCount": 6,
+    "bearCount": 4,
+    "neutralCount": 2,
+    "bullPct": 60,
+    "bearPct": 40,
+    "taiex": 38195.43
+  },
+  {
+    "date": "2026-11-26",
+    "bullCount": 7,
+    "bearCount": 3,
+    "neutralCount": 2,
+    "bullPct": 70,
+    "bearPct": 30,
+    "taiex": 39151.81
+  },
+  {
+    "date": "2026-11-27",
+    "bullCount": 7,
+    "bearCount": 2,
+    "neutralCount": 3,
+    "bullPct": 78,
+    "bearPct": 22,
+    "taiex": 39308.08
+  },
+  {
+    "date": "2026-11-30",
+    "bullCount": 8,
+    "bearCount": 2,
+    "neutralCount": 2,
+    "bullPct": 80,
+    "bearPct": 20,
+    "taiex": 41119.55
+  },
+  {
+    "date": "2026-12-01",
+    "bullCount": 7,
+    "bearCount": 3,
+    "neutralCount": 2,
+    "bullPct": 70,
+    "bearPct": 30,
+    "taiex": 41540.04
+  },
+  {
+    "date": "2026-12-02",
+    "bullCount": 6,
+    "bearCount": 4,
+    "neutralCount": 2,
+    "bullPct": 60,
+    "bearPct": 40,
+    "taiex": 41252.01
+  },
+  {
+    "date": "2026-12-03",
+    "bullCount": 5,
+    "bearCount": 5,
+    "neutralCount": 2,
+    "bullPct": 50,
+    "bearPct": 50,
+    "taiex": 42043.09
+  },
+  {
+    "date": "2026-12-04",
+    "bullCount": 4,
+    "bearCount": 6,
+    "neutralCount": 2,
+    "bullPct": 40,
+    "bearPct": 60,
+    "taiex": 40963.46
+  },
+  {
+    "date": "2026-12-07",
+    "bullCount": 3,
+    "bearCount": 6,
+    "neutralCount": 3,
+    "bullPct": 33,
+    "bearPct": 67,
+    "taiex": 38886.28
+  },
+  {
+    "date": "2026-12-08",
+    "bullCount": 3,
+    "bearCount": 6,
+    "neutralCount": 3,
+    "bullPct": 33,
+    "bearPct": 67,
+    "taiex": 38976.81
+  },
+  {
+    "date": "2026-12-09",
+    "bullCount": 2,
+    "bearCount": 7,
+    "neutralCount": 3,
+    "bullPct": 22,
+    "bearPct": 78,
+    "taiex": 38633.29
+  },
+  {
+    "date": "2026-12-10",
+    "bullCount": 3,
+    "bearCount": 6,
+    "neutralCount": 3,
+    "bullPct": 33,
+    "bearPct": 67,
+    "taiex": 38880.12
+  },
+  {
+    "date": "2026-12-11",
+    "bullCount": 4,
+    "bearCount": 4,
+    "neutralCount": 4,
+    "bullPct": 50,
+    "bearPct": 50,
+    "taiex": 36814.39
+  },
+  {
+    "date": "2026-12-14",
+    "bullCount": 5,
+    "bearCount": 3,
+    "neutralCount": 4,
+    "bullPct": 62,
+    "bearPct": 38,
+    "taiex": 36996.98
+  }
+]
