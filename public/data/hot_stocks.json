@@ -1,0 +1,826 @@
+[
+  {
+    "stock_name": "加權指數",
+    "slug": "taiex",
+    "mention_count": 12,
+    "bullish_count": 5,
+    "bearish_count": 3,
+    "neutral_count": 4,
+    "kols": [
+      {
+        "id": "kol-guo-zherong",
+        "name": "郭哲榮分析師",
+        "channel": "郭哲榮分析師",
+        "avatarInitials": "郭",
+        "styleTag": "盤後解盤派",
+        "sentiment": "bear",
+        "score": 85,
+        "key_quote": "台股短線面臨嚴峻考驗，大盤走勢疲弱之下必須尋找唯一的解方與轉機。",
+        "summary": [
+          "台股近期走勢疲弱面臨沈重壓力，市場情緒悲觀且短線缺乏有效支撐力道。",
+          "權值股與主流族群表現不振，資金觀望氣氛濃厚亟需尋找盤面唯一解方。",
+          "面對盤勢震盪與下檔風險，投資人應嚴控持股水位並密切觀察後續動向。"
+        ],
+        "videoTitle": "【台股沒救了! 唯一解方是..】2026/12/11(字幕版)",
+        "publishedAt": "2 天前",
+        "youtubeUrl": "https://www.youtube.com/watch?v=ptKzXqJQmII"
+      },
+      {
+        "id": "kol-jiang-guozhong",
+        "name": "江國中分析師",
+        "channel": "江國中分析師",
+        "avatarInitials": "江",
+        "styleTag": "盤後解盤派",
+        "sentiment": "bull",
+        "score": 85,
+        "key_quote": "油價大跌緩解升息壓力加上融資減幅超前大盤，台股下周一強勢反彈在即，切忌在低檔恐慌砍出好股票。",
+        "summary": [
+          "油價暴跌有效緩解全球升息與通膨壓力，美股強彈帶動市場信心回溫，為台股下周一的反彈創造有利條件。",
+          "融資減幅超前大盤且外資期貨空單減碼，搭配國安基金擬擴編及百家庫藏股護盤，籌碼面已浮現反轉契機。",
+          "AI產業屬於殺估值而非泡沫化，應避開老AI並鎖定強勢族群與2027年六大主流，掌握主升段波段暴利。"
+        ],
+        "videoTitle": "【油價暴跌＋美股強彈】台股下周一必反彈：逃命？翻身？",
+        "publishedAt": "2 天前",
+        "youtubeUrl": "https://www.youtube.com/watch?v=9caJ7-eVAC8"
+      },
+      {
+        "id": "kol-zhong-kunzhen",
+        "name": "鐘崑禎分析師",
+        "channel": "鐘崑禎分析師",
+        "avatarInitials": "鐘",
+        "styleTag": "盤後解盤派",
+        "sentiment": "bear",
+        "score": 75,
+        "key_quote": "台股短線強彈千萬不要貿然追價，面對盤勢震盪務必保持理性與現金為王。",
+        "summary": [
+          "台股近期出現反彈走勢，但整體結構尚未完全轉強，投資人不宜過度躁進去追價。",
+          "從盤面籌碼與技術面觀察，短線彈升容易遭遇解套賣壓，應保守應對靜待落底訊號。",
+          "操作策略上建議保持風險意識，嚴控持股水位並避免追高殺低，等待更好的佈局點。"
+        ],
+        "videoTitle": "【盤前】 台股強彈千萬別追 2026.12.14",
+        "publishedAt": "2 小時前",
+        "youtubeUrl": "https://www.youtube.com/watch?v=N5yVHX--U5Y"
+      },
+      {
+        "id": "kol-he-jiding",
+        "name": "何基鼎分析師",
+        "channel": "何基鼎分析師",
+        "avatarInitials": "何",
+        "styleTag": "盤後解盤派",
+        "sentiment": "bull",
+        "score": 90,
+        "key_quote": "夜盤大漲七百多點展現強勢反彈力道，明天大盤有機會挑戰漲千點的行情嗎？",
+        "summary": [
+          "美股與台指期夜盤強勢大漲超過七百點，帶動市場多頭氣勢迅速回溫。",
+          "短線盤勢跌深後出現報復性反彈，權值股與主流族群成為資金追捧焦點。",
+          "操作上建議關注成交量能是否持續放大，並留意追價時的風險控管與節奏。"
+        ],
+        "videoTitle": "【緊急直播】夜盤大漲779點！明天能漲千點？",
+        "publishedAt": "12 小時前",
+        "youtubeUrl": "https://www.youtube.com/watch?v=UNcL6ieTk5I"
+      },
+      {
+        "id": "kol-chen-kunren",
+        "name": "陳昆仁分析師",
+        "channel": "陳昆仁分析師",
+        "avatarInitials": "陳",
+        "styleTag": "盤後解盤派",
+        "sentiment": "bear",
+        "score": 75,
+        "key_quote": "台股上週崩跌四千多點，輝達台積反彈恐成拉高逃命陷阱，等待止跌三訊號與鑽石買點。",
+        "summary": [
+          "台股上週暴跌逾四千點後夜盤雖有反彈，但輝達仍面臨內控與出口管制風險，反彈恐為拉高逃命陷阱，需嚴防第二隻腳未穩。",
+          "本週面臨G20峰會、台指期結算與美光財報等多重變數，市場波動劇烈，應落實汰弱換強、預留現金並檢視紅黃綠燈持股。",
+          "盤面聚焦法人籌碼與止跌三大訊號，包含利空不再破低、權值股出現承接及止跌擴散，等待真正的鑽石買點浮現。"
+        ],
+        "videoTitle": "【變盤警告】輝達台積反彈，拉高逃命陷阱？開高這事必做！(字幕版) 2026.12.14 台股盤前 #財經早點名",
+        "publishedAt": "2 小時前",
+        "youtubeUrl": "https://www.youtube.com/watch?v=1nfPInORuXE"
+      },
+      {
+        "id": "kol-you-tinghao",
+        "name": "游庭皓",
+        "channel": "游庭皓的財經皓角",
+        "avatarInitials": "游",
+        "styleTag": "總經美股派",
+        "sentiment": "bull",
+        "score": 65,
+        "key_quote": "聯準會重啟購債釋放流動性，美股迎來轉機，AI產業雖不缺實質需求但正關注資金動能。",
+        "summary": [
+          "探討聯準會重啟購債與華許升息又放水的政策動向，分析流動性改善對全球金融市場帶來的實質影響。",
+          "聚焦美股市場最新轉機，評估人工智慧AI相關產業在需求暢旺背後的資金水位與流動性變化。",
+          "從總體經濟與資產績效出發，結合美銀保守觀點與市場反身性波動，提供投資人全面的早盤解讀。"
+        ],
+        "videoTitle": "2026/12/14(一)華許升息又放水 聯準會重啟購債 美股迎轉機?AI不缺需求 只缺救命錢?【早晨財經速解讀】",
+        "publishedAt": "2 小時前",
+        "youtubeUrl": "https://www.youtube.com/watch?v=V1OowMl34Yg"
+      },
+      {
+        "id": "kol-ruan-muhua",
+        "name": "阮慕驊",
+        "channel": "阮慕驊",
+        "avatarInitials": "阮",
+        "styleTag": "總經美股派",
+        "sentiment": "neutral",
+        "score": 50,
+        "key_quote": "輝達面臨延遲財報與內控缺失考驗，短線股價走勢震盪，投資人需密切關注總經局勢與後續基本面變化。",
+        "summary": [
+          "深入探討人工智慧領頭羊輝達近期延遲提交10-Q報告及內控重大缺失的實際影響與市場反應。",
+          "從宏觀總經角度出發，解析美股科技巨頭的最新動態以及對整體台美股市連動的關鍵影響。",
+          "提醒投資人面對近期盤勢波動，應理性評估個股基本面，並透過專業工具掌握選股方向。"
+        ],
+        "videoTitle": "輝達延遲 10-Q 與內控重大缺失，股價現況與未來走勢！【阮慕驊】選股一路發 / 美股晚點名聊天室",
+        "publishedAt": "6 天前",
+        "youtubeUrl": "https://www.youtube.com/watch?v=x2p-ULHe89I"
+      },
+      {
+        "id": "kol-gooaye",
+        "name": "股癌 Gooaye",
+        "channel": "股癌 Gooaye",
+        "avatarInitials": "癌",
+        "styleTag": "實戰社群派",
+        "sentiment": "neutral",
+        "score": 50,
+        "key_quote": "輸到怕了這四個字道盡近期市場震盪，風險控管永遠是投資的第一要務。",
+        "summary": [
+          "近期盤勢震盪劇烈讓市場投資人信心受創，操作上更需要嚴格做好風險控管。",
+          "面對不確定的行情變化，保持資金流動性與健全的心理建設是當務之急。",
+          "透過業配工具強調網路安全與投資防護的相似性，提醒聽眾隨時注意潛在風險。"
+        ],
+        "videoTitle": "EP722 | 🦦",
+        "publishedAt": "1 天前",
+        "youtubeUrl": "https://www.youtube.com/watch?v=n0L3iqDL2jg"
+      },
+      {
+        "id": "kol-zhaohua",
+        "name": "兆華與股惑仔",
+        "channel": "兆華艾綸說",
+        "avatarInitials": "兆",
+        "styleTag": "實戰社群派",
+        "sentiment": "bull",
+        "score": 75,
+        "key_quote": "零股新制登場讓三萬元也能當高價股股東，搭配變形版主動式ETF與資安概念股，配置好讓投資人安心睡好覺。",
+        "summary": [
+          "探討台股底部打底與零股交易新制帶來的資金效應，讓小資族也能輕鬆參與高價千金股的投資機會。",
+          "深入解析0050變形版與主動式ETF的期貨避險機制，並比較高股息與市值型ETF的存股策略優劣。",
+          "關注比特幣潛在的量子危機，全面盤點台美兩地資安ETF與相關AI供應鏈的最新投資契機。"
+        ],
+        "videoTitle": "【兆華艾綸說】 0050變形+資安ETF，配好放心睡！零股好用，我們花3萬選這9檔｜李兆華、艾綸 2026.12.10 #0050 #0056 #主動式ETF #創意 #聯茂 #台積電",
+        "publishedAt": "3 天前",
+        "youtubeUrl": "https://www.youtube.com/watch?v=pJxY_MtvqpU"
+      },
+      {
+        "id": "kol-touziyin",
+        "name": "投資癮",
+        "channel": "投資癮",
+        "avatarInitials": "癮",
+        "styleTag": "實戰社群派",
+        "sentiment": "neutral",
+        "score": 50,
+        "key_quote": "報告交完後的市場變化與台美股高度連動，探討市場紅利與記憶紅利的實戰應對策略。",
+        "summary": [
+          "分析財報與報告交完之後的市場實際變化，觀察台美股市之間的連動程度與外溢效應。",
+          "深入討論當前盤勢的市場紅利與記憶紅利，評估資金輪動與族群續航力的表現。",
+          "針對投資人的疑問進行QA解答，釐清盤勢震盪中的操作盲點與實戰應對心態。"
+        ],
+        "videoTitle": "EP359 越摩也越紅",
+        "publishedAt": "3 天前",
+        "youtubeUrl": "https://www.youtube.com/watch?v=ZibsowazYGQ"
+      },
+      {
+        "id": "kol-madchu",
+        "name": "玩股網楚狂人",
+        "channel": "玩股網楚狂人",
+        "avatarInitials": "楚",
+        "styleTag": "實戰社群派",
+        "sentiment": "bull",
+        "score": 75,
+        "key_quote": "面對十一月股災別慌亂，籌碼翻多止跌訊號浮現，掌握關鍵策略在不同盤勢中尋找交易機會。",
+        "summary": [
+          "探討十一月股災後市場的回檔與修正，分析高手與一般散戶在面對劇烈震盪行情時的實際操作差異。",
+          "邀請專職投資人軌道鞅分享實戰策略，不單只是長期抱股等待反彈，更要在不同盤勢中靈活尋找交易機會。",
+          "點出台股近期浮現的止跌訊號與籌碼翻多契機，協助投資人在震盪過後重新掌握市場的交易主導權。"
+        ],
+        "videoTitle": "台股三劑強心針 籌碼翻多止跌訊號浮現?｜楚狂人 ft. 專職投資人 軌道鞅｜財富狂犇｜玩股網20261211",
+        "publishedAt": "1 天前",
+        "youtubeUrl": "https://www.youtube.com/watch?v=NvZmwehPX2s"
+      },
+      {
+        "id": "kol-li-yongnian",
+        "name": "李永年分析師",
+        "channel": "李永年分析師",
+        "avatarInitials": "李",
+        "styleTag": "實戰社群派",
+        "sentiment": "neutral",
+        "score": 50,
+        "key_quote": "AI技術再度迎來進化革新，這波強勢浪潮究竟能不能成為大盤行情反轉的重要契機？",
+        "summary": [
+          "聚焦最新AI技術的持續進化與發展，探討其對整體科技類股及台股大盤後續走勢的實質影響。",
+          "從產業基本面與市場資金動能切入，審慎評估目前盤勢是否具備止跌回穩並展開反轉的契機。",
+          "提醒投資人在行情混沌不明之際應保持耐心，並透過專業社群工具掌握盤中即時變化的應對策略。"
+        ],
+        "videoTitle": "AI技術再進化！能否成為行情反轉契機？｜ Mr.永年 李 / Mr.葉子暘 / 股市葉夜秀",
+        "publishedAt": "1 天前",
+        "youtubeUrl": "https://www.youtube.com/watch?v=hw6ylQgXByo"
+      }
+    ]
+  },
+  {
+    "stock_name": "2330 台積電",
+    "slug": "2330",
+    "mention_count": 9,
+    "bullish_count": 4,
+    "bearish_count": 3,
+    "neutral_count": 2,
+    "kols": [
+      {
+        "id": "kol-guo-zherong",
+        "name": "郭哲榮分析師",
+        "channel": "郭哲榮分析師",
+        "avatarInitials": "郭",
+        "styleTag": "盤後解盤派",
+        "sentiment": "bear",
+        "score": 85,
+        "key_quote": "台股短線面臨嚴峻考驗，大盤走勢疲弱之下必須尋找唯一的解方與轉機。",
+        "summary": [
+          "台股近期走勢疲弱面臨沈重壓力，市場情緒悲觀且短線缺乏有效支撐力道。",
+          "權值股與主流族群表現不振，資金觀望氣氛濃厚亟需尋找盤面唯一解方。",
+          "面對盤勢震盪與下檔風險，投資人應嚴控持股水位並密切觀察後續動向。"
+        ],
+        "videoTitle": "【台股沒救了! 唯一解方是..】2026/12/11(字幕版)",
+        "publishedAt": "2 天前",
+        "youtubeUrl": "https://www.youtube.com/watch?v=ptKzXqJQmII"
+      },
+      {
+        "id": "kol-jiang-guozhong",
+        "name": "江國中分析師",
+        "channel": "江國中分析師",
+        "avatarInitials": "江",
+        "styleTag": "盤後解盤派",
+        "sentiment": "bull",
+        "score": 85,
+        "key_quote": "油價大跌緩解升息壓力加上融資減幅超前大盤，台股下周一強勢反彈在即，切忌在低檔恐慌砍出好股票。",
+        "summary": [
+          "油價暴跌有效緩解全球升息與通膨壓力，美股強彈帶動市場信心回溫，為台股下周一的反彈創造有利條件。",
+          "融資減幅超前大盤且外資期貨空單減碼，搭配國安基金擬擴編及百家庫藏股護盤，籌碼面已浮現反轉契機。",
+          "AI產業屬於殺估值而非泡沫化，應避開老AI並鎖定強勢族群與2027年六大主流，掌握主升段波段暴利。"
+        ],
+        "videoTitle": "【油價暴跌＋美股強彈】台股下周一必反彈：逃命？翻身？",
+        "publishedAt": "2 天前",
+        "youtubeUrl": "https://www.youtube.com/watch?v=9caJ7-eVAC8"
+      },
+      {
+        "id": "kol-zhong-kunzhen",
+        "name": "鐘崑禎分析師",
+        "channel": "鐘崑禎分析師",
+        "avatarInitials": "鐘",
+        "styleTag": "盤後解盤派",
+        "sentiment": "bear",
+        "score": 75,
+        "key_quote": "台股短線強彈千萬不要貿然追價，面對盤勢震盪務必保持理性與現金為王。",
+        "summary": [
+          "台股近期出現反彈走勢，但整體結構尚未完全轉強，投資人不宜過度躁進去追價。",
+          "從盤面籌碼與技術面觀察，短線彈升容易遭遇解套賣壓，應保守應對靜待落底訊號。",
+          "操作策略上建議保持風險意識，嚴控持股水位並避免追高殺低，等待更好的佈局點。"
+        ],
+        "videoTitle": "【盤前】 台股強彈千萬別追 2026.12.14",
+        "publishedAt": "2 小時前",
+        "youtubeUrl": "https://www.youtube.com/watch?v=N5yVHX--U5Y"
+      },
+      {
+        "id": "kol-he-jiding",
+        "name": "何基鼎分析師",
+        "channel": "何基鼎分析師",
+        "avatarInitials": "何",
+        "styleTag": "盤後解盤派",
+        "sentiment": "bull",
+        "score": 90,
+        "key_quote": "夜盤大漲七百多點展現強勢反彈力道，明天大盤有機會挑戰漲千點的行情嗎？",
+        "summary": [
+          "美股與台指期夜盤強勢大漲超過七百點，帶動市場多頭氣勢迅速回溫。",
+          "短線盤勢跌深後出現報復性反彈，權值股與主流族群成為資金追捧焦點。",
+          "操作上建議關注成交量能是否持續放大，並留意追價時的風險控管與節奏。"
+        ],
+        "videoTitle": "【緊急直播】夜盤大漲779點！明天能漲千點？",
+        "publishedAt": "12 小時前",
+        "youtubeUrl": "https://www.youtube.com/watch?v=UNcL6ieTk5I"
+      },
+      {
+        "id": "kol-chen-kunren",
+        "name": "陳昆仁分析師",
+        "channel": "陳昆仁分析師",
+        "avatarInitials": "陳",
+        "styleTag": "盤後解盤派",
+        "sentiment": "bear",
+        "score": 75,
+        "key_quote": "台股上週崩跌四千多點，輝達台積反彈恐成拉高逃命陷阱，等待止跌三訊號與鑽石買點。",
+        "summary": [
+          "台股上週暴跌逾四千點後夜盤雖有反彈，但輝達仍面臨內控與出口管制風險，反彈恐為拉高逃命陷阱，需嚴防第二隻腳未穩。",
+          "本週面臨G20峰會、台指期結算與美光財報等多重變數，市場波動劇烈，應落實汰弱換強、預留現金並檢視紅黃綠燈持股。",
+          "盤面聚焦法人籌碼與止跌三大訊號，包含利空不再破低、權值股出現承接及止跌擴散，等待真正的鑽石買點浮現。"
+        ],
+        "videoTitle": "【變盤警告】輝達台積反彈，拉高逃命陷阱？開高這事必做！(字幕版) 2026.12.14 台股盤前 #財經早點名",
+        "publishedAt": "2 小時前",
+        "youtubeUrl": "https://www.youtube.com/watch?v=1nfPInORuXE"
+      },
+      {
+        "id": "kol-gooaye",
+        "name": "股癌 Gooaye",
+        "channel": "股癌 Gooaye",
+        "avatarInitials": "癌",
+        "styleTag": "實戰社群派",
+        "sentiment": "neutral",
+        "score": 50,
+        "key_quote": "輸到怕了這四個字道盡近期市場震盪，風險控管永遠是投資的第一要務。",
+        "summary": [
+          "近期盤勢震盪劇烈讓市場投資人信心受創，操作上更需要嚴格做好風險控管。",
+          "面對不確定的行情變化，保持資金流動性與健全的心理建設是當務之急。",
+          "透過業配工具強調網路安全與投資防護的相似性，提醒聽眾隨時注意潛在風險。"
+        ],
+        "videoTitle": "EP722 | 🦦",
+        "publishedAt": "1 天前",
+        "youtubeUrl": "https://www.youtube.com/watch?v=n0L3iqDL2jg"
+      },
+      {
+        "id": "kol-zhaohua",
+        "name": "兆華與股惑仔",
+        "channel": "兆華艾綸說",
+        "avatarInitials": "兆",
+        "styleTag": "實戰社群派",
+        "sentiment": "bull",
+        "score": 75,
+        "key_quote": "零股新制登場讓三萬元也能當高價股股東，搭配變形版主動式ETF與資安概念股，配置好讓投資人安心睡好覺。",
+        "summary": [
+          "探討台股底部打底與零股交易新制帶來的資金效應，讓小資族也能輕鬆參與高價千金股的投資機會。",
+          "深入解析0050變形版與主動式ETF的期貨避險機制，並比較高股息與市值型ETF的存股策略優劣。",
+          "關注比特幣潛在的量子危機，全面盤點台美兩地資安ETF與相關AI供應鏈的最新投資契機。"
+        ],
+        "videoTitle": "【兆華艾綸說】 0050變形+資安ETF，配好放心睡！零股好用，我們花3萬選這9檔｜李兆華、艾綸 2026.12.10 #0050 #0056 #主動式ETF #創意 #聯茂 #台積電",
+        "publishedAt": "3 天前",
+        "youtubeUrl": "https://www.youtube.com/watch?v=pJxY_MtvqpU"
+      },
+      {
+        "id": "kol-madchu",
+        "name": "玩股網楚狂人",
+        "channel": "玩股網楚狂人",
+        "avatarInitials": "楚",
+        "styleTag": "實戰社群派",
+        "sentiment": "bull",
+        "score": 75,
+        "key_quote": "面對十一月股災別慌亂，籌碼翻多止跌訊號浮現，掌握關鍵策略在不同盤勢中尋找交易機會。",
+        "summary": [
+          "探討十一月股災後市場的回檔與修正，分析高手與一般散戶在面對劇烈震盪行情時的實際操作差異。",
+          "邀請專職投資人軌道鞅分享實戰策略，不單只是長期抱股等待反彈，更要在不同盤勢中靈活尋找交易機會。",
+          "點出台股近期浮現的止跌訊號與籌碼翻多契機，協助投資人在震盪過後重新掌握市場的交易主導權。"
+        ],
+        "videoTitle": "台股三劑強心針 籌碼翻多止跌訊號浮現?｜楚狂人 ft. 專職投資人 軌道鞅｜財富狂犇｜玩股網20261211",
+        "publishedAt": "1 天前",
+        "youtubeUrl": "https://www.youtube.com/watch?v=NvZmwehPX2s"
+      },
+      {
+        "id": "kol-li-yongnian",
+        "name": "李永年分析師",
+        "channel": "李永年分析師",
+        "avatarInitials": "李",
+        "styleTag": "實戰社群派",
+        "sentiment": "neutral",
+        "score": 50,
+        "key_quote": "AI技術再度迎來進化革新，這波強勢浪潮究竟能不能成為大盤行情反轉的重要契機？",
+        "summary": [
+          "聚焦最新AI技術的持續進化與發展，探討其對整體科技類股及台股大盤後續走勢的實質影響。",
+          "從產業基本面與市場資金動能切入，審慎評估目前盤勢是否具備止跌回穩並展開反轉的契機。",
+          "提醒投資人在行情混沌不明之際應保持耐心，並透過專業社群工具掌握盤中即時變化的應對策略。"
+        ],
+        "videoTitle": "AI技術再進化！能否成為行情反轉契機？｜ Mr.永年 李 / Mr.葉子暘 / 股市葉夜秀",
+        "publishedAt": "1 天前",
+        "youtubeUrl": "https://www.youtube.com/watch?v=hw6ylQgXByo"
+      }
+    ]
+  },
+  {
+    "stock_name": "0050 元大台灣50",
+    "slug": "0050",
+    "mention_count": 3,
+    "bullish_count": 1,
+    "bearish_count": 1,
+    "neutral_count": 1,
+    "kols": [
+      {
+        "id": "kol-zhong-kunzhen",
+        "name": "鐘崑禎分析師",
+        "channel": "鐘崑禎分析師",
+        "avatarInitials": "鐘",
+        "styleTag": "盤後解盤派",
+        "sentiment": "bear",
+        "score": 75,
+        "key_quote": "台股短線強彈千萬不要貿然追價，面對盤勢震盪務必保持理性與現金為王。",
+        "summary": [
+          "台股近期出現反彈走勢，但整體結構尚未完全轉強，投資人不宜過度躁進去追價。",
+          "從盤面籌碼與技術面觀察，短線彈升容易遭遇解套賣壓，應保守應對靜待落底訊號。",
+          "操作策略上建議保持風險意識，嚴控持股水位並避免追高殺低，等待更好的佈局點。"
+        ],
+        "videoTitle": "【盤前】 台股強彈千萬別追 2026.12.14",
+        "publishedAt": "2 小時前",
+        "youtubeUrl": "https://www.youtube.com/watch?v=N5yVHX--U5Y"
+      },
+      {
+        "id": "kol-gooaye",
+        "name": "股癌 Gooaye",
+        "channel": "股癌 Gooaye",
+        "avatarInitials": "癌",
+        "styleTag": "實戰社群派",
+        "sentiment": "neutral",
+        "score": 50,
+        "key_quote": "輸到怕了這四個字道盡近期市場震盪，風險控管永遠是投資的第一要務。",
+        "summary": [
+          "近期盤勢震盪劇烈讓市場投資人信心受創，操作上更需要嚴格做好風險控管。",
+          "面對不確定的行情變化，保持資金流動性與健全的心理建設是當務之急。",
+          "透過業配工具強調網路安全與投資防護的相似性，提醒聽眾隨時注意潛在風險。"
+        ],
+        "videoTitle": "EP722 | 🦦",
+        "publishedAt": "1 天前",
+        "youtubeUrl": "https://www.youtube.com/watch?v=n0L3iqDL2jg"
+      },
+      {
+        "id": "kol-zhaohua",
+        "name": "兆華與股惑仔",
+        "channel": "兆華艾綸說",
+        "avatarInitials": "兆",
+        "styleTag": "實戰社群派",
+        "sentiment": "bull",
+        "score": 75,
+        "key_quote": "零股新制登場讓三萬元也能當高價股股東，搭配變形版主動式ETF與資安概念股，配置好讓投資人安心睡好覺。",
+        "summary": [
+          "探討台股底部打底與零股交易新制帶來的資金效應，讓小資族也能輕鬆參與高價千金股的投資機會。",
+          "深入解析0050變形版與主動式ETF的期貨避險機制，並比較高股息與市值型ETF的存股策略優劣。",
+          "關注比特幣潛在的量子危機，全面盤點台美兩地資安ETF與相關AI供應鏈的最新投資契機。"
+        ],
+        "videoTitle": "【兆華艾綸說】 0050變形+資安ETF，配好放心睡！零股好用，我們花3萬選這9檔｜李兆華、艾綸 2026.12.10 #0050 #0056 #主動式ETF #創意 #聯茂 #台積電",
+        "publishedAt": "3 天前",
+        "youtubeUrl": "https://www.youtube.com/watch?v=pJxY_MtvqpU"
+      }
+    ]
+  },
+  {
+    "stock_name": "美股",
+    "slug": "us-stocks",
+    "mention_count": 3,
+    "bullish_count": 1,
+    "bearish_count": 0,
+    "neutral_count": 2,
+    "kols": [
+      {
+        "id": "kol-you-tinghao",
+        "name": "游庭皓",
+        "channel": "游庭皓的財經皓角",
+        "avatarInitials": "游",
+        "styleTag": "總經美股派",
+        "sentiment": "bull",
+        "score": 65,
+        "key_quote": "聯準會重啟購債釋放流動性，美股迎來轉機，AI產業雖不缺實質需求但正關注資金動能。",
+        "summary": [
+          "探討聯準會重啟購債與華許升息又放水的政策動向，分析流動性改善對全球金融市場帶來的實質影響。",
+          "聚焦美股市場最新轉機，評估人工智慧AI相關產業在需求暢旺背後的資金水位與流動性變化。",
+          "從總體經濟與資產績效出發，結合美銀保守觀點與市場反身性波動，提供投資人全面的早盤解讀。"
+        ],
+        "videoTitle": "2026/12/14(一)華許升息又放水 聯準會重啟購債 美股迎轉機?AI不缺需求 只缺救命錢?【早晨財經速解讀】",
+        "publishedAt": "2 小時前",
+        "youtubeUrl": "https://www.youtube.com/watch?v=V1OowMl34Yg"
+      },
+      {
+        "id": "kol-ruan-muhua",
+        "name": "阮慕驊",
+        "channel": "阮慕驊",
+        "avatarInitials": "阮",
+        "styleTag": "總經美股派",
+        "sentiment": "neutral",
+        "score": 50,
+        "key_quote": "輝達面臨延遲財報與內控缺失考驗，短線股價走勢震盪，投資人需密切關注總經局勢與後續基本面變化。",
+        "summary": [
+          "深入探討人工智慧領頭羊輝達近期延遲提交10-Q報告及內控重大缺失的實際影響與市場反應。",
+          "從宏觀總經角度出發，解析美股科技巨頭的最新動態以及對整體台美股市連動的關鍵影響。",
+          "提醒投資人面對近期盤勢波動，應理性評估個股基本面，並透過專業工具掌握選股方向。"
+        ],
+        "videoTitle": "輝達延遲 10-Q 與內控重大缺失，股價現況與未來走勢！【阮慕驊】選股一路發 / 美股晚點名聊天室",
+        "publishedAt": "6 天前",
+        "youtubeUrl": "https://www.youtube.com/watch?v=x2p-ULHe89I"
+      },
+      {
+        "id": "kol-touziyin",
+        "name": "投資癮",
+        "channel": "投資癮",
+        "avatarInitials": "癮",
+        "styleTag": "實戰社群派",
+        "sentiment": "neutral",
+        "score": 50,
+        "key_quote": "報告交完後的市場變化與台美股高度連動，探討市場紅利與記憶紅利的實戰應對策略。",
+        "summary": [
+          "分析財報與報告交完之後的市場實際變化，觀察台美股市之間的連動程度與外溢效應。",
+          "深入討論當前盤勢的市場紅利與記憶紅利，評估資金輪動與族群續航力的表現。",
+          "針對投資人的疑問進行QA解答，釐清盤勢震盪中的操作盲點與實戰應對心態。"
+        ],
+        "videoTitle": "EP359 越摩也越紅",
+        "publishedAt": "3 天前",
+        "youtubeUrl": "https://www.youtube.com/watch?v=ZibsowazYGQ"
+      }
+    ]
+  },
+  {
+    "stock_name": "AI概念股",
+    "slug": "ai-stocks",
+    "mention_count": 2,
+    "bullish_count": 2,
+    "bearish_count": 0,
+    "neutral_count": 0,
+    "kols": [
+      {
+        "id": "kol-jiang-guozhong",
+        "name": "江國中分析師",
+        "channel": "江國中分析師",
+        "avatarInitials": "江",
+        "styleTag": "盤後解盤派",
+        "sentiment": "bull",
+        "score": 85,
+        "key_quote": "油價大跌緩解升息壓力加上融資減幅超前大盤，台股下周一強勢反彈在即，切忌在低檔恐慌砍出好股票。",
+        "summary": [
+          "油價暴跌有效緩解全球升息與通膨壓力，美股強彈帶動市場信心回溫，為台股下周一的反彈創造有利條件。",
+          "融資減幅超前大盤且外資期貨空單減碼，搭配國安基金擬擴編及百家庫藏股護盤，籌碼面已浮現反轉契機。",
+          "AI產業屬於殺估值而非泡沫化，應避開老AI並鎖定強勢族群與2027年六大主流，掌握主升段波段暴利。"
+        ],
+        "videoTitle": "【油價暴跌＋美股強彈】台股下周一必反彈：逃命？翻身？",
+        "publishedAt": "2 天前",
+        "youtubeUrl": "https://www.youtube.com/watch?v=9caJ7-eVAC8"
+      },
+      {
+        "id": "kol-you-tinghao",
+        "name": "游庭皓",
+        "channel": "游庭皓的財經皓角",
+        "avatarInitials": "游",
+        "styleTag": "總經美股派",
+        "sentiment": "bull",
+        "score": 65,
+        "key_quote": "聯準會重啟購債釋放流動性，美股迎來轉機，AI產業雖不缺實質需求但正關注資金動能。",
+        "summary": [
+          "探討聯準會重啟購債與華許升息又放水的政策動向，分析流動性改善對全球金融市場帶來的實質影響。",
+          "聚焦美股市場最新轉機，評估人工智慧AI相關產業在需求暢旺背後的資金水位與流動性變化。",
+          "從總體經濟與資產績效出發，結合美銀保守觀點與市場反身性波動，提供投資人全面的早盤解讀。"
+        ],
+        "videoTitle": "2026/12/14(一)華許升息又放水 聯準會重啟購債 美股迎轉機?AI不缺需求 只缺救命錢?【早晨財經速解讀】",
+        "publishedAt": "2 小時前",
+        "youtubeUrl": "https://www.youtube.com/watch?v=V1OowMl34Yg"
+      }
+    ]
+  },
+  {
+    "stock_name": "0056 元大高股息",
+    "slug": "0056",
+    "mention_count": 1,
+    "bullish_count": 1,
+    "bearish_count": 0,
+    "neutral_count": 0,
+    "kols": [
+      {
+        "id": "kol-zhaohua",
+        "name": "兆華與股惑仔",
+        "channel": "兆華艾綸說",
+        "avatarInitials": "兆",
+        "styleTag": "實戰社群派",
+        "sentiment": "bull",
+        "score": 75,
+        "key_quote": "零股新制登場讓三萬元也能當高價股股東，搭配變形版主動式ETF與資安概念股，配置好讓投資人安心睡好覺。",
+        "summary": [
+          "探討台股底部打底與零股交易新制帶來的資金效應，讓小資族也能輕鬆參與高價千金股的投資機會。",
+          "深入解析0050變形版與主動式ETF的期貨避險機制，並比較高股息與市值型ETF的存股策略優劣。",
+          "關注比特幣潛在的量子危機，全面盤點台美兩地資安ETF與相關AI供應鏈的最新投資契機。"
+        ],
+        "videoTitle": "【兆華艾綸說】 0050變形+資安ETF，配好放心睡！零股好用，我們花3萬選這9檔｜李兆華、艾綸 2026.12.10 #0050 #0056 #主動式ETF #創意 #聯茂 #台積電",
+        "publishedAt": "3 天前",
+        "youtubeUrl": "https://www.youtube.com/watch?v=pJxY_MtvqpU"
+      }
+    ]
+  },
+  {
+    "stock_name": "2317 鴻海",
+    "slug": "2317",
+    "mention_count": 1,
+    "bullish_count": 0,
+    "bearish_count": 1,
+    "neutral_count": 0,
+    "kols": [
+      {
+        "id": "kol-guo-zherong",
+        "name": "郭哲榮分析師",
+        "channel": "郭哲榮分析師",
+        "avatarInitials": "郭",
+        "styleTag": "盤後解盤派",
+        "sentiment": "bear",
+        "score": 85,
+        "key_quote": "台股短線面臨嚴峻考驗，大盤走勢疲弱之下必須尋找唯一的解方與轉機。",
+        "summary": [
+          "台股近期走勢疲弱面臨沈重壓力，市場情緒悲觀且短線缺乏有效支撐力道。",
+          "權值股與主流族群表現不振，資金觀望氣氛濃厚亟需尋找盤面唯一解方。",
+          "面對盤勢震盪與下檔風險，投資人應嚴控持股水位並密切觀察後續動向。"
+        ],
+        "videoTitle": "【台股沒救了! 唯一解方是..】2026/12/11(字幕版)",
+        "publishedAt": "2 天前",
+        "youtubeUrl": "https://www.youtube.com/watch?v=ptKzXqJQmII"
+      }
+    ]
+  },
+  {
+    "stock_name": "2382 廣達",
+    "slug": "2382",
+    "mention_count": 1,
+    "bullish_count": 0,
+    "bearish_count": 1,
+    "neutral_count": 0,
+    "kols": [
+      {
+        "id": "kol-guo-zherong",
+        "name": "郭哲榮分析師",
+        "channel": "郭哲榮分析師",
+        "avatarInitials": "郭",
+        "styleTag": "盤後解盤派",
+        "sentiment": "bear",
+        "score": 85,
+        "key_quote": "台股短線面臨嚴峻考驗，大盤走勢疲弱之下必須尋找唯一的解方與轉機。",
+        "summary": [
+          "台股近期走勢疲弱面臨沈重壓力，市場情緒悲觀且短線缺乏有效支撐力道。",
+          "權值股與主流族群表現不振，資金觀望氣氛濃厚亟需尋找盤面唯一解方。",
+          "面對盤勢震盪與下檔風險，投資人應嚴控持股水位並密切觀察後續動向。"
+        ],
+        "videoTitle": "【台股沒救了! 唯一解方是..】2026/12/11(字幕版)",
+        "publishedAt": "2 天前",
+        "youtubeUrl": "https://www.youtube.com/watch?v=ptKzXqJQmII"
+      }
+    ]
+  },
+  {
+    "stock_name": "2454 聯發科",
+    "slug": "2454",
+    "mention_count": 1,
+    "bullish_count": 0,
+    "bearish_count": 1,
+    "neutral_count": 0,
+    "kols": [
+      {
+        "id": "kol-chen-kunren",
+        "name": "陳昆仁分析師",
+        "channel": "陳昆仁分析師",
+        "avatarInitials": "陳",
+        "styleTag": "盤後解盤派",
+        "sentiment": "bear",
+        "score": 75,
+        "key_quote": "台股上週崩跌四千多點，輝達台積反彈恐成拉高逃命陷阱，等待止跌三訊號與鑽石買點。",
+        "summary": [
+          "台股上週暴跌逾四千點後夜盤雖有反彈，但輝達仍面臨內控與出口管制風險，反彈恐為拉高逃命陷阱，需嚴防第二隻腳未穩。",
+          "本週面臨G20峰會、台指期結算與美光財報等多重變數，市場波動劇烈，應落實汰弱換強、預留現金並檢視紅黃綠燈持股。",
+          "盤面聚焦法人籌碼與止跌三大訊號，包含利空不再破低、權值股出現承接及止跌擴散，等待真正的鑽石買點浮現。"
+        ],
+        "videoTitle": "【變盤警告】輝達台積反彈，拉高逃命陷阱？開高這事必做！(字幕版) 2026.12.14 台股盤前 #財經早點名",
+        "publishedAt": "2 小時前",
+        "youtubeUrl": "https://www.youtube.com/watch?v=1nfPInORuXE"
+      }
+    ]
+  },
+  {
+    "stock_name": "3661 世芯-KY",
+    "slug": "3661",
+    "mention_count": 1,
+    "bullish_count": 0,
+    "bearish_count": 1,
+    "neutral_count": 0,
+    "kols": [
+      {
+        "id": "kol-chen-kunren",
+        "name": "陳昆仁分析師",
+        "channel": "陳昆仁分析師",
+        "avatarInitials": "陳",
+        "styleTag": "盤後解盤派",
+        "sentiment": "bear",
+        "score": 75,
+        "key_quote": "台股上週崩跌四千多點，輝達台積反彈恐成拉高逃命陷阱，等待止跌三訊號與鑽石買點。",
+        "summary": [
+          "台股上週暴跌逾四千點後夜盤雖有反彈，但輝達仍面臨內控與出口管制風險，反彈恐為拉高逃命陷阱，需嚴防第二隻腳未穩。",
+          "本週面臨G20峰會、台指期結算與美光財報等多重變數，市場波動劇烈，應落實汰弱換強、預留現金並檢視紅黃綠燈持股。",
+          "盤面聚焦法人籌碼與止跌三大訊號，包含利空不再破低、權值股出現承接及止跌擴散，等待真正的鑽石買點浮現。"
+        ],
+        "videoTitle": "【變盤警告】輝達台積反彈，拉高逃命陷阱？開高這事必做！(字幕版) 2026.12.14 台股盤前 #財經早點名",
+        "publishedAt": "2 小時前",
+        "youtubeUrl": "https://www.youtube.com/watch?v=1nfPInORuXE"
+      }
+    ]
+  },
+  {
+    "stock_name": "台指期",
+    "slug": "txf",
+    "mention_count": 1,
+    "bullish_count": 1,
+    "bearish_count": 0,
+    "neutral_count": 0,
+    "kols": [
+      {
+        "id": "kol-he-jiding",
+        "name": "何基鼎分析師",
+        "channel": "何基鼎分析師",
+        "avatarInitials": "何",
+        "styleTag": "盤後解盤派",
+        "sentiment": "bull",
+        "score": 90,
+        "key_quote": "夜盤大漲七百多點展現強勢反彈力道，明天大盤有機會挑戰漲千點的行情嗎？",
+        "summary": [
+          "美股與台指期夜盤強勢大漲超過七百點，帶動市場多頭氣勢迅速回溫。",
+          "短線盤勢跌深後出現報復性反彈，權值股與主流族群成為資金追捧焦點。",
+          "操作上建議關注成交量能是否持續放大，並留意追價時的風險控管與節奏。"
+        ],
+        "videoTitle": "【緊急直播】夜盤大漲779點！明天能漲千點？",
+        "publishedAt": "12 小時前",
+        "youtubeUrl": "https://www.youtube.com/watch?v=UNcL6ieTk5I"
+      }
+    ]
+  },
+  {
+    "stock_name": "ASIC",
+    "slug": "asic",
+    "mention_count": 1,
+    "bullish_count": 0,
+    "bearish_count": 0,
+    "neutral_count": 1,
+    "kols": [
+      {
+        "id": "kol-li-yongnian",
+        "name": "李永年分析師",
+        "channel": "李永年分析師",
+        "avatarInitials": "李",
+        "styleTag": "實戰社群派",
+        "sentiment": "neutral",
+        "score": 50,
+        "key_quote": "AI技術再度迎來進化革新，這波強勢浪潮究竟能不能成為大盤行情反轉的重要契機？",
+        "summary": [
+          "聚焦最新AI技術的持續進化與發展，探討其對整體科技類股及台股大盤後續走勢的實質影響。",
+          "從產業基本面與市場資金動能切入，審慎評估目前盤勢是否具備止跌回穩並展開反轉的契機。",
+          "提醒投資人在行情混沌不明之際應保持耐心，並透過專業社群工具掌握盤中即時變化的應對策略。"
+        ],
+        "videoTitle": "AI技術再進化！能否成為行情反轉契機？｜ Mr.永年 李 / Mr.葉子暘 / 股市葉夜秀",
+        "publishedAt": "1 天前",
+        "youtubeUrl": "https://www.youtube.com/watch?v=hw6ylQgXByo"
+      }
+    ]
+  },
+  {
+    "stock_name": "NVDA",
+    "slug": "nvda",
+    "mention_count": 1,
+    "bullish_count": 0,
+    "bearish_count": 0,
+    "neutral_count": 1,
+    "kols": [
+      {
+        "id": "kol-ruan-muhua",
+        "name": "阮慕驊",
+        "channel": "阮慕驊",
+        "avatarInitials": "阮",
+        "styleTag": "總經美股派",
+        "sentiment": "neutral",
+        "score": 50,
+        "key_quote": "輝達面臨延遲財報與內控缺失考驗，短線股價走勢震盪，投資人需密切關注總經局勢與後續基本面變化。",
+        "summary": [
+          "深入探討人工智慧領頭羊輝達近期延遲提交10-Q報告及內控重大缺失的實際影響與市場反應。",
+          "從宏觀總經角度出發，解析美股科技巨頭的最新動態以及對整體台美股市連動的關鍵影響。",
+          "提醒投資人面對近期盤勢波動，應理性評估個股基本面，並透過專業工具掌握選股方向。"
+        ],
+        "videoTitle": "輝達延遲 10-Q 與內控重大缺失，股價現況與未來走勢！【阮慕驊】選股一路發 / 美股晚點名聊天室",
+        "publishedAt": "6 天前",
+        "youtubeUrl": "https://www.youtube.com/watch?v=x2p-ULHe89I"
+      }
+    ]
+  },
+  {
+    "stock_name": "台股",
+    "slug": "tw-stock",
+    "mention_count": 1,
+    "bullish_count": 0,
+    "bearish_count": 0,
+    "neutral_count": 1,
+    "kols": [
+      {
+        "id": "kol-touziyin",
+        "name": "投資癮",
+        "channel": "投資癮",
+        "avatarInitials": "癮",
+        "styleTag": "實戰社群派",
+        "sentiment": "neutral",
+        "score": 50,
+        "key_quote": "報告交完後的市場變化與台美股高度連動，探討市場紅利與記憶紅利的實戰應對策略。",
+        "summary": [
+          "分析財報與報告交完之後的市場實際變化，觀察台美股市之間的連動程度與外溢效應。",
+          "深入討論當前盤勢的市場紅利與記憶紅利，評估資金輪動與族群續航力的表現。",
+          "針對投資人的疑問進行QA解答，釐清盤勢震盪中的操作盲點與實戰應對心態。"
+        ],
+        "videoTitle": "EP359 越摩也越紅",
+        "publishedAt": "3 天前",
+        "youtubeUrl": "https://www.youtube.com/watch?v=ZibsowazYGQ"
+      }
+    ]
+  }
+]

@@ -4,4 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  ssr: {
+    noExternal: ['react-helmet-async'],
+  },
 });

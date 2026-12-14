@@ -1,0 +1,94 @@
+import { Link } from 'react-router-dom';
+import { ChevronRight, Flame } from 'lucide-react';
+
+export default function HotStocksBanner({ hotStocks }) {
+  const top5 = Array.isArray(hotStocks) ? hotStocks.slice(0, 5) : [];
+  if (top5.length === 0) return null;
+
+  return (
+    <section aria-label="今日 KOL 狂點名 TOP 5" className="mt-6">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[#FF2E5B]/40 bg-[#FF2E5B]/15 text-[#FF5C7C]">
+            <Flame className="h-4 w-4" />
+          </span>
+          <h2 className="text-sm font-black tracking-wide text-white sm:text-base">
+            今日 KOL 狂點名 TOP 5
+          </h2>
+          <span className="font-esports rounded-full border border-slate-800 bg-slate-900 px-2 py-0.5 text-[10px] font-bold tracking-wider text-slate-400">
+            HOT MENTIONS
+          </span>
+        </div>
+        <span className="text-xs text-slate-400">點擊標的進入個股多空專屬分析頁</span>
+      </div>
+
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        {top5.map((stock, index) => {
+          const total = stock.mention_count || 1;
+          const bullW = Math.round((stock.bullish_count / total) * 100);
+          const bearW = Math.round((stock.bearish_count / total) * 100);
+          const neutW = Math.max(0, 100 - bullW - bearW);
+
+          return (
+            <Link
+              key={stock.slug}
+              to={`/stock/${stock.slug}`}
+              className="group flex flex-col justify-between rounded-xl border border-slate-800 bg-slate-900 p-4 transition-all duration-200 hover:border-slate-600"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono-num tabular-nums rounded border border-slate-800 bg-slate-950 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-300">
+                    #{index + 1}
+                  </span>
+                  <span className="font-mono-num tabular-nums text-xs font-bold text-slate-300">
+                    <strong className="text-white">{stock.mention_count}</strong> 位點名
+                  </span>
+                </div>
+
+                <div className="mt-2.5 flex items-center justify-between gap-1">
+                  <h3 className="truncate text-sm font-black text-white transition group-hover:text-cyan-300">
+                    {stock.stock_name}
+                  </h3>
+                  <ChevronRight className="h-4 w-4 shrink-0 text-slate-500 transition-transform group-hover:translate-x-0.5 group-hover:text-cyan-300" />
+                </div>
+              </div>
+
+              {/* Mini Bull / Neutral / Bear Bar */}
+              <div className="mt-3.5">
+                <div className="flex h-2 w-full overflow-hidden rounded-full bg-slate-950">
+                  {bullW > 0 && (
+                    <div
+                      style={{ width: `${bullW}%` }}
+                      className="h-full bg-[#FF2E5B]"
+                      title={`看多 ${stock.bullish_count} 位`}
+                    />
+                  )}
+                  {neutW > 0 && (
+                    <div
+                      style={{ width: `${neutW}%` }}
+                      className="h-full bg-amber-400/75"
+                      title={`觀望 ${stock.neutral_count} 位`}
+                    />
+                  )}
+                  {bearW > 0 && (
+                    <div
+                      style={{ width: `${bearW}%` }}
+                      className="h-full bg-[#00E676]"
+                      title={`看空 ${stock.bearish_count} 位`}
+                    />
+                  )}
+                </div>
+
+                <div className="font-mono-num tabular-nums mt-2 flex items-center justify-between text-[11px] font-semibold">
+                  <span className="text-[#FF5C7C]">{stock.bullish_count}多</span>
+                  <span className="text-slate-400">{stock.neutral_count}觀望</span>
+                  <span className="text-[#00E676]">{stock.bearish_count}空</span>
+                </div>
+              </div>
+            </Link>
+          );
+        })}
+      </div>
+    </section>
+  );
+}

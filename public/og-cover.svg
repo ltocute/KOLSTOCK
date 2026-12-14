@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#020617" />
+      <stop offset="50%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+    <linearGradient id="barRed" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#B80D36" />
+      <stop offset="100%" stop-color="#FF2E5B" />
+    </linearGradient>
+    <linearGradient id="barGreen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00E676" />
+      <stop offset="100%" stop-color="#008F4C" />
+    </linearGradient>
+    <linearGradient id="topAccent" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF2E5B" />
+      <stop offset="50%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#00E676" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <rect width="1200" height="6" fill="url(#topAccent)" />
+
+  <!-- Subtle Glows -->
+  <circle cx="220" cy="220" r="240" fill="#FF2E5B" fill-opacity="0.12" />
+  <circle cx="980" cy="420" r="240" fill="#00E676" fill-opacity="0.11" />
+
+  <!-- Card Frame -->
+  <rect x="64" y="64" width="1072" height="502" rx="28" fill="#0F172A" stroke="#1E293B" stroke-width="2" />
+
+  <!-- Live Tag -->
+  <rect x="112" y="114" width="186" height="36" rx="18" fill="#FF2E5B" fill-opacity="0.16" stroke="#FF2E5B" stroke-opacity="0.5" />
+  <circle cx="136" cy="132" r="6" fill="#FF2E5B" />
+  <text x="154" y="138" fill="#FF6B8A" font-family="sans-serif" font-size="16" font-weight="700" letter-spacing="2">LIVE ARENA</text>
+
+  <!-- Title -->
+  <text x="112" y="226" fill="#FFFFFF" font-family="'Noto Sans TC', sans-serif" font-size="64" font-weight="900">台股 KOL 多空大亂鬥</text>
+  <text x="112" y="280" fill="#94A3B8" font-family="'Noto Sans TC', sans-serif" font-size="26" font-weight="500">紅牛看多 vs 綠熊看空 ・ AI 每日情緒量化 × 加權指數 30 日對照戰情室</text>
+
+  <!-- Battle Bar Graphic -->
+  <rect x="112" y="340" width="976" height="72" rx="16" fill="#020617" stroke="#334155" stroke-width="2" />
+  <rect x="120" y="348" width="586" height="56" rx="12" fill="url(#barRed)" />
+  <rect x="714" y="348" width="366" height="56" rx="12" fill="url(#barGreen)" />
+
+  <text x="152" y="387" fill="#FFFFFF" font-family="monospace, sans-serif" font-size="30" font-weight="900">BULL 紅牛看多</text>
+  <text x="1048" y="387" text-anchor="end" fill="#020617" font-family="monospace, sans-serif" font-size="30" font-weight="900">綠熊看空 BEAR</text>
+
+  <!-- VS Badge -->
+  <circle cx="710" cy="376" r="34" fill="#020617" stroke="#FCD34D" stroke-width="4" />
+  <text x="710" y="386" text-anchor="middle" fill="#FCD34D" font-family="sans-serif" font-size="24" font-weight="900">VS</text>
+
+  <!-- Footer Feature Pills -->
+  <text x="112" y="492" fill="#E2E8F0" font-family="'Noto Sans TC', sans-serif" font-size="22" font-weight="700">15 位台灣財經網紅即時追蹤  ｜  AI 三點觀點摘要  ｜  每日 800 字總結日報</text>
+</svg>

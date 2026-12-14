@@ -1,4 +1,6 @@
+import { Link } from 'react-router-dom';
 import {
+  ArrowUpRight,
   ChevronDown,
   Clock,
   ExternalLink,
@@ -91,7 +93,13 @@ export default function KolCard({ kol, isExpanded, onToggle, selectedTicker, onS
             </div>
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h3 className="truncate text-base font-bold text-white">{kol.name}</h3>
+                <Link
+                  to={`/kol/${kol.id}`}
+                  onClick={(e) => e.stopPropagation()}
+                  className="truncate text-base font-bold text-white transition hover:text-cyan-300"
+                >
+                  {kol.name}
+                </Link>
                 <span className="rounded border border-slate-800 bg-slate-950 px-1.5 py-0.5 text-[10px] font-medium text-slate-400">
                   {kol.styleTag}
                 </span>
@@ -213,9 +221,16 @@ export default function KolCard({ kol, isExpanded, onToggle, selectedTicker, onS
             </ul>
           </div>
 
-          {/* Action Footer: YouTube Link */}
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/80 pt-3.5">
-            <span className="text-[11px] text-slate-500">點擊標的標籤可篩選同檔股票其他網紅看法</span>
+          {/* Action Footer: Detail Page Link + YouTube Link */}
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 border-t border-slate-800/80 pt-3.5">
+            <Link
+              to={`/kol/${kol.id}`}
+              onClick={(e) => e.stopPropagation()}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-bold text-cyan-300 transition hover:border-cyan-400/60 hover:text-white"
+            >
+              網紅專屬分析頁
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
             <a
               href={kol.youtubeUrl}
               target="_blank"

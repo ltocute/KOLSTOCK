@@ -42,18 +42,18 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python scripts/fetch_kols.py
 
-      - name: Commit and push updated kols.json, history.json, and daily_report.json
+      - name: Commit and push updated data and sitemap
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          if git diff --quiet public/data/kols.json public/data/history.json public/data/daily_report.json; then
-            echo "public/data/ 資料皆無變動，略過 commit 與 push。"
+          if git diff --quiet public/data/kols.json public/data/history.json public/data/daily_report.json public/data/hot_stocks.json public/sitemap.xml; then
+            echo "public/data/ 與 sitemap.xml 皆無變動，略過 commit 與 push。"
             exit 0
           fi
 
-          git add public/data/kols.json public/data/history.json public/data/daily_report.json
+          git add public/data/kols.json public/data/history.json public/data/daily_report.json public/data/hot_stocks.json public/sitemap.xml
           TIMESTAMP=$(TZ='Asia/Taipei' date '+%Y-%m-%d %H:%M')
-          git commit -m "chore(data): auto-update kols, history & daily report (${TIMESTAMP} TST)"
+          git commit -m "chore(data): auto-update kols, hot stocks, history, report & sitemap (${TIMESTAMP} TST)"
           git pull --rebase origin main
           git push origin HEAD:main

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { BookOpen, Search, Swords, X, Sparkles, ChevronsUpDown } from 'lucide-react';
 
 export default function Header({
@@ -17,8 +18,8 @@ export default function Header({
       <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
         {/* Top Row: Brand & Status */}
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-center gap-3">
-            <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-800 bg-slate-900 text-slate-100">
+          <Link to="/" className="flex items-center gap-3 group">
+            <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-800 bg-slate-900 text-slate-100 transition group-hover:border-slate-700">
               <Swords className="h-5 w-5 text-white" />
               <span className="absolute -right-0.5 -top-0.5 flex h-2.5 w-2.5">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FF2E5B] opacity-75" />
@@ -27,9 +28,9 @@ export default function Header({
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-xl font-black tracking-tight text-white sm:text-2xl">
+                <span className="text-xl font-black tracking-tight text-white sm:text-2xl">
                   台股 KOL 多空大亂鬥
-                </h1>
+                </span>
                 <span className="font-esports inline-flex items-center gap-1.5 rounded-full border border-slate-800 bg-slate-900 px-2.5 py-0.5 text-[11px] font-bold tracking-wider text-slate-400">
                   <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#FF2E5B]" />
                   LIVE ARENA
@@ -39,7 +40,7 @@ export default function Header({
                 收錄 <span className="font-mono-num tabular-nums font-bold text-slate-200">{totalCount}</span> 位台灣財經網紅最新觀點 ・ AI 摘要一鍵展開對決
               </p>
             </div>
-          </div>
+          </Link>
 
           {/* Navigation Tabs + Search & Expand Controls */}
           <div className="flex flex-wrap items-center gap-2.5">

@@ -17,8 +17,10 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
+import re
 import sys
 import time
 import urllib.request
@@ -40,7 +42,23 @@ CHANNELS_PATH = SCRIPT_DIR / "channels.json"
 OUTPUT_PATH = PROJECT_ROOT / "public" / "data" / "kols.json"
 HISTORY_PATH = PROJECT_ROOT / "public" / "data" / "history.json"
 DAILY_REPORT_PATH = PROJECT_ROOT / "public" / "data" / "daily_report.json"
+HOT_STOCKS_PATH = PROJECT_ROOT / "public" / "data" / "hot_stocks.json"
 TAIPEI_TZ = timezone(timedelta(hours=8))
+
+STOCK_SLUG_OVERRIDES = {
+    "加權指數": "taiex",
+    "台股": "tw-stock",
+    "台指期": "txf",
+    "美股": "us-stocks",
+    "費城半導體": "sox",
+    "ai概念股": "ai-stocks",
+    "老ai": "legacy-ai",
+    "重電": "heavy-electric",
+    "航運": "shipping",
+    "金融股": "financials",
+    "高股息": "high-dividend",
+    "美債": "us-treasury",
+}
 
 # 可透過環境變數覆寫的模型名稱（預設使用 Gemini 3.5 Flash-Lite）
 DEFAULT_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
@@ -370,6 +388,100 @@ def update_daily_history(results: list[dict] | None = None, sync_only: bool = Fa
     return history
 
 
+def make_stock_slug(stock_name: str) -> str:
+    """將個股／ETF／指數名稱轉為乾淨且穩定的英文或代號 SEO slug。"""
+    cleaned = stock_name.strip()
+    lower = cleaned.lower()
+
+    # 1. 優先擷取台股／ETF 代號（例如 2330 台積電 -> 2330、00679B 元大美債20年 -> 00679b）
+    code_match = re.search(r"\b(\d{4,6}[a-zA-Z]?)\b", cleaned)
+    if code_match:
+        return code_match.group(1).lower()
+
+    # 2. 常見中文指數／題材語意對照
+    if lower in STOCK_SLUG_OVERRIDES:
+        return STOCK_SLUG_OVERRIDES[lower]
+
+    # 3. 純英文或英數字美股代號（例如 NVDA -> nvda、ASIC -> asic）
+    ascii_slug = re.sub(r"[^a-z0-9]+", "-", lower).strip("-")
+    if ascii_slug and re.fullmatch(r"[a-z0-9-]+", ascii_slug):
+        # 若原字串僅由英文數字與空白組成才直接用
+        if not re.search(r"[\u4e00-\u9fff]", cleaned):
+            return ascii_slug
+
+    # 4. 其他未收錄中文題材：組合英數前綴或穩定短雜湊，確保 URL 100% 安全無亂碼
+    digest = hashlib.sha1(cleaned.encode("utf-8")).hexdigest()[:8]
+    return f"{ascii_slug}-{digest}" if ascii_slug else f"topic-{digest}"
+
+
+def generate_hot_stocks(results: list[dict]) -> list[dict]:
+    """統計全部網紅 tags 中被點名的個股／ETF，產出 public/data/hot_stocks.json。"""
+    grouped: dict[str, dict] = {}
+    for r in results:
+        stance = (r.get("sentiment") or r.get("stance") or "neutral").lower()
+        if stance not in ("bull", "bear", "neutral"):
+            stance = "neutral"
+
+        kol_entry = {
+            "id": r.get("id", ""),
+            "name": r.get("name", ""),
+            "channel": r.get("channel") or r.get("name", ""),
+            "avatarInitials": r.get("avatarInitials") or (r.get("name") or "K")[0],
+            "styleTag": r.get("category") or r.get("styleTag") or "台股財經",
+            "sentiment": stance,
+            "score": int(r.get("score") or r.get("confidence") or 50),
+            "key_quote": r.get("key_quote") or r.get("quote") or "",
+            "summary": r.get("summary") or r.get("points") or [],
+            "videoTitle": r.get("videoTitle") or "",
+            "publishedAt": r.get("publishedAt") or "最新發布",
+            "youtubeUrl": r.get("youtubeUrl") or "#",
+        }
+
+        seen_in_kol: set[str] = set()
+        for raw_tag in r.get("tags") or r.get("tickers") or []:
+            tag = str(raw_tag).strip()
+            if not tag:
+                continue
+            slug = make_stock_slug(tag)
+            if slug in seen_in_kol:
+                continue
+            seen_in_kol.add(slug)
+
+            if slug not in grouped:
+                grouped[slug] = {
+                    "stock_name": tag,
+                    "slug": slug,
+                    "mention_count": 0,
+                    "bullish_count": 0,
+                    "bearish_count": 0,
+                    "neutral_count": 0,
+                    "kols": [],
+                }
+            bucket = grouped[slug]
+            # 若後出現的標籤名稱更完整（例如 "2330 台積電" 勝過 "2330"），保留較完整者
+            if len(tag) > len(bucket["stock_name"]):
+                bucket["stock_name"] = tag
+
+            bucket["mention_count"] += 1
+            if stance == "bull":
+                bucket["bullish_count"] += 1
+            elif stance == "bear":
+                bucket["bearish_count"] += 1
+            else:
+                bucket["neutral_count"] += 1
+            bucket["kols"].append(kol_entry)
+
+    hot_stocks = sorted(
+        grouped.values(),
+        key=lambda x: (-x["mention_count"], -(x["bullish_count"] + x["bearish_count"]), x["slug"]),
+    )
+
+    HOT_STOCKS_PATH.parent.mkdir(parents=True, exist_ok=True)
+    HOT_STOCKS_PATH.write_text(json.dumps(hot_stocks, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"已產出今日熱門點名股聲量榜至 {HOT_STOCKS_PATH}（共 {len(hot_stocks)} 檔標的）")
+    return hot_stocks
+
+
 def generate_daily_report(
     client: genai.Client,
     model: str,
@@ -599,10 +711,29 @@ def main() -> int:
         action="store_true",
         help="直接依據現有 kols.json 與 history.json 產出 800 字今日台股多空風向總結日報",
     )
+    parser.add_argument(
+        "--hot-stocks-only",
+        action="store_true",
+        help="直接依據現有 kols.json 產出 hot_stocks.json 與更新 sitemap.xml（不呼叫 Gemini）",
+    )
     args = parser.parse_args()
 
     if args.sync_taiex_only:
         update_daily_history(sync_only=True)
+        return 0
+
+    if args.hot_stocks_only:
+        if not OUTPUT_PATH.exists():
+            print(f"[錯誤] 找不到 {OUTPUT_PATH}，無法產出熱門點名股", file=sys.stderr)
+            return 1
+        existing_kols = json.loads(OUTPUT_PATH.read_text(encoding="utf-8"))
+        generate_hot_stocks(existing_kols)
+        try:
+            from generate_sitemap import generate_sitemap
+
+            generate_sitemap()
+        except Exception as exc:
+            print(f"[警告] 自動產出 sitemap.xml 失敗（{exc}）", file=sys.stderr)
         return 0
 
     load_dotenv(PROJECT_ROOT / ".env")
@@ -770,8 +901,15 @@ def main() -> int:
 
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    generate_hot_stocks(results)
     history = update_daily_history(results)
     generate_daily_report(client, DEFAULT_MODEL, results, history)
+    try:
+        from generate_sitemap import generate_sitemap
+
+        generate_sitemap()
+    except Exception as exc:
+        print(f"[警告] 自動產出 sitemap.xml 失敗（{exc}）", file=sys.stderr)
     print(
         f"完成！共寫入 {len(results)} 筆資料至 {OUTPUT_PATH}\n"
         f"（本次更新：{updated_count} 位｜逾時自動觀望：{stale_neutral_count} 位｜"

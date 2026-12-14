@@ -1,20 +1,45 @@
 import { useEffect, useMemo, useState } from 'react';
+import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import { AlertTriangle, Eye, RefreshCw, TrendingDown, TrendingUp } from 'lucide-react';
 import Header from './components/Header.jsx';
 import BattleBar from './components/BattleBar.jsx';
+import HotStocksBanner from './components/HotStocksBanner.jsx';
 import HistoryChart from './components/HistoryChart.jsx';
 import DailyReportCard from './components/DailyReportCard.jsx';
 import KolCard from './components/KolCard.jsx';
+import KolDetailPage from './components/KolDetailPage.jsx';
+import StockDetailPage from './components/StockDetailPage.jsx';
 import MethodologyPage from './components/MethodologyPage.jsx';
 import LegalPages from './components/LegalPages.jsx';
 
-const VALID_PAGES = new Set(['arena', 'methodology', 'about', 'privacy', 'disclaimer', 'contact']);
-const LEGAL_PAGES = new Set(['about', 'privacy', 'disclaimer', 'contact']);
+const PAGE_PATHS = {
+  arena: '/',
+  methodology: '/methodology',
+  about: '/about',
+  privacy: '/privacy',
+  disclaimer: '/disclaimer',
+  contact: '/contact',
+};
 
-function getPageFromHash() {
-  const hash = window.location.hash.replace(/^#/, '');
-  return VALID_PAGES.has(hash) ? hash : 'arena';
-}
+const LEGAL_META = {
+  about: {
+    title: '關於我們｜台股KOL多空大亂鬥',
+    description: '認識台股 KOL 多空大亂鬥：透過 AI 量化台灣財經 YouTuber 多空情緒並對照加權指數的獨立數據實驗室。',
+  },
+  privacy: {
+    title: '隱私權政策 (Privacy Policy)｜台股KOL多空大亂鬥',
+    description: '台股 KOL 多空大亂鬥隱私權政策說明：免註冊瀏覽、Cookie 使用與資料保護條款。',
+  },
+  disclaimer: {
+    title: '免責聲明（非投資建議）｜台股KOL多空大亂鬥',
+    description: '台股 KOL 多空大亂鬥免責聲明：本站所有 AI 摘要與多空數據僅供研究參考，不構成任何投資建議。',
+  },
+  contact: {
+    title: '聯絡我們｜台股KOL多空大亂鬥',
+    description: '推薦台灣財經頻道、回報數據誤差或提出創作者收錄調整申請，歡迎聯絡台股 KOL 多空大亂鬥。',
+  },
+};
 
 function normalizeKol(raw, index) {
   const stanceRaw = (raw.sentiment ?? raw.stance ?? 'neutral').toLowerCase();
@@ -54,40 +79,55 @@ function normalizeKol(raw, index) {
   };
 }
 
-export default function App() {
-  const [activePage, setActivePage] = useState(getPageFromHash);
-  const [kols, setKols] = useState([]);
-  const [history, setHistory] = useState([]);
-  const [dailyReport, setDailyReport] = useState(null);
-  const [loading, setLoading] = useState(true);
+export default function App({ initialData }) {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const hasInitialKols = Array.isArray(initialData?.kols) && initialData.kols.length > 0;
+  const [kols, setKols] = useState(() => (hasInitialKols ? initialData.kols.map(normalizeKol) : []));
+  const [history, setHistory] = useState(() => (Array.isArray(initialData?.history) ? initialData.history : []));
+  const [dailyReport, setDailyReport] = useState(() =>
+    initialData?.dailyReport && typeof initialData.dailyReport === 'object' ? initialData.dailyReport : null
+  );
+  const [hotStocks, setHotStocks] = useState(() =>
+    Array.isArray(initialData?.hotStocks) ? initialData.hotStocks : []
+  );
+  const [loading, setLoading] = useState(!hasInitialKols);
   const [error, setError] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedTicker, setSelectedTicker] = useState('');
   const [expandedIds, setExpandedIds] = useState(() => new Set());
 
+  const activePage = useMemo(() => {
+    const p = location.pathname;
+    if (p === '/methodology') return 'methodology';
+    if (p === '/about') return 'about';
+    if (p === '/privacy') return 'privacy';
+    if (p === '/disclaimer') return 'disclaimer';
+    if (p === '/contact') return 'contact';
+    if (p.startsWith('/kol/')) return 'kol';
+    if (p.startsWith('/stock/')) return 'stock';
+    return 'arena';
+  }, [location.pathname]);
+
   const handleNavigate = (page) => {
-    const next = VALID_PAGES.has(page) ? page : 'arena';
-    setActivePage(next);
-    window.history.replaceState(null, '', next === 'arena' ? '#' : `#${next}`);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    navigate(PAGE_PATHS[page] || '/');
   };
 
   useEffect(() => {
-    const onHashChange = () => {
-      setActivePage(getPageFromHash());
-    };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
-  }, []);
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [location.pathname]);
 
   const loadKols = async () => {
     setLoading(true);
     setError('');
     try {
-      const [kolRes, historyRes, reportRes] = await Promise.all([
+      const [kolRes, historyRes, reportRes, hotStocksRes] = await Promise.all([
         fetch('/data/kols.json'),
         fetch('/data/history.json').catch(() => null),
         fetch('/data/daily_report.json').catch(() => null),
+        fetch('/data/hot_stocks.json').catch(() => null),
       ]);
       if (!kolRes.ok) {
         throw new Error(`無法載入網紅資料（HTTP ${kolRes.status}）`);
@@ -104,6 +144,11 @@ export default function App() {
         const repData = await reportRes.json();
         setDailyReport(repData && typeof repData === 'object' ? repData : null);
       }
+
+      if (hotStocksRes && hotStocksRes.ok) {
+        const stocksData = await hotStocksRes.json();
+        setHotStocks(Array.isArray(stocksData) ? stocksData : []);
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : '資料讀取發生未知錯誤');
     } finally {
@@ -112,8 +157,10 @@ export default function App() {
   };
 
   useEffect(() => {
-    loadKols();
-  }, []);
+    if (!hasInitialKols) {
+      loadKols();
+    }
+  }, [hasInitialKols]);
 
   // Compute hot tickers sorted by frequency
   const hotTickers = useMemo(() => {
@@ -180,6 +227,284 @@ export default function App() {
     }
   };
 
+  const latestDate = useMemo(() => {
+    if (dailyReport?.date) return dailyReport.date;
+    if (history.length > 0) return history[history.length - 1].date;
+    return new Date().toISOString().slice(0, 10);
+  }, [dailyReport, history]);
+
+  const siteOrigin = typeof window !== 'undefined' ? window.location.origin : 'https://kolstock.vercel.app';
+
+  const homeWebSiteSchema = useMemo(
+    () => ({
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: '台股 KOL 多空大亂鬥',
+      alternateName: '台股財經網紅多空情緒戰情室',
+      url: `${siteOrigin}/`,
+      inLanguage: 'zh-Hant',
+      description:
+        '每日自動追蹤台灣熱門財經 YouTuber 最新多空立場、AI 重點摘要、近 30 日多空情緒對照加權指數走勢圖與 800 字總結日報。',
+    }),
+    [siteOrigin]
+  );
+
+  const homeFaqSchema = useMemo(
+    () => ({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: '台股 KOL 多空大亂鬥如何計算紅牛看多與綠熊看空百分比？',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '系統將明確表態看多與看空的財經網紅納入血條計算，公式為：看多比 = 看多人數 ÷ (看多人數 + 看空人數) × 100%。中立觀望或超過有效發片天數的網紅會獨立歸類至中立派觀望區，不稀釋多空對決張力。',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: '網紅看多比超過 75% 或低於 25% 代表什麼市場反指標現象？',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '當看多比突破 75%（極端看多）時，代表市場樂觀情緒高度一致、追價籌碼可能趨於擁擠，需留意高檔鈍化與震盪風險；當看多比跌破 25%（極端看空）時，往往代表恐慌盤與融資大幅清洗，可作為觀察中短期超跌反彈的行為金融反指標。',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: '網站多久更新一次台灣財經網紅觀點與加權指數走勢？',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '透過 GitHub Actions 自動化管線，系統每天於台灣時間早上 08:30（開盤前）與晚上 19:00（盤後解盤高峰）自動抓取最新影片字幕、呼叫 Gemini AI 量化分析，並同步更新近 30 日加權指數對照圖與 800 字總結日報。',
+          },
+        },
+      ],
+    }),
+    []
+  );
+
+  const arenaContent = (
+    <>
+      <Helmet>
+        <title>台股 KOL 多空大亂鬥｜紅牛 vs 綠熊即時情緒戰情室</title>
+        <meta
+          name="description"
+          content="每日自動追蹤台灣熱門財經 YouTuber 最新多空立場、AI 重點摘要、近 30 日多空情緒對照加權指數走勢圖與 800 字總結日報。"
+        />
+        <link rel="canonical" href={`${siteOrigin}/`} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="台股 KOL 多空大亂鬥" />
+        <meta property="og:locale" content="zh_TW" />
+        <meta property="og:title" content="台股 KOL 多空大亂鬥｜紅牛 vs 綠熊即時情緒戰情室" />
+        <meta
+          property="og:description"
+          content="一次看懂台灣財經網紅最新多空對決！含紅牛綠熊多空血條、AI 影片摘要、30 日情緒對照加權指數走勢圖與每日 800 字總結日報。"
+        />
+        <meta property="og:url" content={`${siteOrigin}/`} />
+        <meta property="og:image" content={`${siteOrigin}/og-cover.svg`} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="台股 KOL 多空大亂鬥｜紅牛 vs 綠熊即時情緒戰情室" />
+        <meta
+          name="twitter:description"
+          content="一次看懂台灣財經網紅最新多空對決！含 AI 摘要、30 日多空情緒對照加權指數走勢圖與每日總結日報。"
+        />
+        <meta name="twitter:image" content={`${siteOrigin}/og-cover.svg`} />
+        <script type="application/ld+json">{JSON.stringify(homeWebSiteSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(homeFaqSchema)}</script>
+      </Helmet>
+
+      {loading && (
+        <div className="flex min-h-[50vh] flex-col items-center justify-center gap-3 text-slate-400">
+          <div className="h-10 w-10 animate-spin rounded-full border-2 border-slate-700 border-t-[#FF2E5B]" />
+          <p className="text-sm font-medium">正在載入台股 KOL 戰情資料...</p>
+        </div>
+      )}
+
+      {!loading && error && (
+        <div className="mx-auto my-12 max-w-md rounded-2xl border border-red-500/40 bg-red-950/20 p-6 text-center">
+          <AlertTriangle className="mx-auto h-10 w-10 text-red-400" />
+          <h2 className="mt-3 text-lg font-bold text-white">資料讀取失敗</h2>
+          <p className="mt-1 text-sm text-red-200/80">{error}</p>
+          <button
+            type="button"
+            onClick={loadKols}
+            className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#FF2E5B] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#ff476e]"
+          >
+            <RefreshCw className="h-4 w-4" />
+            重新載入
+          </button>
+        </div>
+      )}
+
+      {!loading && !error && (
+        <>
+          {/* Top Battle Bar */}
+          <BattleBar bullList={bullList} bearList={bearList} neutralCount={neutralList.length} />
+
+          {/* Top 5 Hot Mentioned Stocks Banner */}
+          <HotStocksBanner hotStocks={hotStocks} />
+
+          {/* 30-Day Original Sentiment vs TAIEX Chart */}
+          <HistoryChart history={history} onOpenMethodology={() => handleNavigate('methodology')} />
+
+          {/* Daily 800-Word AI Briefing Report */}
+          <DailyReportCard
+            report={dailyReport}
+            selectedTicker={selectedTicker}
+            onSelectTicker={setSelectedTicker}
+          />
+
+          {/* Active Filter Indicator */}
+          {(searchQuery || selectedTicker) && (
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-4 py-2.5 text-xs text-cyan-200">
+              <span>
+                篩選結果：共找到 <strong className="font-mono-num tabular-nums text-white">{filteredKols.length}</strong> 位網紅
+                {selectedTicker && (
+                  <>
+                    {' '}
+                    ・標的：<strong className="text-white">{selectedTicker}</strong>
+                  </>
+                )}
+                {searchQuery && (
+                  <>
+                    {' '}
+                    ・關鍵字：<strong className="text-white">「{searchQuery}」</strong>
+                  </>
+                )}
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery('');
+                  setSelectedTicker('');
+                }}
+                className="font-bold text-cyan-300 underline underline-offset-2 hover:text-white"
+              >
+                清除篩選
+              </button>
+            </div>
+          )}
+
+          {/* Main Three-Column Arena: Left Bull | Center Neutral | Right Bear */}
+          <section aria-label="看多、觀望、看空三欄對決區" className="relative mt-6">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+              {/* Left Column: Red Bull (看多) */}
+              <div>
+                <div className="mb-4 flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900 px-4 py-3 transition-colors hover:border-slate-700">
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FF2E5B]/15 text-[#FF4D73]">
+                      <TrendingUp className="h-4 w-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <h2 className="truncate text-sm font-black text-[#FF5C7C] sm:text-base">看多派 ・ 紅牛</h2>
+                      <p className="truncate text-xs text-slate-400">點選卡片展開 AI 摘要</p>
+                    </div>
+                  </div>
+                  <span className="font-mono-num tabular-nums shrink-0 rounded-lg border border-[#FF2E5B]/35 bg-[#FF2E5B]/12 px-2.5 py-1 text-xs font-extrabold text-[#FF6B8A]">
+                    {bullList.length} 位
+                  </span>
+                </div>
+
+                {bullList.length === 0 ? (
+                  <div className="rounded-xl border border-dashed border-slate-800 bg-slate-900/50 p-8 text-center text-sm text-slate-400">
+                    目前篩選條件下沒有看多陣營的網紅
+                  </div>
+                ) : (
+                  <div className="space-y-4">
+                    {bullList.map((kol) => (
+                      <KolCard
+                        key={kol.id}
+                        kol={kol}
+                        isExpanded={expandedIds.has(kol.id)}
+                        onToggle={() => handleToggleCard(kol.id)}
+                        selectedTicker={selectedTicker}
+                        onSelectTicker={setSelectedTicker}
+                      />
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Center Column: Neutral (中立觀望) */}
+              <div>
+                <div className="mb-4 flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900 px-4 py-3 transition-colors hover:border-slate-700">
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-400/15 text-amber-300">
+                      <Eye className="h-4 w-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <h2 className="truncate text-sm font-black text-amber-300 sm:text-base">中立派 ・ 觀望區</h2>
+                      <p className="truncate text-xs text-slate-400">多空分歧或逾時自動觀望</p>
+                    </div>
+                  </div>
+                  <span className="font-mono-num tabular-nums shrink-0 rounded-lg border border-amber-400/35 bg-amber-400/12 px-2.5 py-1 text-xs font-extrabold text-amber-200">
+                    {neutralList.length} 位
+                  </span>
+                </div>
+
+                {neutralList.length === 0 ? (
+                  <div className="rounded-xl border border-dashed border-slate-800 bg-slate-900/50 p-8 text-center text-sm text-slate-400">
+                    目前篩選條件下沒有中立觀望的網紅
+                  </div>
+                ) : (
+                  <div className="space-y-4">
+                    {neutralList.map((kol) => (
+                      <KolCard
+                        key={kol.id}
+                        kol={kol}
+                        isExpanded={expandedIds.has(kol.id)}
+                        onToggle={() => handleToggleCard(kol.id)}
+                        selectedTicker={selectedTicker}
+                        onSelectTicker={setSelectedTicker}
+                      />
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Right Column: Green Bear (看空) */}
+              <div>
+                <div className="mb-4 flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900 px-4 py-3 transition-colors hover:border-slate-700">
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#00E676]/15 text-[#00E676]">
+                      <TrendingDown className="h-4 w-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <h2 className="truncate text-sm font-black text-[#00E676] sm:text-base">看空派 ・ 綠熊</h2>
+                      <p className="truncate text-xs text-slate-400">點選卡片展開 AI 摘要</p>
+                    </div>
+                  </div>
+                  <span className="font-mono-num tabular-nums shrink-0 rounded-lg border border-[#00E676]/35 bg-[#00E676]/12 px-2.5 py-1 text-xs font-extrabold text-[#4DFF9B]">
+                    {bearList.length} 位
+                  </span>
+                </div>
+
+                {bearList.length === 0 ? (
+                  <div className="rounded-xl border border-dashed border-slate-800 bg-slate-900/50 p-8 text-center text-sm text-slate-400">
+                    目前篩選條件下沒有看空陣營的網紅
+                  </div>
+                ) : (
+                  <div className="space-y-4">
+                    {bearList.map((kol) => (
+                      <KolCard
+                        key={kol.id}
+                        kol={kol}
+                        isExpanded={expandedIds.has(kol.id)}
+                        onToggle={() => handleToggleCard(kol.id)}
+                        selectedTicker={selectedTicker}
+                        onSelectTicker={setSelectedTicker}
+                      />
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          </section>
+        </>
+      )}
+    </>
+  );
+
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
       <Header
@@ -196,204 +521,75 @@ export default function App() {
       />
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        {activePage === 'methodology' ? (
-          <MethodologyPage onBack={() => handleNavigate('arena')} />
-        ) : LEGAL_PAGES.has(activePage) ? (
-          <LegalPages
-            page={activePage}
-            onNavigate={handleNavigate}
-            onBack={() => handleNavigate('arena')}
-          />
-        ) : (
-          <>
-            {loading && (
-              <div className="flex min-h-[50vh] flex-col items-center justify-center gap-3 text-slate-400">
-                <div className="h-10 w-10 animate-spin rounded-full border-2 border-slate-700 border-t-[#FF2E5B]" />
-                <p className="text-sm font-medium">正在載入台股 KOL 戰情資料...</p>
-              </div>
-            )}
-
-            {!loading && error && (
-              <div className="mx-auto my-12 max-w-md rounded-2xl border border-red-500/40 bg-red-950/20 p-6 text-center">
-                <AlertTriangle className="mx-auto h-10 w-10 text-red-400" />
-                <h2 className="mt-3 text-lg font-bold text-white">資料讀取失敗</h2>
-                <p className="mt-1 text-sm text-red-200/80">{error}</p>
-                <button
-                  type="button"
-                  onClick={loadKols}
-                  className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#FF2E5B] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#ff476e]"
-                >
-                  <RefreshCw className="h-4 w-4" />
-                  重新載入
-                </button>
-              </div>
-            )}
-
-            {!loading && !error && (
-              <>
-                {/* Top Battle Bar */}
-                <BattleBar bullList={bullList} bearList={bearList} neutralCount={neutralList.length} />
-
-                {/* 30-Day Original Sentiment vs TAIEX Chart */}
-                <HistoryChart history={history} onOpenMethodology={() => handleNavigate('methodology')} />
-
-                {/* Daily 800-Word AI Briefing Report */}
-                <DailyReportCard
-                  report={dailyReport}
-                  selectedTicker={selectedTicker}
+        <Routes>
+          <Route path="/" element={arenaContent} />
+          <Route
+            path="/kol/:id"
+            element={
+              loading ? (
+                <div className="flex min-h-[40vh] flex-col items-center justify-center gap-3 text-slate-400">
+                  <div className="h-9 w-9 animate-spin rounded-full border-2 border-slate-700 border-t-[#FF2E5B]" />
+                  <p className="text-sm font-medium">正在載入網紅專屬分析頁...</p>
+                </div>
+              ) : (
+                <KolDetailPage
+                  kols={kols}
+                  latestDate={latestDate}
                   onSelectTicker={setSelectedTicker}
+                  onSelectCategory={(cat) => setSearchQuery(cat)}
                 />
-
-            {/* Active Filter Indicator */}
-            {(searchQuery || selectedTicker) && (
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-4 py-2.5 text-xs text-cyan-200">
-                <span>
-                  篩選結果：共找到 <strong className="font-mono-num text-white">{filteredKols.length}</strong> 位網紅
-                  {selectedTicker && (
-                    <>
-                      {' '}
-                      ・標的：<strong className="text-white">{selectedTicker}</strong>
-                    </>
-                  )}
-                  {searchQuery && (
-                    <>
-                      {' '}
-                      ・關鍵字：<strong className="text-white">「{searchQuery}」</strong>
-                    </>
-                  )}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSearchQuery('');
-                    setSelectedTicker('');
-                  }}
-                  className="font-bold text-cyan-300 underline underline-offset-2 hover:text-white"
-                >
-                  清除篩選
-                </button>
-              </div>
-            )}
-
-            {/* Main Three-Column Arena: Left Bull | Center Neutral | Right Bear */}
-            <section aria-label="看多、觀望、看空三欄對決區" className="relative mt-6">
-              <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-                {/* Left Column: Red Bull (看多) */}
-                <div>
-                  <div className="mb-4 flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900 px-4 py-3 transition-colors hover:border-slate-700">
-                    <div className="flex min-w-0 items-center gap-2.5">
-                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FF2E5B]/15 text-[#FF4D73]">
-                        <TrendingUp className="h-4 w-4" />
-                      </div>
-                      <div className="min-w-0">
-                        <h2 className="truncate text-sm font-black text-[#FF5C7C] sm:text-base">看多派 ・ 紅牛</h2>
-                        <p className="truncate text-xs text-slate-400">點選卡片展開 AI 摘要</p>
-                      </div>
-                    </div>
-                    <span className="font-mono-num tabular-nums shrink-0 rounded-lg border border-[#FF2E5B]/35 bg-[#FF2E5B]/12 px-2.5 py-1 text-xs font-extrabold text-[#FF6B8A]">
-                      {bullList.length} 位
-                    </span>
-                  </div>
-
-                  {bullList.length === 0 ? (
-                    <div className="rounded-xl border border-dashed border-slate-800 bg-slate-900/50 p-8 text-center text-sm text-slate-400">
-                      目前篩選條件下沒有看多陣營的網紅
-                    </div>
-                  ) : (
-                    <div className="space-y-4">
-                      {bullList.map((kol) => (
-                        <KolCard
-                          key={kol.id}
-                          kol={kol}
-                          isExpanded={expandedIds.has(kol.id)}
-                          onToggle={() => handleToggleCard(kol.id)}
-                          selectedTicker={selectedTicker}
-                          onSelectTicker={setSelectedTicker}
-                        />
-                      ))}
-                    </div>
-                  )}
+              )
+            }
+          />
+          <Route
+            path="/stock/:slug"
+            element={
+              loading ? (
+                <div className="flex min-h-[40vh] flex-col items-center justify-center gap-3 text-slate-400">
+                  <div className="h-9 w-9 animate-spin rounded-full border-2 border-slate-700 border-t-[#FF2E5B]" />
+                  <p className="text-sm font-medium">正在載入個股多空聲量分析頁...</p>
                 </div>
-
-                {/* Center Column: Neutral (中立觀望) */}
-                <div>
-                  <div className="mb-4 flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900 px-4 py-3 transition-colors hover:border-slate-700">
-                    <div className="flex min-w-0 items-center gap-2.5">
-                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-400/15 text-amber-300">
-                        <Eye className="h-4 w-4" />
-                      </div>
-                      <div className="min-w-0">
-                        <h2 className="truncate text-sm font-black text-amber-300 sm:text-base">中立派 ・ 觀望區</h2>
-                        <p className="truncate text-xs text-slate-400">多空分歧或逾時自動觀望</p>
-                      </div>
-                    </div>
-                    <span className="font-mono-num tabular-nums shrink-0 rounded-lg border border-amber-400/35 bg-amber-400/12 px-2.5 py-1 text-xs font-extrabold text-amber-200">
-                      {neutralList.length} 位
-                    </span>
-                  </div>
-
-                  {neutralList.length === 0 ? (
-                    <div className="rounded-xl border border-dashed border-slate-800 bg-slate-900/50 p-8 text-center text-sm text-slate-400">
-                      目前篩選條件下沒有中立觀望的網紅
-                    </div>
-                  ) : (
-                    <div className="space-y-4">
-                      {neutralList.map((kol) => (
-                        <KolCard
-                          key={kol.id}
-                          kol={kol}
-                          isExpanded={expandedIds.has(kol.id)}
-                          onToggle={() => handleToggleCard(kol.id)}
-                          selectedTicker={selectedTicker}
-                          onSelectTicker={setSelectedTicker}
-                        />
-                      ))}
-                    </div>
-                  )}
-                </div>
-
-                {/* Right Column: Green Bear (看空) */}
-                <div>
-                  <div className="mb-4 flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900 px-4 py-3 transition-colors hover:border-slate-700">
-                    <div className="flex min-w-0 items-center gap-2.5">
-                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#00E676]/15 text-[#00E676]">
-                        <TrendingDown className="h-4 w-4" />
-                      </div>
-                      <div className="min-w-0">
-                        <h2 className="truncate text-sm font-black text-[#00E676] sm:text-base">看空派 ・ 綠熊</h2>
-                        <p className="truncate text-xs text-slate-400">點選卡片展開 AI 摘要</p>
-                      </div>
-                    </div>
-                    <span className="font-mono-num tabular-nums shrink-0 rounded-lg border border-[#00E676]/35 bg-[#00E676]/12 px-2.5 py-1 text-xs font-extrabold text-[#4DFF9B]">
-                      {bearList.length} 位
-                    </span>
-                  </div>
-
-                  {bearList.length === 0 ? (
-                    <div className="rounded-xl border border-dashed border-slate-800 bg-slate-900/50 p-8 text-center text-sm text-slate-400">
-                      目前篩選條件下沒有看空陣營的網紅
-                    </div>
-                  ) : (
-                    <div className="space-y-4">
-                      {bearList.map((kol) => (
-                        <KolCard
-                          key={kol.id}
-                          kol={kol}
-                          isExpanded={expandedIds.has(kol.id)}
-                          onToggle={() => handleToggleCard(kol.id)}
-                          selectedTicker={selectedTicker}
-                          onSelectTicker={setSelectedTicker}
-                        />
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </div>
-            </section>
+              ) : (
+                <StockDetailPage hotStocks={hotStocks} latestDate={latestDate} />
+              )
+            }
+          />
+          <Route
+            path="/methodology"
+            element={
+              <>
+                <Helmet>
+                  <title>指標計算方法論｜如何用 AI 量化市場情緒與解讀反指標 - 台股KOL多空大亂鬥</title>
+                  <meta
+                    name="description"
+                    content="完整揭露台股 KOL 多空大亂鬥的 AI 量化資料管線、紅牛看多比公式，以及極端看多與極端看空市場反指標解讀方法。"
+                  />
+                </Helmet>
+                <MethodologyPage onBack={() => handleNavigate('arena')} />
               </>
-            )}
-          </>
-        )}
+            }
+          />
+          {['about', 'privacy', 'disclaimer', 'contact'].map((legalId) => (
+            <Route
+              key={legalId}
+              path={`/${legalId}`}
+              element={
+                <>
+                  <Helmet>
+                    <title>{LEGAL_META[legalId].title}</title>
+                    <meta name="description" content={LEGAL_META[legalId].description} />
+                  </Helmet>
+                  <LegalPages
+                    page={legalId}
+                    onNavigate={handleNavigate}
+                    onBack={() => handleNavigate('arena')}
+                  />
+                </>
+              }
+            />
+          ))}
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
       </main>
 
       <footer className="mt-14 border-t border-slate-800 bg-slate-950 py-8 text-xs text-slate-400">

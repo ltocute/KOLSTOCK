@@ -1,0 +1,7 @@
+# 台股 KOL 多空大亂鬥 — 搜尋引擎爬蟲檢索規則
+# 上線綁定自訂網域後，請將下方 Sitemap 網域替換為您的正式網域
+
+User-agent: *
+Allow: /
+
+Sitemap: https://kolstock.vercel.app/sitemap.xml
