@@ -466,11 +466,12 @@ export default function App({ initialData }) {
                   }`}
                 >
                   <div className="flex w-full items-center justify-between gap-1.5">
-                    <div className="flex min-w-0 items-center gap-1.5 sm:gap-2.5">
+                    <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
+                      <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#00E676] shadow-[0_0_8px_rgba(0,230,118,0.8)] sm:hidden" />
                       <span className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#00E676]/40 bg-[#00E676]/15 text-[#00E676] sm:inline-flex">
                         <TrendingDown className="h-4 w-4 shrink-0" />
                       </span>
-                      <span className="truncate text-sm font-black text-[#00E676] sm:text-lg">🟢 空軍陣營</span>
+                      <span className="truncate text-sm font-black text-[#00E676] sm:text-lg">空軍陣營</span>
                     </div>
                     <ChevronDown
                       className={`h-4 w-4 shrink-0 text-slate-400 transition-transform duration-300 sm:h-5 sm:w-5 ${
@@ -501,7 +502,7 @@ export default function App({ initialData }) {
 
                 {/* Expanded Bear KOL List */}
                 {bearExpanded && (
-                  <div className="mt-2.5 space-y-2.5 sm:mt-4 sm:space-y-4">
+                  <div className="animate-panel-reveal mt-2.5 space-y-2.5 sm:mt-4 sm:space-y-4">
                     {bearList.length === 0 ? (
                       <div className="rounded-xl border border-dashed border-slate-800 bg-slate-900/50 p-4 text-center text-xs text-slate-400 sm:p-8 sm:text-sm">
                         無符合條件的空軍陣營網紅
@@ -535,11 +536,12 @@ export default function App({ initialData }) {
                   }`}
                 >
                   <div className="flex w-full items-center justify-between gap-1.5">
-                    <div className="flex min-w-0 items-center gap-1.5 sm:gap-2.5">
+                    <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
+                      <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#FF2E5B] shadow-[0_0_8px_rgba(255,46,91,0.85)] sm:hidden" />
                       <span className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#FF2E5B]/40 bg-[#FF2E5B]/15 text-[#FF4D73] sm:inline-flex">
                         <TrendingUp className="h-4 w-4 shrink-0" />
                       </span>
-                      <span className="truncate text-sm font-black text-[#FF5C7C] sm:text-lg">🔴 多軍陣營</span>
+                      <span className="truncate text-sm font-black text-[#FF5C7C] sm:text-lg">多軍陣營</span>
                     </div>
                     <ChevronDown
                       className={`h-4 w-4 shrink-0 text-slate-400 transition-transform duration-300 sm:h-5 sm:w-5 ${
@@ -570,7 +572,7 @@ export default function App({ initialData }) {
 
                 {/* Expanded Bull KOL List */}
                 {bullExpanded && (
-                  <div className="mt-2.5 space-y-2.5 sm:mt-4 sm:space-y-4">
+                  <div className="animate-panel-reveal mt-2.5 space-y-2.5 sm:mt-4 sm:space-y-4">
                     {bullList.length === 0 ? (
                       <div className="rounded-xl border border-dashed border-slate-800 bg-slate-900/50 p-4 text-center text-xs text-slate-400 sm:p-8 sm:text-sm">
                         無符合條件的多軍陣營網紅

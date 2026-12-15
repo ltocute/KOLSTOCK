@@ -25,9 +25,10 @@ yarn-error.log*
 pnpm-debug.log*
 *.log
 
-# Editor / OS
+# Editor / OS / Local AI Skills
 .vscode/*
 !.vscode/extensions.json
 .idea/
+.agents/
 .DS_Store
 Thumbs.db
