@@ -276,6 +276,15 @@
     "neutralCount": 0,
     "bullPct": 53,
     "bearPct": 47,
-    "taiex": 36102.06
+    "taiex": 37028.17
+  },
+  {
+    "date": "2026-12-16",
+    "bullCount": 6,
+    "bearCount": 9,
+    "neutralCount": 0,
+    "bullPct": 40,
+    "bearPct": 60,
+    "taiex": 35004.64
   }
 ]
