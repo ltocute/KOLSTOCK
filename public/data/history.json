@@ -280,11 +280,11 @@
   },
   {
     "date": "2026-12-16",
-    "bullCount": 6,
-    "bearCount": 9,
+    "bullCount": 7,
+    "bearCount": 8,
     "neutralCount": 0,
-    "bullPct": 40,
-    "bearPct": 60,
-    "taiex": 35004.64
+    "bullPct": 47,
+    "bearPct": 53,
+    "taiex": 36866.52
   }
 ]

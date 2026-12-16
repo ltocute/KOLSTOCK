@@ -3,8 +3,8 @@
     "stock_name": "加權指數",
     "slug": "taiex",
     "mention_count": 14,
-    "bullish_count": 5,
-    "bearish_count": 9,
+    "bullish_count": 6,
+    "bearish_count": 8,
     "neutral_count": 0,
     "kols": [
       {
@@ -130,11 +130,11 @@
         "sentiment": "bear",
         "stance_label": "謹慎偏空",
         "score": -35,
-        "key_quote": "六週三次跌幅超過一成，台股短線跌深後反彈無力，顯示市場賣壓沉重且信心潰散。",
+        "key_quote": "六週內三次出現超過一成的大跌，跌一段、彈一段再破底，這是三十年來非常罕見的走勢。",
         "summary": [
-          "台股近期進入波段下跌第七週，六週內出現三次單週重挫超過一成的罕見走勢，顯示盤勢結構相當脆弱。",
-          "美股AI股受監管與財報雜音影響多次大跌，進而拖累台股權值股表現，引發連鎖骨牌效應。",
-          "歷史經驗顯示跌深後的隔週雖常有反彈，但若無法守住前波低點與持續量縮，投資人仍須嚴加防範回檔風險。"
+          "台股近期進入震盪下跌的第七週，加權指數連黑四根且反彈無力，顯示多頭撐盤力道薄弱。",
+          "過去六週內出現過三次單週跌幅超過一成的罕見現象，行情如雲霄飛車般劇烈波動。",
+          "美股AI股如輝達等受到監管與財報雜音干擾，連帶拖累台股跟隨美股走勢向下修正。"
         ],
         "videoTitle": "六週三次大挫，反彈為何總撐不住？【阮慕驊】選股一路發 / 美股晚點名聊天室",
         "publishedAt": "1 天前",
@@ -241,18 +241,18 @@
         "channel": "老王愛說笑",
         "avatarInitials": "王",
         "styleTag": "盤後解盤派",
-        "sentiment": "bear",
-        "stance_label": "謹慎偏空",
-        "score": -45,
-        "key_quote": "台股短線反彈已經結束，三條短均線跌破又出現空方缺口，危機尚未解除，千萬不要輕易摸底。",
+        "sentiment": "bull",
+        "stance_label": "謹慎偏多",
+        "score": 35,
+        "key_quote": "今天盤中出現V轉急拉，是否能絕處逢生，就要看接下來能否守住並展開反彈。",
         "summary": [
-          "美股納斯達克指數與費城半導體指數目前皆跌破短期均線，若比照歷史科技泡沫修正，目前的跌幅可能只是冰山一角。",
-          "台股大盤指數跌破關鍵短均線且接連出現向下跳空缺口，顯示短線反彈正式告終，操作上應保守觀望、嚴控風險。",
-          "提醒投資人切勿在下跌過程中盲目搶短或攤平，若未見到指數站回短均線並封閉缺口前，務必提高現金水位。"
+          "台股近期盤勢震盪劇烈，但在盤中展現急拉與V轉跡象，顯示下方有特定買盤與支撐力道。",
+          "面對盤勢的高低起伏，投資人應保持冷靜，不需過度恐慌，並持續關注籌碼面的變化。",
+          "強調股市操作應重視獨立思考與紀律，在拉回與震盪過程中尋找適合的佈局節奏。"
         ],
-        "videoTitle": "台積電能買嗎？ABF全倒！國巨怎麼辦？台股破底倒數？2026/12/15【老王不只三分鐘】",
-        "publishedAt": "14 小時前",
-        "youtubeUrl": "https://www.youtube.com/watch?v=Sb5eSGI81Nw"
+        "videoTitle": "破底翻？【王老先聲】第248封快遞",
+        "publishedAt": "19 分鐘前",
+        "youtubeUrl": "https://www.youtube.com/watch?v=wWZ6pMpi98k"
       },
       {
         "id": "jiawei",
@@ -278,9 +278,9 @@
   {
     "stock_name": "2330 台積電",
     "slug": "2330",
-    "mention_count": 6,
+    "mention_count": 5,
     "bullish_count": 3,
-    "bearish_count": 3,
+    "bearish_count": 2,
     "neutral_count": 0,
     "kols": [
       {
@@ -377,25 +377,6 @@
         "videoTitle": "【兆華艾綸說】 0050變形+資安ETF，配好放心睡！零股好用，我們花3萬選這9檔｜李兆華、艾綸 2026.12.10 #0050 #0056 #主動式ETF #創意 #聯茂 #台積電",
         "publishedAt": "5 天前",
         "youtubeUrl": "https://www.youtube.com/watch?v=pJxY_MtvqpU"
-      },
-      {
-        "id": "laowang",
-        "name": "老王愛說笑",
-        "channel": "老王愛說笑",
-        "avatarInitials": "王",
-        "styleTag": "盤後解盤派",
-        "sentiment": "bear",
-        "stance_label": "謹慎偏空",
-        "score": -45,
-        "key_quote": "台股短線反彈已經結束，三條短均線跌破又出現空方缺口，危機尚未解除，千萬不要輕易摸底。",
-        "summary": [
-          "美股納斯達克指數與費城半導體指數目前皆跌破短期均線，若比照歷史科技泡沫修正，目前的跌幅可能只是冰山一角。",
-          "台股大盤指數跌破關鍵短均線且接連出現向下跳空缺口，顯示短線反彈正式告終，操作上應保守觀望、嚴控風險。",
-          "提醒投資人切勿在下跌過程中盲目搶短或攤平，若未見到指數站回短均線並封閉缺口前，務必提高現金水位。"
-        ],
-        "videoTitle": "台積電能買嗎？ABF全倒！國巨怎麼辦？台股破底倒數？2026/12/15【老王不只三分鐘】",
-        "publishedAt": "14 小時前",
-        "youtubeUrl": "https://www.youtube.com/watch?v=Sb5eSGI81Nw"
       }
     ]
   },
@@ -620,6 +601,54 @@
     ]
   },
   {
+    "stock_name": "美股",
+    "slug": "us-stocks",
+    "mention_count": 2,
+    "bullish_count": 0,
+    "bearish_count": 2,
+    "neutral_count": 0,
+    "kols": [
+      {
+        "id": "zhong_kunzhen",
+        "name": "鐘崑禎分析師",
+        "channel": "鐘崑禎分析師",
+        "avatarInitials": "鐘",
+        "styleTag": "盤後解盤派",
+        "sentiment": "bear",
+        "stance_label": "謹慎偏空",
+        "score": -35,
+        "key_quote": "輝達4款晶片暫停出口中國，本波台股下跌將特別弱，建議期貨結算日前不要急著做低接。",
+        "summary": [
+          "美國11月PPI數據雖低於市場預期，但聯準會官員仍釋出通膨居高不下、明年可能再度升息的鷹派言論，打壓市場風險偏好。",
+          "輝達4款符合美國出口規定的AI晶片傳出暫停對中國出貨，直接衝擊台廠供應鏈，加上台股處於民進黨全面上任前的政權交替不確定性，恐使台股持續偏弱。",
+          "外資台指期淨空單仍高達9萬口以上，今日為期貨結算日，短線賣壓沉重，建議投資人不要急著摸底或追價，應等待1點過後或找尋最安全的位置再行佈局。"
+        ],
+        "videoTitle": "【盤前】輝達又爆雷 結算後轉折 2026.12.16",
+        "publishedAt": "6 分鐘前",
+        "youtubeUrl": "https://www.youtube.com/watch?v=kN6OUGz53Z0"
+      },
+      {
+        "id": "ruan_muhua",
+        "name": "阮慕驊",
+        "channel": "阮慕驊",
+        "avatarInitials": "阮",
+        "styleTag": "總經美股派",
+        "sentiment": "bear",
+        "stance_label": "謹慎偏空",
+        "score": -35,
+        "key_quote": "六週內三次出現超過一成的大跌，跌一段、彈一段再破底，這是三十年來非常罕見的走勢。",
+        "summary": [
+          "台股近期進入震盪下跌的第七週，加權指數連黑四根且反彈無力，顯示多頭撐盤力道薄弱。",
+          "過去六週內出現過三次單週跌幅超過一成的罕見現象，行情如雲霄飛車般劇烈波動。",
+          "美股AI股如輝達等受到監管與財報雜音干擾，連帶拖累台股跟隨美股走勢向下修正。"
+        ],
+        "videoTitle": "六週三次大挫，反彈為何總撐不住？【阮慕驊】選股一路發 / 美股晚點名聊天室",
+        "publishedAt": "1 天前",
+        "youtubeUrl": "https://www.youtube.com/watch?v=9FPJ5AGxR88"
+      }
+    ]
+  },
+  {
     "stock_name": "00981A",
     "slug": "00981a",
     "mention_count": 1,
@@ -761,35 +790,6 @@
         "videoTitle": "【台指結算警告】輝達破底，台股尾盤恐再殺低？這事必做！(字幕版) 2026.12.16 台股盤前 #財經早點名",
         "publishedAt": "37 分鐘前",
         "youtubeUrl": "https://www.youtube.com/watch?v=LW4FktmxY3Q"
-      }
-    ]
-  },
-  {
-    "stock_name": "3037 欣興",
-    "slug": "3037",
-    "mention_count": 1,
-    "bullish_count": 0,
-    "bearish_count": 1,
-    "neutral_count": 0,
-    "kols": [
-      {
-        "id": "laowang",
-        "name": "老王愛說笑",
-        "channel": "老王愛說笑",
-        "avatarInitials": "王",
-        "styleTag": "盤後解盤派",
-        "sentiment": "bear",
-        "stance_label": "謹慎偏空",
-        "score": -45,
-        "key_quote": "台股短線反彈已經結束，三條短均線跌破又出現空方缺口，危機尚未解除，千萬不要輕易摸底。",
-        "summary": [
-          "美股納斯達克指數與費城半導體指數目前皆跌破短期均線，若比照歷史科技泡沫修正，目前的跌幅可能只是冰山一角。",
-          "台股大盤指數跌破關鍵短均線且接連出現向下跳空缺口，顯示短線反彈正式告終，操作上應保守觀望、嚴控風險。",
-          "提醒投資人切勿在下跌過程中盲目搶短或攤平，若未見到指數站回短均線並封閉缺口前，務必提高現金水位。"
-        ],
-        "videoTitle": "台積電能買嗎？ABF全倒！國巨怎麼辦？台股破底倒數？2026/12/15【老王不只三分鐘】",
-        "publishedAt": "14 小時前",
-        "youtubeUrl": "https://www.youtube.com/watch?v=Sb5eSGI81Nw"
       }
     ]
   },
@@ -1084,35 +1084,6 @@
     ]
   },
   {
-    "stock_name": "費半指數",
-    "slug": "topic-18eabae6",
-    "mention_count": 1,
-    "bullish_count": 0,
-    "bearish_count": 1,
-    "neutral_count": 0,
-    "kols": [
-      {
-        "id": "laowang",
-        "name": "老王愛說笑",
-        "channel": "老王愛說笑",
-        "avatarInitials": "王",
-        "styleTag": "盤後解盤派",
-        "sentiment": "bear",
-        "stance_label": "謹慎偏空",
-        "score": -45,
-        "key_quote": "台股短線反彈已經結束，三條短均線跌破又出現空方缺口，危機尚未解除，千萬不要輕易摸底。",
-        "summary": [
-          "美股納斯達克指數與費城半導體指數目前皆跌破短期均線，若比照歷史科技泡沫修正，目前的跌幅可能只是冰山一角。",
-          "台股大盤指數跌破關鍵短均線且接連出現向下跳空缺口，顯示短線反彈正式告終，操作上應保守觀望、嚴控風險。",
-          "提醒投資人切勿在下跌過程中盲目搶短或攤平，若未見到指數站回短均線並封閉缺口前，務必提高現金水位。"
-        ],
-        "videoTitle": "台積電能買嗎？ABF全倒！國巨怎麼辦？台股破底倒數？2026/12/15【老王不只三分鐘】",
-        "publishedAt": "14 小時前",
-        "youtubeUrl": "https://www.youtube.com/watch?v=Sb5eSGI81Nw"
-      }
-    ]
-  },
-  {
     "stock_name": "半導體",
     "slug": "topic-286cb697",
     "mention_count": 1,
@@ -1225,35 +1196,6 @@
         "videoTitle": "【⚠️明天結算大考驗】台積電破2千！明天有轉機？  何基鼎分析師 2026.12.15",
         "publishedAt": "16 小時前",
         "youtubeUrl": "https://www.youtube.com/watch?v=16W9HnY3bCU"
-      }
-    ]
-  },
-  {
-    "stock_name": "美股",
-    "slug": "us-stocks",
-    "mention_count": 1,
-    "bullish_count": 0,
-    "bearish_count": 1,
-    "neutral_count": 0,
-    "kols": [
-      {
-        "id": "zhong_kunzhen",
-        "name": "鐘崑禎分析師",
-        "channel": "鐘崑禎分析師",
-        "avatarInitials": "鐘",
-        "styleTag": "盤後解盤派",
-        "sentiment": "bear",
-        "stance_label": "謹慎偏空",
-        "score": -35,
-        "key_quote": "輝達4款晶片暫停出口中國，本波台股下跌將特別弱，建議期貨結算日前不要急著做低接。",
-        "summary": [
-          "美國11月PPI數據雖低於市場預期，但聯準會官員仍釋出通膨居高不下、明年可能再度升息的鷹派言論，打壓市場風險偏好。",
-          "輝達4款符合美國出口規定的AI晶片傳出暫停對中國出貨，直接衝擊台廠供應鏈，加上台股處於民進黨全面上任前的政權交替不確定性，恐使台股持續偏弱。",
-          "外資台指期淨空單仍高達9萬口以上，今日為期貨結算日，短線賣壓沉重，建議投資人不要急著摸底或追價，應等待1點過後或找尋最安全的位置再行佈局。"
-        ],
-        "videoTitle": "【盤前】輝達又爆雷 結算後轉折 2026.12.16",
-        "publishedAt": "6 分鐘前",
-        "youtubeUrl": "https://www.youtube.com/watch?v=kN6OUGz53Z0"
       }
     ]
   },
